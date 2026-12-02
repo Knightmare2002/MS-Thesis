@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 import copy
+import csv
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +15,9 @@ from .observations import iter_observations, probs_of
 from .run_state import sha256_file
 
 METHODS = ('mean','max','llr','pi_mean','pi_llr','censored')
+EXTRA = ('best_view', 'annotated_view')      # senza parametri: soglia su C_cal, nessun fit
+ALL_METHODS = METHODS + EXTRA
+GEOMETRIES = ('effective', 'distance', 'angle')
 
 def sigmoid(x):
     return np.exp(-np.logaddexp(0.,-np.asarray(x,dtype=float)))
@@ -74,7 +79,49 @@ def cfgload(path):
         if any(not np.isfinite(x) or x<=0 for x in q[key]): raise ValueError(key)
     if any(not 0<x<=1 for x in q['alpha_grid']): raise ValueError('alpha_grid')
     if any(not 0<x<1 for x in q['threshold_grid']): raise ValueError('threshold_grid')
+    if q.get('geometry', 'effective') not in GEOMETRIES:
+        raise ValueError('geometry must be effective, distance or angle')
     return q
+
+def pick_min(point, key):
+    """Per ogni punto presente: (punto, indice del record con key minima). Pareggio: primo in ordine camera."""
+    order = np.lexsort((key, point)); ps = point[order]
+    first = np.r_[0, np.flatnonzero(np.diff(ps)) + 1]
+    return ps[first], order[first]
+
+def view_g(model, obs, geometry='effective', ref=None):
+    """GSD usato dalla fusione. effective = distanza+angolo; distance = cos ignorato;
+    angle = GSD frontale congelato a `ref` (mediana da preflight), varia solo l'angolo."""
+    if geometry == 'effective':
+        return model.view_gsd(obs['gsd_frontal'], obs['cos_theta'], obs['map_scale'])
+    if geometry == 'distance':
+        return replace(model, gsd='frontal').view_gsd(obs['gsd_frontal'], None, obs['map_scale'])
+    if geometry == 'angle':
+        if ref is None or not np.isfinite(ref) or ref <= 0:
+            raise ValueError('geometry=angle needs reference_gsd from preflight')
+        return replace(model, gsd='effective').view_gsd(np.full(len(obs), ref), obs['cos_theta'], 1.0)
+    raise ValueError(geometry)
+
+def annotated_pairs(a, d):
+    """(N,2) id camera delle due viste annotate del blocco di ogni punto (ordine di d)."""
+    meta = read_json(Path(a.run) / 'observations/meta.json')
+    cam_of = {c['stem']: int(c['camera']) for c in meta['cameras']}
+    with np.load(a.regions, allow_pickle=False) as f:
+        if 'block' not in f.files:
+            raise ValueError('regions NPZ senza colonna block (serve l\'output di lift_gt)')
+        block = f['block'][np.argsort(f['source_index'])].astype(int)
+    with open(a.splits, newline='', encoding='utf-8-sig') as f:
+        table = {int(r['block_id']): r for r in csv.DictReader(f)}
+    pair = np.full((len(block), 2), -1, np.int64)
+    for b in np.unique(block):
+        if b not in table:
+            raise ValueError(f'Blocco {b} assente da splits.csv')
+        for j, key in enumerate(('view1', 'view2')):
+            stem = table[b][key].strip()
+            if stem not in cam_of:
+                raise ValueError(f'Vista annotata {stem} non presente nelle camere del run')
+            pair[block == b, j] = cam_of[stem]
+    return pair
 
 def context(a):
     q=cfgload(a.config); d=regions(a.regions,a.buffer); p=read_json(a.params)
@@ -107,13 +154,16 @@ def preflight(a):
     rows=np.flatnonzero(np.isin(d['split'],['C_fit','C_cal']))
     if not len(rows): raise ValueError('No development points')
     counts=np.zeros((len(d['source_index']),len(DAMAGE_CLASSES)),np.uint32)
-    gmin=float('inf'); gmax=0.
+    gmin=float('inf'); gmax=0.; frontal=[]
     for obs in iter_observations(a.run,d['source_index'][rows]):
         g=model.view_gsd(obs['gsd_frontal'],obs['cos_theta'],obs['map_scale'])
         gmin=min(gmin,float(g.min())); gmax=max(gmax,float(g.max()))
+        frontal.append((np.asarray(obs['gsd_frontal'],np.float64)*np.asarray(obs['map_scale'],np.float64)).astype(np.float32))
         ix=match_rows(obs['source_index'],d); pp=probs_of(obs)
         if np.any(np.isinf(pp)) or np.any(np.isfinite(pp)&((pp<0)|(pp>1))): raise ValueError('Invalid p')
         for j in range(len(DAMAGE_CLASSES)): np.add.at(counts[:,j],ix,np.isfinite(pp[:,j]))
+    if not frontal: raise ValueError('No observations for development points')
+    reference=float(np.median(np.concatenate(frontal)))
     report=report_support(d,rows,counts[rows],q); failures=[]
     for split in report:
         for c,rr in report[split].items():
@@ -123,76 +173,44 @@ def preflight(a):
             if nr<q['min_regions']: failures.append(f'{split}/{c}: too few supported regions')
     write_json(a.out,dict(protocol='supervised_a_v1',provenance=prov,config=q,
         support=report,failures=failures,passed=not failures,gsd_range=[gmin,gmax],
+        geometry=q.get('geometry','effective'),reference_gsd=reference,
         limitations=['No automatic visual GT audit','No local area-weight validation','T labels not summarized']))
     if failures: raise SystemExit('Preflight failed; inspect the saved JSON')
 
 def select_fit(d, q):
-    """Campionamento per regione e GT crack, con pesi di inclusione."""
+    """Campione stratificato di C_fit: regione x pattern di label su TUTTE le classi attive."""
     rng = np.random.default_rng(q["seed"])
-
     sampling = q.get("sampling", {})
-    negative_limit = sampling.get("negative_per_region", 2000)
-    unknown_limit = sampling.get("unknown_per_region", 1000)
-
-    for value in (negative_limit, unknown_limit):
-        if not isinstance(value, int) or value < 1:
-            raise ValueError("Le quote devono essere interi positivi.")
-
-    crack_index = list(DAMAGE_CLASSES).index("crack")
+    limits = (sampling.get("positive_per_region"),          # None = tutti i positivi
+              sampling.get("negative_per_region", 2000),
+              sampling.get("unknown_per_region", 1000))
+    for v in limits:
+        if v is not None and (not isinstance(v, int) or v < 1):
+            raise ValueError("Le quote devono essere interi positivi (positive_per_region puo' essere null).")
+    cols = [list(DAMAGE_CLASSES).index(c) for c in q["classes"]]
+    lab = d["labels"][:, cols]
+    stratum = np.where((lab == 1).any(axis=1), 0, np.where((lab == 0).any(axis=1), 1, 2))
     train = d["split"] == "C_fit"
-
-    selected = []
-    weights = []
-
+    selected, weights = [], []
     for region in np.unique(d["region"][train]):
-        region_mask = train & (d["region"] == region)
-
-        for label in (-1, 0, 1):
-            candidates = np.flatnonzero(
-                region_mask
-                & (d["labels"][:, crack_index] == label)
-            )
-
-            population_size = len(candidates)
-            if population_size == 0:
+        in_region = train & (d["region"] == region)
+        for s, limit in enumerate(limits):
+            candidates = np.flatnonzero(in_region & (stratum == s))
+            if len(candidates) == 0:
                 continue
-
-            if label == 1:
-                # Tutti i positivi crack, senza duplicarli.
+            if limit is None or len(candidates) <= limit:
                 picked = candidates
             else:
-                limit = (
-                    negative_limit if label == 0 else unknown_limit
-                )
-                sample_size = min(population_size, limit)
-
-                picked = np.sort(
-                    rng.choice(
-                        candidates,
-                        size=sample_size,
-                        replace=False,
-                    )
-                )
-
-            inclusion_probability = len(picked) / population_size
-
+                picked = np.sort(rng.choice(candidates, size=limit, replace=False))
             selected.extend(picked.tolist())
-            weights.extend(
-                (
-                    d["area"][picked] / inclusion_probability
-                ).tolist()
-            )
-
+            weights.extend((d["area"][picked] / (len(picked) / len(candidates))).tolist())
     if not selected:
         raise ValueError("Nessun punto selezionato in C_fit.")
-
-    selected = np.asarray(selected, dtype=np.int64)
-    weights = np.asarray(weights, dtype=np.float64)
-
+    selected = np.asarray(selected, dtype=np.int64); weights = np.asarray(weights, dtype=np.float64)
     order = np.argsort(selected)
     return selected[order], weights[order]
 
-def cache_fit(a,d,rows,model,q):
+def cache_fit(a,d,rows,model,q,geometry='effective',ref=None):
     chunks=[]; total=0
     for obs in iter_observations(a.run,d['source_index'][rows]):
         total+=len(obs)
@@ -204,12 +222,13 @@ def cache_fit(a,d,rows,model,q):
     if np.any((obs['source_index'][1:]==obs['source_index'][:-1])&(obs['camera'][1:]==obs['camera'][:-1])):
         raise ValueError('Duplicate point-camera across chunks')
     ix=np.searchsorted(d['source_index'][rows],obs['source_index'])
-    return ix,probs_of(obs),model.view_gsd(obs['gsd_frontal'],obs['cos_theta'],obs['map_scale'])
+    return ix,probs_of(obs),view_g(model,obs,geometry,ref)
 
 def fit(a):
     q,d,p,model,prov=context(a); pre=read_json(a.preflight)
     if not pre['passed'] or pre['provenance']!=prov or pre['config']!=q: raise ValueError('Preflight mismatch')
-    rows,w=select_fit(d,q); ix,pp,g=cache_fit(a,d,rows,model,q); result={}
+    geometry=q.get('geometry','effective'); ref=pre.get('reference_gsd')
+    rows,w=select_fit(d,q); ix,pp,g=cache_fit(a,d,rows,model,q,geometry,ref); result={}
     for c in q['classes']:
         j=list(DAMAGE_CLASSES).index(c); valid=np.isfinite(pp[:,j]); ids=ix[valid]; pc=pp[valid,j]; gc=g[valid]
         y=d['labels'][rows,j]; count=np.bincount(ids,minlength=len(rows)); use=(y>=0)&(count>=q['min_views'])
@@ -316,25 +335,40 @@ def fit(a):
                 sensitivity=sensitivity,
                 supported_regions=np.unique(d['region'][rows][use]).tolist(),
                 warnings=['Check boundary optima and flat losses; parameters are not physical measurements'])
-    write_json(a.out,dict(protocol='supervised_a_v1',kind='fit',provenance=prov,config=q,
-        base_params=p,results=result,fit_source_index=d['source_index'][rows].tolist(),
-        fit_weighting=(
-            "region x crack GT stratification; all crack positives; "
-            "area divided by inclusion probability"
-        )))
+    write_json(a.out,dict(protocol='supervised_a_v1',
+                            kind='fit',
+                            provenance=prov,
+                            config=q,
+                            base_params=p,
+                            results=result,
+                            fit_source_index=d['source_index'][rows].tolist(),
+                            geometry=dict(mode=geometry,reference_gsd=ref),
+                            fit_weighting="region x label-pattern over all active classes (positive/negative/unknown strata); area / inclusion probability",
+                            ))
 
 def check_artifact(artifact,prov,q,p):
     if artifact['protocol']!='supervised_a_v1' or artifact['provenance']!=prov or artifact['config']!=q or artifact['base_params']!=p:
         raise ValueError('Artifact/config/base parameters/provenance mismatch')
 
-def score_split(a,d,model,q,artifact,split):
+def score_split(a,d,model,q,artifact,split,pair):
     rows=np.flatnonzero(d['split']==split)
     if not len(rows): raise ValueError('Empty '+split)
-    n=len(rows); sums={c:{m:np.zeros(n) for m in METHODS} for c in q['classes']}
+    n=len(rows); src=d['source_index'][rows]; eff=replace(model,gsd='effective')
+    sums={c:{m:np.zeros(n) for m in METHODS} for c in q['classes']}
     counts={c:np.zeros(n,np.int64) for c in q['classes']}
-    for obs in iter_observations(a.run,d['source_index'][rows]):
-        g=model.view_gsd(obs['gsd_frontal'],obs['cos_theta'],obs['map_scale']); pp=probs_of(obs)
-        ids=np.searchsorted(d['source_index'][rows],obs['source_index']); unique,inv=np.unique(ids,return_inverse=True)
+    extra={c:{m:np.full(n,np.nan) for m in EXTRA} for c in q['classes']}
+    geo=dict(g_eff_min=np.full(n,np.nan),g_front_min=np.full(n,np.nan),cos_max=np.full(n,np.nan),n_views=np.zeros(n,np.int64))
+    gm=artifact.get('geometry',{'mode':'effective','reference_gsd':None})
+    for obs in iter_observations(a.run,src):
+        g=view_g(model,obs,gm['mode'],gm['reference_gsd']); pp=probs_of(obs)
+        ids=np.searchsorted(src,obs['source_index']); unique,inv=np.unique(ids,return_inverse=True)
+        geff=eff.view_gsd(obs['gsd_frontal'],obs['cos_theta'],obs['map_scale'])
+        starts=np.r_[0,np.flatnonzero(np.diff(inv))+1]          # obs ordinate per (punto, camera)
+        geo['g_eff_min'][unique]=np.minimum.reduceat(geff,starts)
+        geo['g_front_min'][unique]=np.minimum.reduceat(np.asarray(obs['gsd_frontal'],float)*np.asarray(obs['map_scale'],float),starts)
+        geo['cos_max'][unique]=np.maximum.reduceat(np.abs(obs['cos_theta'].astype(float)),starts)
+        geo['n_views'][unique]=np.diff(np.r_[starts,len(inv)])
+        annotated=(obs['camera'][:,None]==pair[rows[ids]]).any(axis=1)
         for c in q['classes']:
             j=list(DAMAGE_CLASSES).index(c); valid=np.isfinite(pp[:,j]); local=inv[valid]
             rho=artifact['results'][c]['rho']; raw=pp[valid,j]; gg=g[valid]
@@ -348,9 +382,13 @@ def score_split(a,d,model,q,artifact,split):
                     sums[c][method][unique]=np.maximum(sums[c][method][unique],agg['max'])
                 elif method=='mean': sums[c][method][unique]+=agg['mean']*agg['count']
                 elif method=='pi_mean':
-                    # iter_observations guarantees all views of each point in one block.
                     sums[c][method][unique]=agg[method]
                 else: sums[c][method][unique]+=agg[method]
+            ge=geff[valid]; pts,k=pick_min(local,ge)             # best_view: vista con g effettivo minimo
+            extra[c]['best_view'][unique[pts]]=raw[k]
+            am=annotated[valid]
+            if am.any():                                          # annotated_view: riferimento circolare (stessa immagine del GT)
+                pts,k=pick_min(local[am],ge[am]); extra[c]['annotated_view'][unique[pts]]=raw[am][k]
     scores={}
     for c in q['classes']:
         scores[c]={}
@@ -360,41 +398,73 @@ def score_split(a,d,model,q,artifact,split):
             elif m not in ('max','pi_mean'):
                 r=artifact['results'][c]['methods'][m]; x=sigmoid(logit(artifact['results'][c]['rho'])+r['alpha']*x)
             scores[c][m]=x
-    return rows,counts,scores
+        scores[c].update(extra[c])
+    return rows,counts,scores,geo
 
 def freeze(a):
     q,d,p,model,prov=context(a); artifact=read_json(a.fit); check_artifact(artifact,prov,q,p)
-    rows,counts,scores=score_split(a,d,model,q,artifact,'C_cal'); thresholds={}; support={}
+    pair=annotated_pairs(a,d)
+    rows,counts,scores,geo=score_split(a,d,model,q,artifact,'C_cal',pair); thresholds={}; support={}
+    w=d['area'][rows]
     for c in q['classes']:
-        j=list(DAMAGE_CLASSES).index(c); y=d['labels'][rows,j]; use=(y>=0)&(counts[c]>=q['min_views']); w=d['area'][rows][use]
+        j=list(DAMAGE_CLASSES).index(c); y=d['labels'][rows,j]; use=(y>=0)&(counts[c]>=q['min_views'])
         if len(np.unique(y[use]))!=2 or len(np.unique(d['region'][rows][use]))<q['min_regions']: raise ValueError(c+': C_cal support')
         thresholds[c]={}; support[c]=dict(n=int(use.sum()))
-        for m in METHODS:
-            s=scores[c][m][use]
-            values=[metrics(y[use],s,w,t)['f1'] for t in q['threshold_grid']]
+        for m in ALL_METHODS:
+            ok=use&np.isfinite(scores[c][m])
+            if len(np.unique(y[ok]))!=2: raise ValueError(f'{c}/{m}: C_cal support after masking')
+            values=[metrics(y[ok],scores[c][m][ok],w[ok],t)['f1'] for t in q['threshold_grid']]
             thresholds[c][m]=q['threshold_grid'][int(np.argmax(values))]
+            support[c][m]=int(ok.sum())
+    ge=geo['g_eff_min'][np.isfinite(geo['g_eff_min'])]; gf=geo['g_front_min'][np.isfinite(geo['g_front_min'])]
+    strata=dict(g_eff_edges=np.quantile(ge,[.2,.4,.6,.8]).tolist(),g_front_edges=np.quantile(gf,[1/3,2/3]).tolist(),
+                incidence_edges=[15,30,45,60],source='C_cal geometry only, no labels; open-ended outer bins')
     result=copy.deepcopy(artifact); result.update(kind='frozen',fit_sha256=sha256_file(a.fit),thresholds=thresholds,
-        threshold_split='C_cal',threshold_support=support,tie_policy='first threshold in config order')
+        threshold_split='C_cal',threshold_support=support,tie_policy='first threshold in config order',
+        splits_sha256=sha256_file(a.splits),strata=strata)
     write_json(a.out,result)
 
 def evaluate(a):
     q,d,p,model,prov=context(a); artifact=read_json(a.frozen); check_artifact(artifact,prov,q,p)
     if artifact['kind']!='frozen': raise ValueError('Frozen artifact required')
-    rows,counts,scores=score_split(a,d,model,q,artifact,'T'); results={}
+    if artifact['splits_sha256']!=sha256_file(a.splits): raise ValueError('splits.csv diverso da quello del freeze')
+    npz=a.out.with_suffix('.npz')
+    if npz.exists(): raise FileExistsError(npz)
+    pair=annotated_pairs(a,d)
+    rows,counts,scores,geo=score_split(a,d,model,q,artifact,'T',pair); results={}; dump={}
+    area=d['area'][rows]; region=d['region'][rows]
     for c in q['classes']:
         j=list(DAMAGE_CLASSES).index(c); y=d['labels'][rows,j]; use=(y>=0)&(counts[c]>=q['min_views']); known=y>=0
         if not use.any(): raise ValueError(c+': no T support')
+        thr=artifact['thresholds'][c]
+        zs=None
+        if a.dacl_calibration:
+            from src.eval.probability_calibration import thresholds_from_json
+            zt=dict(zip(DAMAGE_CLASSES,thresholds_from_json(a.dacl_calibration,DAMAGE_CLASSES).tolist()))[c]
+            zs={}
+            for m in ('mean','max','best_view','annotated_view'):
+                k=use&np.isfinite(scores[c][m])
+                zs[m]=metrics(y[k],scores[c][m][k],area[k],zt) if k.any() else None
+        def sel(mask,m):
+            k=mask&np.isfinite(scores[c][m])
+            return metrics(y[k],scores[c][m][k],area[k],thr[m]) if k.any() else None
         per={}
-        for m in METHODS:
-            per[m]=metrics(y[use],scores[c][m][use],d['area'][rows][use],artifact['thresholds'][c][m])
-        reg={}
-        for r in np.unique(d['region'][rows][use]):
-            mask=use&(d['region'][rows]==r)
-            reg[str(r)]={m:metrics(y[mask],scores[c][m][mask],d['area'][rows][mask],artifact['thresholds'][c][m]) for m in METHODS}
-        results[c]=dict(methods=per,regions=reg,known_points=int(known.sum()),supported_points=int(use.sum()),
-            area_coverage=float(d['area'][rows][use].sum()/d['area'][rows][known].sum()))
+        for m in ALL_METHODS:
+            per[m]=sel(use,m)
+            if per[m] is not None:
+                per[m]['area_support']=float(area[use&np.isfinite(scores[c][m])].sum()/area[use].sum())
+        sub=use&np.isfinite(scores[c]['annotated_view'])
+        same={m:sel(sub,m) for m in ALL_METHODS} if sub.any() else None
+        reg={str(r):{m:sel(use&(region==r),m) for m in ALL_METHODS} for r in np.unique(region[use])}
+        results[c]=dict(methods=per,same_support_as_annotated_view=same,regions=reg,known_points=int(known.sum()),
+            supported_points=int(use.sum()),area_coverage=float(area[use].sum()/area[known].sum()), zero_shot_dacl_thresholds=zs)
+        dump[f'{c}__use']=use; dump[f'{c}__y']=y.astype(np.int8)
+        for m in ALL_METHODS: dump[f'{c}__{m}']=scores[c][m].astype(np.float32)
+    np.savez_compressed(npz,source_index=d['source_index'][rows],region=region.astype(str),area=area,
+        g_eff_min=geo['g_eff_min'],g_front_min=geo['g_front_min'],cos_max=geo['cos_max'],n_views=geo['n_views'],**dump)
     write_json(a.out,dict(protocol='supervised_a_v1',frozen_sha256=sha256_file(a.frozen),provenance=prov,
-        split='T',results=results,limitations=['No paired bootstrap','No axis/tolerance crack metrics','No cross-bridge test']))
+        split='T',results=results,npz_sha256=sha256_file(npz),splits_sha256=sha256_file(a.splits),
+        limitations=['No paired bootstrap here: see supervised_diagnostics','No axis/tolerance crack metrics','No cross-bridge test']))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest='command',required=True)
@@ -405,6 +475,8 @@ def main():
         if name=='fit': s.add_argument('--preflight',required=True,type=Path)
         if name=='freeze': s.add_argument('--fit',required=True,type=Path)
         if name=='evaluate': s.add_argument('--frozen',required=True,type=Path)
+        if name=='evaluate': s.add_argument('--dacl-calibration',type=Path)
+        if name in ('freeze','evaluate'): s.add_argument('--splits',required=True,type=Path)
     a=parser.parse_args()
     if a.out.exists(): raise FileExistsError(a.out)
     a.fun(a)
