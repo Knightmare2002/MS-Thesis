@@ -127,8 +127,39 @@ class PlyPointSource:
     def n_points(self) -> int:
         return self.header.vertex_count
 
+    # ---- optional RAM cache of the selected records ---------------------------
+    def enable_cache(self, indices, with_normals: bool = True, block: int = 4_000_000) -> None:
+        """One-time sequential gather of the selected records (strictly increasing source indices)."""
+        ids = np.asarray(indices, dtype=np.int64)
+        if ids.size > 1 and np.any(np.diff(ids) <= 0):
+            raise ValueError("Cache indices must be strictly increasing.")
+        self._cids = ids
+        self._cxyz = np.empty((len(ids), 3), self._mm.dtype["x"])   # source precision
+        self._cnrm = (np.empty((len(ids), 3), self._mm.dtype["nx"])
+                      if (with_normals and self.has_normals) else None)
+        for s in range(0, len(ids), block):
+            rec = self._mm[ids[s:s + block]]
+            self._cxyz[s:s + block] = np.column_stack((rec["x"], rec["y"], rec["z"]))
+            if self._cnrm is not None:
+                self._cnrm[s:s + block] = np.column_stack([rec[k] for k in NORMAL_FIELDS])
+
+    def _pos(self, index):
+        """Cache positions (slice or array) of ``index``, or None if any index is not cached."""
+        cids = getattr(self, "_cids", None)
+        if cids is None or not isinstance(index, np.ndarray) or index.ndim != 1 or index.size == 0:
+            return None
+        n = index.size
+        p0 = int(np.searchsorted(cids, index[0]))
+        if p0 + n <= len(cids) and np.array_equal(cids[p0:p0 + n], index):
+            return slice(p0, p0 + n)                      # contiguous chunk: no search
+        pos = np.minimum(np.searchsorted(cids, index), len(cids) - 1)
+        return pos if np.array_equal(cids[pos], index) else None
+
     def xyz(self, index) -> np.ndarray:
         """float64 (n,3) coordinates for a slice or a sorted index array."""
+        pos = self._pos(index)
+        if pos is not None:
+            return self._cxyz[pos].astype(np.float64)
         rec = self._mm[index]
         return np.column_stack((rec["x"], rec["y"], rec["z"])).astype(np.float64)
 
@@ -141,10 +172,14 @@ class PlyPointSource:
         """float32 (n,3) source normals, copied unchanged, for a slice or a sorted index array."""
         if not self.has_normals:
             raise RuntimeError(f"{self.path} has no nx/ny/nz vertex properties.")
+        pos = self._pos(index)
+        if pos is not None and self._cnrm is not None:
+            return self._cnrm[pos].astype(np.float32)
         rec = self._mm[index]
         return np.column_stack([rec[n] for n in NORMAL_FIELDS]).astype(np.float32)
 
     def close(self) -> None:
+        self._cids = self._cxyz = self._cnrm = None
         mm = getattr(self, "_mm", None)
         if mm is not None and getattr(mm, "_mmap", None) is not None:
             mm._mmap.close()

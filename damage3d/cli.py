@@ -55,7 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--sample-mode", choices=("random", "stride"), default="random")
     g.add_argument("--seed", type=int, default=0, help="seed of --sample-mode random")
     g.add_argument("--point-chunk-size", type=int, default=2_000_000)
-    g.add_argument("--camera-batch-size", type=int, default=4, help="cameras per commit; maps kept in RAM per batch")
+    g.add_argument("--camera-batch-size", type=int, default=4, help="cameras per batch; maps kept in RAM per batch")
+    g.add_argument("--flush-every", type=int, default=8, help="commit accumulators to disk every K batches")
+    g.add_argument("--flush-seconds", type=float, default=1200.0, help="... or after this many seconds")
 
     g = p.add_argument_group("geometry")
     g.add_argument("--point-frame", choices=("auto", "chunk", "transformed"), default="auto",
@@ -138,6 +140,8 @@ def config_from_args(args: argparse.Namespace) -> RunConfig:
         seed=args.seed,
         point_chunk_size=args.point_chunk_size,
         camera_batch_size=args.camera_batch_size,
+        flush_every=args.flush_every,
+        flush_seconds=args.flush_seconds,
         point_frame=args.point_frame,
         occlusion=args.occlusion,
         occlusion_tolerance=args.occlusion_tolerance,

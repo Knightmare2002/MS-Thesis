@@ -82,6 +82,8 @@ class RunConfig:
     dry_run: bool = False
     resume: bool = False
     test_interrupt_after_writes: int | None = None
+    flush_every: int = 8                     # commit accumulators to disk every K camera batches
+    flush_seconds: float = 1200.0            # ... or when this much time passed since the last commit
     warnings: list[str] = field(default_factory=list)
 
 
@@ -406,6 +408,10 @@ def run(cfg: RunConfig) -> dict:
                cfg.resume)
     _attach_file_log(rd.path / "run.log")
     log.info("Run directory: %s", rd.path)
+    if selection.indices is not None:
+        t_cache = time.time()
+        ply.enable_cache(selection.indices, with_normals=True)
+        log.info("Point cache: %d points in RAM (%.0f s)", selection.size, time.time() - t_cache)
     if selection.indices is not None and not rd.selection_path.is_file():
         np.save(rd.selection_path, selection.indices)
     _write_selected_cameras(rd.path / "selected_cameras.csv", camera_rows)
@@ -466,41 +472,77 @@ def _accumulate(cfg, rd, project, selected, ply, selection, provider, ranges, ce
     centers_src = [frame.to_source(pr.center_chunk[None, :])[0] for pr in projectors]
     geo = _ViewGeometry(frame.length_to_source(1.0), model, obs_log)
     need_normals = ply.has_normals and ((model is not None and model.needs_normals) or obs_log is not None)
-    writes = 0
-    for b in range(done, n_batches):
-        t0 = time.time()
-        cams = list(range(b * B, min((b + 1) * B, n_cams)))
-        maps: dict[int, object] = {}
-        touched = 0
-        for j, (s, e) in enumerate(ranges):
-            touching = [k for k in cams if projectors[k].sphere_may_be_visible(centers[j], radii[j])]
-            if not touching:
-                continue
+
+    # Accumulators live in RAM and are committed every cfg.flush_every batches (or cfg.flush_seconds).
+    # progress.json advances only AFTER every modified chunk is on disk, so --resume stays exact:
+    # chunks with last_batch >= b skip batch b, the others replay it.
+    accs: dict[int, ChunkAccumulator] = {}
+    dirty: set[int] = set()
+
+    def get_acc(j: int, n: int) -> ChunkAccumulator:
+        acc = accs.get(j)
+        if acc is None:
             path = rd.acc_path(j)
-            n = int(e - s)
             acc = (ChunkAccumulator.load(path) if path.is_file()
                    else ChunkAccumulator.zeros(n, n_cams, llr=model is not None))
-            if acc.last_batch >= b:
-                continue  # committed before the interruption
-            src_sel = selection.source_index(int(s), int(e))
-            xyz_src = ply.xyz(src_sel)
-            xyz_chunk = frame.to_chunk(xyz_src)
-            geo.start_chunk(ply.normals(src_sel) if need_normals else None,
-                            selection.source_index_array(int(s), int(e)) if obs_log is not None else None)
-            for k in touching:
-                _observe(k, selected[k][1], projectors[k], centers_src[k], xyz_src, xyz_chunk, acc, maps,
-                         provider, occ, abs_tol, cfg, geo)
-            if obs_log is not None and geo.records:
-                obs_log.write(j, b, geo.records)  # before the commit: a replayed batch rewrites the same file
-            acc.last_batch = b
-            acc.save_atomic(path)
-            touched += 1
-            writes += 1
-            if cfg.test_interrupt_after_writes is not None and writes >= cfg.test_interrupt_after_writes:
-                raise SimulatedInterruption(f"Simulated interruption after {writes} chunk commits.")
-        rd.mark_batch_done(b, n_batches)
-        log.info("Batch %d/%d committed: cameras %s, %d chunks updated (%.1f s)", b + 1, n_batches,
-                 [selected[k][1].stem for k in cams], touched, time.time() - t0)
+            accs[j] = acc
+        return acc
+
+    def flush(last_batch: int) -> None:
+        t = time.time()
+        n_saved = len(dirty)
+        for j in sorted(dirty):
+            accs[j].save_atomic(rd.acc_path(j))
+        dirty.clear()
+        rd.mark_batch_done(last_batch, n_batches)
+        log.info("Flush: %d chunks saved, frontier = batch %d/%d (%.1f s)",
+                 n_saved, last_batch + 1, n_batches, time.time() - t)
+
+    writes = 0
+    last_done, t_flush = done - 1, time.time()
+    try:
+        for b in range(done, n_batches):
+            t0 = time.time()
+            cams = list(range(b * B, min((b + 1) * B, n_cams)))
+            maps: dict[int, object] = {}
+            touched = 0
+            for j, (s, e) in enumerate(ranges):
+                touching = [k for k in cams if projectors[k].sphere_may_be_visible(centers[j], radii[j])]
+                if not touching:
+                    continue
+                acc = get_acc(j, int(e - s))
+                if acc.last_batch >= b:
+                    continue  # committed before the interruption
+                src_sel = selection.source_index(int(s), int(e))
+                xyz_src = ply.xyz(src_sel)
+                xyz_chunk = frame.to_chunk(xyz_src)
+                geo.start_chunk(ply.normals(src_sel) if need_normals else None,
+                                selection.source_index_array(int(s), int(e)) if obs_log is not None else None)
+                for k in touching:
+                    _observe(k, selected[k][1], projectors[k], centers_src[k], xyz_src, xyz_chunk, acc, maps,
+                             provider, occ, abs_tol, cfg, geo)
+                if obs_log is not None and geo.records:
+                    obs_log.write(j, b, geo.records)  # before the commit: a replayed batch rewrites the same file
+                acc.last_batch = b
+                dirty.add(j)
+                touched += 1
+                writes += 1
+                if cfg.test_interrupt_after_writes is not None and writes >= cfg.test_interrupt_after_writes:
+                    raise SimulatedInterruption(f"Simulated interruption after {writes} chunk commits.")
+            last_done = b
+            log.info("Batch %d/%d applied: cameras %s..%s, %d chunks updated (%.1f s)", b + 1, n_batches,
+                     selected[cams[0]][1].stem, selected[cams[-1]][1].stem, touched, time.time() - t0)
+            if ((b + 1 - done) % max(cfg.flush_every, 1) == 0 or b == n_batches - 1
+                    or time.time() - t_flush >= cfg.flush_seconds):
+                flush(b)
+                t_flush = time.time()
+    except BaseException:
+        if dirty and last_done >= done:   # Ctrl+C / error: keep the fully applied batches
+            try:
+                flush(last_done)
+            except Exception as exc:      # e.g. disk disconnected
+                log.error("Emergency flush failed: %s", exc)
+        raise
 
 
 class _ViewGeometry:
