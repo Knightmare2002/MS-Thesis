@@ -232,6 +232,15 @@ def plan(cfg: RunConfig) -> dict:
         selection = _roi_selection(cfg, ply)
     else:
         selection = make_selection(ply.n_points, cfg.max_points, cfg.sample_mode, cfg.seed)
+        if cfg.observation_log and cfg.observation_subset is not None and selection.indices is not None:
+            # A logged ROI point that the sample skips would never be observed: process sample UNION subset.
+            roi_idx = np.unique(np.load(cfg.observation_subset).astype(np.int64))
+            if roi_idx.size and (roi_idx[0] < 0 or roi_idx[-1] >= ply.n_points):
+                raise RuntimeError(f"{cfg.observation_subset}: source indices outside [0, {ply.n_points}).")
+            merged = np.union1d(selection.indices, roi_idx)
+            log.info("Point selection: %d sampled + %d ROI points -> %d (union)",
+                     selection.size, roi_idx.size, merged.size)
+            selection = PointSelection(ply.n_points, merged, selection.mode + "+roi", selection.seed)
     provider = _build_provider(cfg)
     missing_maps = provider.check_available([c.stem for _, c in selected])
     if missing_maps:

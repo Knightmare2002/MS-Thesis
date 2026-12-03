@@ -9,8 +9,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+'''
 REPO = Path("F:\\Thesis\\MS-Thesis")
 PROJECT_ROOT = Path("F:\\bridge_26112026")
+'''
+REPO = Path("/media/sam/SSSD/Thesis/MS-Thesis")
+PROJECT_ROOT = Path("/media/sam/SSSD/bridge_26112026/")
 
 RUN_DIR = REPO / "outputs/runs/p1ml_t13_upernet_convnext_base_512_ade20k_reg"
 MAPS_DIR = PROJECT_ROOT / "damage3d_maps/p1ml_t13_upernet_convnext_base_512_ade20k_reg"

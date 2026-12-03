@@ -128,20 +128,52 @@ class PlyPointSource:
         return self.header.vertex_count
 
     # ---- optional RAM cache of the selected records ---------------------------
-    def enable_cache(self, indices, with_normals: bool = True, block: int = 4_000_000) -> None:
-        """One-time sequential gather of the selected records (strictly increasing source indices)."""
+    def enable_cache(self, indices, with_normals: bool = True, block_bytes: int = 256 << 20) -> None:
+        """One-time gather of the selected records (strictly increasing source indices).
+
+        Reads the file with large sequential reads instead of memmap fancy indexing: on USB/HDD the
+        memmap page faults become small random reads (tens of MB/s), a buffered pass is near the
+        sequential bandwidth of the disk. Gaps without selected records are skipped with a seek.
+        """
+        import logging
+        import time
+        logger = logging.getLogger("damage3d")
         ids = np.asarray(indices, dtype=np.int64)
         if ids.size > 1 and np.any(np.diff(ids) <= 0):
             raise ValueError("Cache indices must be strictly increasing.")
-        self._cids = ids
-        self._cxyz = np.empty((len(ids), 3), self._mm.dtype["x"])   # source precision
-        self._cnrm = (np.empty((len(ids), 3), self._mm.dtype["nx"])
-                      if (with_normals and self.has_normals) else None)
-        for s in range(0, len(ids), block):
-            rec = self._mm[ids[s:s + block]]
-            self._cxyz[s:s + block] = np.column_stack((rec["x"], rec["y"], rec["z"]))
-            if self._cnrm is not None:
-                self._cnrm[s:s + block] = np.column_stack([rec[k] for k in NORMAL_FIELDS])
+        if ids.size and (ids[0] < 0 or ids[-1] >= self.n_points):
+            raise ValueError(f"Cache indices outside [0, {self.n_points}).")
+        dtype = self._mm.dtype
+        rec_size = dtype.itemsize
+        per_block = max(1, int(block_bytes) // rec_size)
+        self._cids = None                                           # no partial cache if this fails
+        cxyz = np.empty((len(ids), 3), dtype["x"])                  # source precision
+        cnrm = np.empty((len(ids), 3), dtype["nx"]) if (with_normals and self.has_normals) else None
+        buf = np.empty(per_block, dtype=dtype)
+        raw = buf.view(np.uint8)
+        n, i, t0, next_log = len(ids), 0, time.time(), 0.1
+        with open(self.path, "rb", buffering=0) as f:
+            while i < n:
+                start = int(ids[i])
+                stop = min(start + per_block, self.n_points)
+                j = int(np.searchsorted(ids, stop, side="left"))
+                count = stop - start
+                f.seek(self.header.header_size + start * rec_size)
+                need, got = count * rec_size, 0
+                while got < need:
+                    r = f.readinto(memoryview(raw[got:need]))
+                    if not r:
+                        raise RuntimeError(f"{self.path}: unexpected end of file at record {start}.")
+                    got += r
+                rec = buf[ids[i:j] - start]
+                cxyz[i:j] = np.column_stack((rec["x"], rec["y"], rec["z"]))
+                if cnrm is not None:
+                    cnrm[i:j] = np.column_stack([rec[k] for k in NORMAL_FIELDS])
+                i = j
+                if i / n >= next_log:
+                    logger.info("Point cache: %.0f%% (%.0f s)", 100 * i / n, time.time() - t0)
+                    next_log += 0.1
+        self._cxyz, self._cnrm, self._cids = cxyz, cnrm, ids
 
     def _pos(self, index):
         """Cache positions (slice or array) of ``index``, or None if any index is not cached."""
