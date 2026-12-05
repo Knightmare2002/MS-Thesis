@@ -9,12 +9,12 @@ import time
 from pathlib import Path
 
 # Project paths configuration
-'''
 REPO = Path("/media/sam/SSSD/Thesis/MS-Thesis")
 PROJECT_ROOT = Path("/media/sam/SSSD/bridge_26112026")
 '''
 REPO = Path("D:\\Thesis")
 PROJECT_ROOT = Path("D:\\bridge_26112026")
+'''
 
 for p in (REPO / "patch", REPO):
     if str(p) not in sys.path:
@@ -44,13 +44,20 @@ def main() -> int:
     )
     cli.add_argument("--replace-roi", action="store_true", help="Overwrite existing auto ROI shapes in Labelme JSONs.")
     cli.add_argument("--continue-on-error", action="store_true", help="Continue processing remaining ROIs if one fails.")
+    cli.add_argument("--min-image-coverage", type=float, default=0.05, help="Eligibility: min ROI fraction of the image.")
+    cli.add_argument("--surface-depth", type=float, default=None,
+                     help="Extend the ROI into recesses down to this plane distance (source units, m).")
+    cli.add_argument("--surface-voxel", type=float, default=None, help="Voxel of the connectivity test (default 0.03).")
+    cli.add_argument("--labelme-dir", type=Path, default=None, help="Labelme output folder (default <root>/labelme_json).")
+    cli.add_argument("--roi-root", type=Path, default=None, help="roi_N output root (default <root>/roi_views).")
     user_args = cli.parse_args()
 
     cameras_xml = PROJECT_ROOT / "cameras_local.xml"
     mesh_path = PROJECT_ROOT / "mesh" / "model_medium_quality.obj"
     images_dir = PROJECT_ROOT / "150_Lincoln_St_26112026_mixed"
     polygons_path = PROJECT_ROOT / "blocks_coordinates.txt"
-    labelme_dir = PROJECT_ROOT / "labelme_json"
+    labelme_dir = user_args.labelme_dir or PROJECT_ROOT / "labelme_json"
+    roi_root = user_args.roi_root or PROJECT_ROOT / "roi_views"
 
     # Read polygon IDs directly from blocks_coordinates.txt (sorted numerically when integers)
     polys = read_polygons(polygons_path)
@@ -77,7 +84,7 @@ def main() -> int:
 
     for idx, poly_id in enumerate(target_ids, 1):
         roi_name = f"roi_{poly_id}"
-        out_dir = PROJECT_ROOT / "roi_views" / roi_name
+        out_dir = roi_root / roi_name
         cam_list_path = PROJECT_ROOT / "roi_cameras" / f"roi_{poly_id}.txt"
         t0 = time.time()
 
@@ -99,7 +106,7 @@ def main() -> int:
             "--polygon-frame", "auto",
             "--mm-per-unit", "1000",
             "--map-downsample", "2",
-            "--min-image-coverage", "0.05",
+            "--min-image-coverage", str(user_args.min_image_coverage),
             "--min-visible-points", "500",
             "--sample-per-stratum", "1",
             "--seed", "0",
@@ -107,6 +114,10 @@ def main() -> int:
         ]
         if user_args.replace_roi:
             argv.append("--replace-roi")
+        if user_args.surface_depth is not None:
+            argv.extend(["--surface-depth", str(user_args.surface_depth)])
+        if user_args.surface_voxel is not None:
+            argv.extend(["--surface-voxel", str(user_args.surface_voxel)])
 
         try:
             roi_args = parser.parse_args(argv)
@@ -141,3 +152,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+'''
+/home/sam/venv/thesis/bin/python run_scripts/run_roi_views.py 14,15,17,21,24,27,34,35 --surface-depth 0.10 --min-image-coverage 0.02 --replace-roi
+'''

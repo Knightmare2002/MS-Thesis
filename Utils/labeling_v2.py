@@ -3,7 +3,6 @@
 
 Usa CalibratedProvider + eval_curves/probability_calibration.json (come scripts/23 e damage3d)
 cosi' i poligoni generati coincidono 1:1 con gli overlay 2D e con la fusione 3D.
-Le predizioni NON sono GT indipendente: non usare queste viste per C_cal / T senza annotazione cieca.
 """
 from __future__ import annotations
 
@@ -16,14 +15,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-'''
+
 REPO = Path(os.environ.get("THESIS_REPO", "/media/sam/SSSD/Thesis/MS-Thesis"))
 for p in (REPO / "patch", REPO):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
-        '''
+        
 
-REPO = Path("D:\\Thesis\\MS-Thesis")
+#REPO = Path("D:\\Thesis\\MS-Thesis")
 
 from damage3d.classes import DAMAGE_CLASSES
 from damage3d.providers import CalibratedProvider, FileProvider
@@ -31,10 +30,10 @@ from src.eval.probability_calibration import load_platt
 
 RUN = REPO / "outputs/runs/p1ml_t13_upernet_convnext_base_512_ade20k_reg"
 DEFAULT_CAL = RUN / "eval_curves/probability_calibration.json"
-#DEFAULT_MAPS = Path("/media/sam/SSSD/bridge_26112026/damage3d_maps/p1ml_t13_upernet_convnext_base_512_ade20k_reg")
-#DEFAULT_LABELME = Path("/media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated")
-DEFAULT_MAPS = Path("D:\\bridge_26112026\\damage3d_maps\\p1ml_t13_upernet_convnext_base_512_ade20k_reg")
-DEFAULT_LABELME = Path("D:\\bridge_26112026\\labelme_json_selected_annotated")
+DEFAULT_MAPS = Path("/media/sam/SSSD/bridge_26112026/damage3d_maps/p1ml_t13_upernet_convnext_base_512_ade20k_reg")
+DEFAULT_LABELME = Path("/media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated")
+#DEFAULT_MAPS = Path("D:\\bridge_26112026\\damage3d_maps\\p1ml_t13_upernet_convnext_base_512_ade20k_reg")
+#DEFAULT_LABELME = Path("D:\\bridge_26112026\\labelme_json_selected_annotated")
 
 TAG = "auto:labeling_v2"
 
@@ -164,10 +163,8 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 '''
-/home/sam/venv/thesis/bin/python Utils/labeling_v2.py \
-  --labelme-dir /media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated \
-  --replace-preds \
-  --no-backup
+/home/sam/venv/thesis/bin/python Utils/labeling_v2.py --labelme-dir /media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated --camera DSC06146
+
 
 OUT="/media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated"
 REPO="/media/sam/SSSD/Thesis/MS-Thesis/patch"
