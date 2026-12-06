@@ -10,6 +10,13 @@ mesh intersection and d = |P - C|, the point is visible iff
 
 A miss (t_hit = inf) counts as visible.
 
+Surface-depth mode (``extra_tol``, pipeline ``--occlusion-surface-depth D``): each point
+gets tol_i = abs_tol + rel_tol * d + min(m_i, D), with m_i its unsigned distance to the
+mesh. Points ON the mesh (m_i ~ 0, including back faces of thin elements) keep the strict
+test; points in recesses that the simplified mesh closes with a "lid" (spalling cavities,
+joints) are not hidden by that lid, up to a depth D. A real occluder farther than
+m_i + tol in front of the point still hides it.
+
 Units: source-frame units (the PLY/OBJ units; metres only if the export is
 metrically scaled - this is not established by the XML alone).
 
@@ -88,7 +95,7 @@ class MeshOcclusion:
                 "max": float(d.max())}
 
     def visible(self, points_source: np.ndarray, camera_center_source: np.ndarray,
-                abs_tol: float, rel_tol: float = 0.0) -> np.ndarray:
+                abs_tol: float, rel_tol: float = 0.0, extra_tol: np.ndarray | None = None) -> np.ndarray:
         """Boolean visibility for each point (see module docstring)."""
         o3d = _o3d()
         pts = np.asarray(points_source, dtype=np.float64)
@@ -110,5 +117,7 @@ class MeshOcclusion:
             rays[:, 3:] = unit.astype(np.float32)
             t_hit = self.scene.cast_rays(o3d.core.Tensor(rays))["t_hit"].numpy().astype(np.float64)
             tol = abs_tol + rel_tol * dist
+            if extra_tol is not None:
+                tol = tol + extra_tol[s:e]
             out[s:e] = ok & (t_hit >= dist - tol)
         return out

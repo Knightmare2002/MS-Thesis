@@ -65,6 +65,9 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--occlusion", choices=("mesh", "none"), default="mesh")
     g.add_argument("--occlusion-tolerance", type=float, help="absolute tolerance (source units); default auto")
     g.add_argument("--occlusion-rel-tolerance", type=float, default=0.0, help="extra tolerance per unit distance")
+    g.add_argument("--occlusion-surface-depth", type=float, default=None,
+                   help="recesses: add min(point-to-mesh distance, D) to the tolerance of each point "
+                        "(source units, e.g. 0.10 as roi_views --surface-depth); default off")
     g.add_argument("--interpolation", choices=("bilinear", "nearest"), default="bilinear")
     g.add_argument("--border-margin-px", type=float, default=0.0, help="discard projections closer to the border")
     g.add_argument("--min-depth", type=float, default=0.0, help="camera Z must be > this value")
@@ -146,6 +149,7 @@ def config_from_args(args: argparse.Namespace) -> RunConfig:
         occlusion=args.occlusion,
         occlusion_tolerance=args.occlusion_tolerance,
         occlusion_rel_tolerance=args.occlusion_rel_tolerance,
+        occlusion_surface_depth=args.occlusion_surface_depth,
         interpolation=args.interpolation,
         border_margin_px=args.border_margin_px,
         min_depth=args.min_depth,

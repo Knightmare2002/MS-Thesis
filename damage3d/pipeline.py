@@ -63,6 +63,7 @@ class RunConfig:
     occlusion: str = "mesh"
     occlusion_tolerance: float | None = None
     occlusion_rel_tolerance: float = 0.0
+    occlusion_surface_depth: float | None = None   # extra tolerance min(point-to-mesh distance, D)
     tolerance_sample_size: int = 20_000
     interpolation: str = "bilinear"
     border_margin_px: float = 0.0
@@ -337,6 +338,11 @@ def run(cfg: RunConfig) -> dict:
         tolerance_record.update({"abs_tolerance": abs_tol, "rel_tolerance": cfg.occlusion_rel_tolerance,
                                  "units": "source-frame units (PLY/OBJ)"})
         log.info("Occlusion tolerance: %.6g source units (%s)", abs_tol, tolerance_record["source"])
+    if cfg.occlusion_surface_depth is not None:
+        if occ is None or cfg.occlusion_surface_depth <= 0:
+            raise ValueError("--occlusion-surface-depth needs --occlusion mesh and a positive depth.")
+        log.info("Occlusion surface depth: +min(point-to-mesh distance, %.6g) source units",
+                 cfg.occlusion_surface_depth)
 
     model = load_fusion(cfg.fusion, cfg.fusion_params)
     if model is not None:
@@ -395,6 +401,10 @@ def run(cfg: RunConfig) -> dict:
         "provider": provider.describe(),
     }
     # Added only when used, so that the fingerprints (and resume) of plain mean runs are unchanged.
+    if cfg.occlusion_surface_depth is not None:
+        fingerprint["accumulation"]["occlusion_surface_depth"] = {
+            "depth": cfg.occlusion_surface_depth,
+            "rule": "tol_i = abs + rel * d + min(point-to-mesh distance, depth)"}
     if model is not None:
         fingerprint["accumulation"]["fusion"] = model.describe()
         fingerprint["accumulation"]["inference_scale"] = cfg.inference_scale
@@ -487,6 +497,14 @@ def _accumulate(cfg, rd, project, selected, ply, selection, provider, ranges, ce
     # chunks with last_batch >= b skip batch b, the others replay it.
     accs: dict[int, ChunkAccumulator] = {}
     dirty: set[int] = set()
+    mesh_dist: dict[int, np.ndarray] = {}   # --occlusion-surface-depth: min(point-to-mesh distance, D)
+
+    def extra_tol(j: int, xyz_src: np.ndarray):
+        if cfg.occlusion_surface_depth is None:
+            return None
+        if j not in mesh_dist:
+            mesh_dist[j] = np.minimum(occ.distance(xyz_src), cfg.occlusion_surface_depth).astype(np.float32)
+        return mesh_dist[j]
 
     def get_acc(j: int, n: int) -> ChunkAccumulator:
         acc = accs.get(j)
@@ -527,9 +545,10 @@ def _accumulate(cfg, rd, project, selected, ply, selection, provider, ranges, ce
                 xyz_chunk = frame.to_chunk(xyz_src)
                 geo.start_chunk(ply.normals(src_sel) if need_normals else None,
                                 selection.source_index_array(int(s), int(e)) if obs_log is not None else None)
+                m_tol = extra_tol(j, xyz_src)
                 for k in touching:
                     _observe(k, selected[k][1], projectors[k], centers_src[k], xyz_src, xyz_chunk, acc, maps,
-                             provider, occ, abs_tol, cfg, geo)
+                             provider, occ, abs_tol, cfg, geo, m_tol)
                 if obs_log is not None and geo.records:
                     obs_log.write(j, b, geo.records)  # before the commit: a replayed batch rewrites the same file
                 acc.last_batch = b
@@ -595,7 +614,8 @@ class _ViewGeometry:
         return llr
 
 
-def _observe(k, cam, projector, center_src, xyz_src, xyz_chunk, acc, maps, provider, occ, abs_tol, cfg, geo=None):
+def _observe(k, cam, projector, center_src, xyz_src, xyz_chunk, acc, maps, provider, occ, abs_tol, cfg, geo=None,
+             m_tol=None):
     calib = projector.calib
     proj = projector.project(xyz_chunk)
     inside = np.nonzero(proj.in_image)[0]
@@ -604,7 +624,8 @@ def _observe(k, cam, projector, center_src, xyz_src, xyz_chunk, acc, maps, provi
     stats[1] += int(proj.in_front.sum())
     stats[2] += len(inside)
     if occ is not None and inside.size:
-        vis = occ.visible(xyz_src[inside], center_src, abs_tol, cfg.occlusion_rel_tolerance)
+        vis = occ.visible(xyz_src[inside], center_src, abs_tol, cfg.occlusion_rel_tolerance,
+                          None if m_tol is None else m_tol[inside])
         stats[3] += int((~vis).sum())
         inside = inside[vis]
     if inside.size == 0:

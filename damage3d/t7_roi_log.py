@@ -20,80 +20,174 @@ import numpy as np
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from damage3d.observations import ObservationLog, OBS_DTYPE  # noqa: E402
+from damage3d.observations import OBS_DTYPE  # noqa: E402
 
 
 
-def iter_observations(run_path, source_ids=None, block_records=250_000):
-    """Verify-only bounded reader; exact per-chunk duplicate check on disk."""
-    import tempfile
+def _shards(run):
+    """Inventory check (same contract as ObservationLog.seal(verify_only=True)) -> {chunk: [paths]}."""
     from itertools import groupby
+
+    obs = Path(run) / "observations"
+    files = sorted(obs.glob("chunk_*_batch_*.npy"))
+    if not files:
+        raise FileNotFoundError(f"No observation log in {run}")
+    inv_path = obs / "inventory.json"
+    if not inv_path.is_file():
+        raise ValueError("Unsealed observation log: complete/resume projection first.")
+    inventory = json.loads(inv_path.read_text(encoding="utf-8"))
+    if set(inventory) != {p.name for p in files}:
+        raise ValueError("Observation inventory changed: missing, extra or corrupted shard.")
+    return inventory, {c: list(g) for c, g in groupby(files, key=lambda p: p.name.split("_batch_")[0])}
+
+
+def _header(f, path):
+    version = np.lib.format.read_magic(f)
+    read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+    shape, fortran, dtype = read(f)
+    if dtype != OBS_DTYPE or len(shape) != 1 or fortran:
+        raise ValueError(f"{path}: incompatible observation schema")
+    return int(shape[0])
+
+
+def _read_shard(path, digest, block_records):
+    """One sequential read per shard: sha256 of the whole file + record blocks (views of one buffer)."""
+    import hashlib
+
+    h = hashlib.sha256()
+    with path.open("rb", buffering=0) as f:
+        n = _header(f, path)
+        offset = f.tell()
+        f.seek(0)
+        h.update(f.read(offset))
+        size = OBS_DTYPE.itemsize
+        buf = bytearray(min(n, block_records) * size)
+        view = memoryview(buf)
+        left = n
+        while left:
+            k = min(left, block_records)
+            got = f.readinto(view[:k * size])
+            if got != k * size:
+                raise ValueError(f"{path}: truncated shard")
+            h.update(view[:k * size])
+            yield np.frombuffer(buf, dtype=OBS_DTYPE, count=k)
+            left -= k
+        while True:
+            rest = f.read(1 << 20)
+            if not rest:
+                break
+            h.update(rest)
+    if h.hexdigest() != digest:
+        raise ValueError("Observation inventory changed: missing, extra or corrupted shard.")
+
+
+def _check_duplicates(keys, used, block_records):
+    view = keys[:used]
+    view.sort(kind="quicksort")
+    previous = None
+    for start in range(0, used, block_records):
+        block = view[start:start + block_records]
+        if (previous is not None and previous == int(block[0])) or np.any(block[1:] == block[:-1]):
+            raise ValueError("Duplicate point-camera observations.")
+        previous = int(block[-1])
+
+
+class _Progress:
+    """Timestamped phase lines; at the end of each chunk: bytes read, rate, elapsed, ETA, end time."""
+
+    def __init__(self, total_bytes):
+        import time
+        self.time, self.total = time, max(int(total_bytes), 1)
+        self.t0 = time.time()
+        self.done = 0
+
+    @staticmethod
+    def _hms(seconds):
+        seconds = int(round(seconds))
+        return f"{seconds // 3600:d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+    def log(self, msg):
+        now = self.time.time()
+        stamp = self.time.strftime("%Y-%m-%d %H:%M:%S", self.time.localtime(now))
+        print(f"[{stamp}] {msg}", flush=True)
+
+    def update(self, nbytes):
+        self.done += nbytes
+
+    def report(self, label):
+        now = self.time.time()
+        dt = now - self.t0
+        rate = self.done / max(dt, 1e-9)
+        eta = (self.total - self.done) / rate if rate > 0 else float("nan")
+        end = self.time.strftime("%H:%M:%S", self.time.localtime(now + eta)) if eta == eta else "?"
+        self.log(f"{label}: {self.done / 2**30:.1f}/{self.total / 2**30:.1f} GiB "
+                 f"({100 * self.done / self.total:.1f}%), {rate / 2**20:.0f} MiB/s, "
+                 f"elapsed {self._hms(dt)}, ETA {self._hms(eta) if eta == eta else '?'} (end ~{end})")
+
+
+def scan_log(run, ids, blocks, pair_keys, block_records=2_000_000):
+    """Single pass over the log: inventory hash, per-chunk duplicate check on disk, records per ROI
+    point, records per (block, camera) pair. Exact distinct counts because (point, camera) is unique
+    inside a chunk and every point is checked to belong to one chunk only."""
+    import tempfile
 
     if block_records <= 0:
         raise ValueError("block_records must be positive")
-    files = sorted((Path(run_path) / "observations").glob("chunk_*_batch_*.npy"))
-    if not files:
-        raise FileNotFoundError(f"No observation log in {run_path}")
-    ids = None if source_ids is None else np.unique(np.asarray(source_ids))
-
-    def read_parts(paths):
-        for path in paths:
-            src = np.load(path, mmap_mode="r", allow_pickle=False)
-            try:
-                if src.dtype != OBS_DTYPE or src.ndim != 1:
-                    raise ValueError(f"{path}: incompatible observation schema")
-                for start in range(0, len(src), block_records):
-                    part = src[start:start + block_records]
-                    if ids is not None:
-                        part = part[np.isin(part["source_index"], ids)]
-                    if len(part):
-                        yield part
-                    del part
-            finally:
-                src._mmap.close()
-
-    for chunk, paths in groupby(files, key=lambda p: p.name.split("_batch_")[0]):
-        paths = list(paths)
+    inventory, chunks = _shards(run)
+    n = len(ids)
+    n_rec = np.zeros(n, np.int64)
+    owner = np.full(n, -1, np.int32)
+    pair_count = np.zeros(len(pair_keys), np.int64)
+    outside = 0
+    prog = _Progress(sum(p.stat().st_size for paths in chunks.values() for p in paths))
+    prog.log(f"Verify: {len(chunks)} chunks, {sum(map(len, chunks.values()))} shards, "
+             f"{prog.total / 2**30:.1f} GiB, {n:,} ROI points")
+    for ci, (chunk, paths) in enumerate(chunks.items()):
         total = 0
         for path in paths:
-            src = np.load(path, mmap_mode="r", allow_pickle=False)
-            try:
-                if src.dtype != OBS_DTYPE or src.ndim != 1:
-                    raise ValueError(f"{path}: incompatible observation schema")
-                total += len(src)
-            finally:
-                src._mmap.close()
+            with path.open("rb") as f:
+                total += _header(f, path)
         if not total:
+            for path in paths:  # empty shards: hash only
+                for _ in _read_shard(path, inventory[path.name], block_records):
+                    pass
+                prog.update(path.stat().st_size)
             continue
-        print(f"Verify {chunk}: checking duplicates on disk ({total:,} records maximum)", flush=True)
+        prog.log(f"{chunk} ({ci + 1}/{len(chunks)}): reading {len(paths)} shards, {total:,} records")
         with tempfile.TemporaryDirectory(prefix="t7_verify_keys_") as tmp:
             keys = np.memmap(Path(tmp) / "keys.dat", mode="w+", dtype=np.uint64, shape=(total,))
             try:
                 used = 0
-                for part in read_parts(paths):
-                    count = len(part)
-                    keys[used:used + count] = (
-                        (part["source_index"].astype(np.uint64) << np.uint64(16))
-                        | part["camera"].astype(np.uint64)
-                    )
-                    used += count
+                for path in paths:
+                    for rec in _read_shard(path, inventory[path.name], block_records):
+                        prog.update(rec.nbytes)
+                        si = rec["source_index"].astype(np.int64)
+                        pos = np.minimum(np.searchsorted(ids, si), n - 1)
+                        inside = ids[pos] == si
+                        outside += int(len(si) - inside.sum())
+                        p, cam = pos[inside], rec["camera"][inside].astype(np.int64)
+                        if not len(p):
+                            continue
+                        o = owner[p]
+                        if np.any((o >= 0) & (o != ci)):
+                            raise ValueError("ROI point logged in more than one point chunk.")
+                        owner[p] = ci
+                        n_rec += np.bincount(p, minlength=n)
+                        keys[used:used + len(p)] = (p.astype(np.uint64) << np.uint64(16)) | cam.astype(np.uint64)
+                        used += len(p)
+                        if len(pair_keys):
+                            pk = blocks[p].astype(np.int64) * 65536 + cam
+                            j = np.minimum(np.searchsorted(pair_keys, pk), len(pair_keys) - 1)
+                            hit = pair_keys[j] == pk
+                            pair_count += np.bincount(j[hit], minlength=len(pair_keys))
+                prog.update(sum(p.stat().st_size for p in paths) - total * OBS_DTYPE.itemsize)  # headers
                 if used:
-                    view = keys[:used]
-                    view.sort(kind="quicksort")
-                    keys.flush()
-                    previous = None
-                    for start in range(0, used, block_records):
-                        block = view[start:start + block_records]
-                        if (previous is not None and previous == int(block[0])) or np.any(block[1:] == block[:-1]):
-                            raise ValueError("Duplicate point-camera observations.")
-                        previous = int(block[-1])
-                        del block
-                    del view
+                    prog.log(f"{chunk}: sorting {used:,} point-camera keys for the duplicate check")
+                    _check_duplicates(keys, used, block_records)
             finally:
                 keys._mmap.close()
-        print(f"Verify {chunk}: counting observations", flush=True)
-        for part in read_parts(paths):
-            yield np.array(part, copy=True)
+        prog.report(f"{chunk} ({ci + 1}/{len(chunks)}) done, {total:,} records")
+    return n_rec, pair_count, outside
 
 
 def read_csv(path):
@@ -164,7 +258,6 @@ def verify(a):
     provider = meta.get("provider", {})
     if provider.get("type") != "files+platt":
         problems.append(f"provider type {provider.get('type')!r} != 'files+platt'")
-    ObservationLog(run).seal(verify_only=True)  # raises if shards changed after the run
     if not (run / "outputs/summary.json").is_file():
         problems.append("outputs/summary.json missing (run not completed)")
     cam = {c["stem"]: int(c["camera"]) for c in meta["cameras"]}
@@ -173,25 +266,25 @@ def verify(a):
     if absent:
         problems.append(f"annotated cameras not in run: {absent}")
     rb = np.load(a.roi_blocks)
-    ids, blocks = rb["source_index"], rb["block"]
-    n_rec = np.zeros(len(ids), np.int64)
-    seen = {(b, s): np.zeros(len(ids), bool) for b, v in views.items() for s in v}
-    for rec in iter_observations(run, ids):
-        pos = np.searchsorted(ids, rec["source_index"])
-        np.add.at(n_rec, pos, 1)
-        for (b, s), mask in seen.items():
-            if s in cam:
-                hit = pos[(rec["camera"] == cam[s]) & (blocks[pos] == b)]
-                mask[hit] = True
+    ids, blocks = rb["source_index"].astype(np.int64), rb["block"].astype(np.int64)
+    if len(ids) == 0 or np.any(ids[1:] <= ids[:-1]):
+        raise ValueError("roi_blocks source_index must be non-empty, sorted and unique")
+    pairs = [(b, s) for b, v in views.items() for s in v]
+    wanted = {(b, s): b * 65536 + cam[s] for b, s in pairs if s in cam}
+    pair_keys = np.unique(np.fromiter(wanted.values(), np.int64, len(wanted)))
+    n_rec, pair_count, outside = scan_log(run, ids, blocks, pair_keys)  # also checks the sealed inventory
     frac_csv = {(int(r["block_id"]), r["stem"]): float(r["frac_roi_visible"]) for r in read_csv(a.roi_csv)}
+    n_block = dict(zip(*np.unique(blocks, return_counts=True)))
     per_view = []
-    for (b, s), mask in seen.items():
-        nb = int((blocks == b).sum())
-        per_view.append({"block": b, "stem": s, "frac_observed_log": float(mask.sum() / nb),
+    for b, s in pairs:
+        hits = int(pair_count[np.searchsorted(pair_keys, wanted[(b, s)])]) if (b, s) in wanted else 0
+        nb = int(n_block.get(b, 0))
+        per_view.append({"block": b, "stem": s, "frac_observed_log": float(hits / nb) if nb else float("nan"),
                          "frac_roi_visible_roi_views": frac_csv.get((b, s))})
     out = {"problems": problems, "n_points": int(len(ids)),
            "points_without_records": int((n_rec == 0).sum()),
            "records_per_point_median": float(np.median(n_rec)),
+           "records_outside_roi_blocks": int(outside),
            "per_block_without_records": {int(b): int(((blocks == b) & (n_rec == 0)).sum())
                                          for b in np.unique(blocks)},
            "annotated_views": per_view}
