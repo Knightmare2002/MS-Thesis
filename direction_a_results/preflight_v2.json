@@ -1,0 +1,1163 @@
+{
+  "config": {
+    "alpha_grid": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      1.0
+    ],
+    "beta_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "classes": [
+      "crack",
+      "spalling",
+      "corrosion",
+      "moisture",
+      "surface"
+    ],
+    "fit_min_view_gsd": [
+      0.0015,
+      0.003,
+      0.006
+    ],
+    "fit_offset": true,
+    "g50_grid": [
+      0.00025,
+      0.0005,
+      0.001,
+      0.002,
+      0.004,
+      0.008,
+      0.016,
+      0.032,
+      0.064
+    ],
+    "max_cached_observations": 20000000,
+    "min_regions": 3,
+    "min_views": 1,
+    "sample_per_region": 2000,
+    "sampling": {
+      "negative_per_region": 2000,
+      "positive_per_region": 5000,
+      "unknown_per_region": 1000
+    },
+    "seed": 0,
+    "tempering": "design_effect",
+    "threshold_grid": [
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.025,
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05,
+      0.055,
+      0.06,
+      0.065,
+      0.07,
+      0.075,
+      0.08,
+      0.085,
+      0.09,
+      0.095,
+      0.1,
+      0.105,
+      0.11,
+      0.115,
+      0.12,
+      0.125,
+      0.13,
+      0.135,
+      0.14,
+      0.145,
+      0.15,
+      0.155,
+      0.16,
+      0.165,
+      0.17,
+      0.175,
+      0.18,
+      0.185,
+      0.19,
+      0.195,
+      0.2,
+      0.205,
+      0.21,
+      0.215,
+      0.22,
+      0.225,
+      0.23,
+      0.235,
+      0.24,
+      0.245,
+      0.25,
+      0.255,
+      0.26,
+      0.265,
+      0.27,
+      0.275,
+      0.28,
+      0.285,
+      0.29,
+      0.295,
+      0.3,
+      0.305,
+      0.31,
+      0.315,
+      0.32,
+      0.325,
+      0.33,
+      0.335,
+      0.34,
+      0.345,
+      0.35,
+      0.355,
+      0.36,
+      0.365,
+      0.37,
+      0.375,
+      0.38,
+      0.385,
+      0.39,
+      0.395,
+      0.4,
+      0.405,
+      0.41,
+      0.415,
+      0.42,
+      0.425,
+      0.43,
+      0.435,
+      0.44,
+      0.445,
+      0.45,
+      0.455,
+      0.46,
+      0.465,
+      0.47,
+      0.475,
+      0.48,
+      0.485,
+      0.49,
+      0.495,
+      0.5,
+      0.505,
+      0.51,
+      0.515,
+      0.52,
+      0.525,
+      0.53,
+      0.535,
+      0.54,
+      0.545,
+      0.55,
+      0.555,
+      0.56,
+      0.565,
+      0.57,
+      0.575,
+      0.58,
+      0.585,
+      0.59,
+      0.595,
+      0.6,
+      0.605,
+      0.61,
+      0.615,
+      0.62,
+      0.625,
+      0.63,
+      0.635,
+      0.64,
+      0.645,
+      0.65,
+      0.655,
+      0.66,
+      0.665,
+      0.67,
+      0.675,
+      0.68,
+      0.685,
+      0.69,
+      0.695,
+      0.7,
+      0.705,
+      0.71,
+      0.715,
+      0.72,
+      0.725,
+      0.73,
+      0.735,
+      0.74,
+      0.745,
+      0.75,
+      0.755,
+      0.76,
+      0.765,
+      0.77,
+      0.775,
+      0.78,
+      0.785,
+      0.79,
+      0.795,
+      0.8,
+      0.805,
+      0.81,
+      0.815,
+      0.82,
+      0.825,
+      0.83,
+      0.835,
+      0.84,
+      0.845,
+      0.85,
+      0.855,
+      0.86,
+      0.865,
+      0.87,
+      0.875,
+      0.88,
+      0.885,
+      0.89,
+      0.895,
+      0.9,
+      0.905,
+      0.91,
+      0.915,
+      0.92,
+      0.925,
+      0.93,
+      0.935,
+      0.94,
+      0.945,
+      0.95,
+      0.955,
+      0.96,
+      0.965,
+      0.97,
+      0.975,
+      0.98,
+      0.985,
+      0.99,
+      0.995
+    ]
+  },
+  "failures": [],
+  "fit_cache_estimate": {
+    "points": 146924,
+    "records": 14116255
+  },
+  "geometry": "effective",
+  "gsd_range": [
+    0.00034526327244826366,
+    0.029047759899808005
+  ],
+  "limitations": [
+    "No automatic visual GT audit",
+    "No local area-weight validation",
+    "T labels not summarized"
+  ],
+  "passed": true,
+  "protocol": "supervised_a_v1",
+  "provenance": {
+    "config_sha256": "7ddb236398f9f1f06999250977954bde65f664f45c75271252a64473e416a6c7",
+    "observation_meta_sha256": "cc093da9de57b7285c969b55d0648494c634440141eb1ad956a3350a05234fe6",
+    "observation_records_sha256": "d310ebf98cf80a87650f30fa7a3dfcb4bb6438ccccb934cfe8b8199a330c3eea",
+    "regions_sha256": "e0b4cf9aacf87a3b02da0f020f1933f544c8cd60deff045ca08c3576d2a7a809",
+    "run_manifest_sha256": "b64d193e2cf994490ec350d565af5fef34fee7e1dc3f244d8d4769f2ff690f81"
+  },
+  "reference_gsd": 0.0017628474161028862,
+  "support": {
+    "C_cal": {
+      "corrosion": {
+        "G04": {
+          "known_negative": 823898,
+          "known_positive": 53078,
+          "negative_area": 1.8722067964074034,
+          "positive_area": 0.22947142403293314,
+          "unknown": 23024,
+          "usable_negative": 823898,
+          "usable_positive": 53078
+        },
+        "G09": {
+          "known_negative": 393605,
+          "known_positive": 143318,
+          "negative_area": 0.4452269757740962,
+          "positive_area": 0.21816461287786468,
+          "unknown": 63077,
+          "usable_negative": 393605,
+          "usable_positive": 143318
+        },
+        "G14": {
+          "known_negative": 161117,
+          "known_positive": 123158,
+          "negative_area": 0.15331507922509324,
+          "positive_area": 0.11719420376002557,
+          "unknown": 15725,
+          "usable_negative": 161117,
+          "usable_positive": 123158
+        },
+        "G15": {
+          "known_negative": 820808,
+          "known_positive": 59536,
+          "negative_area": 1.2226132312116544,
+          "positive_area": 0.11433177428379468,
+          "unknown": 19656,
+          "usable_negative": 820808,
+          "usable_positive": 59536
+        },
+        "G19": {
+          "known_negative": 299268,
+          "known_positive": 0,
+          "negative_area": 0.6132937103247624,
+          "positive_area": 0.0,
+          "unknown": 732,
+          "usable_negative": 299268,
+          "usable_positive": 0
+        },
+        "G21": {
+          "known_negative": 299440,
+          "known_positive": 0,
+          "negative_area": 0.18216627526659435,
+          "positive_area": 0.0,
+          "unknown": 560,
+          "usable_negative": 299440,
+          "usable_positive": 0
+        }
+      },
+      "crack": {
+        "G04": {
+          "known_negative": 874389,
+          "known_positive": 17296,
+          "negative_area": 2.1323204071686144,
+          "positive_area": 0.041814584986175116,
+          "unknown": 8315,
+          "usable_negative": 874389,
+          "usable_positive": 17296
+        },
+        "G09": {
+          "known_negative": 579175,
+          "known_positive": 2374,
+          "negative_area": 0.710715069477923,
+          "positive_area": 0.004413384169678832,
+          "unknown": 18451,
+          "usable_negative": 579175,
+          "usable_positive": 2374
+        },
+        "G14": {
+          "known_negative": 292796,
+          "known_positive": 3656,
+          "negative_area": 0.2786176625482749,
+          "positive_area": 0.0034789620564368816,
+          "unknown": 3548,
+          "usable_negative": 292796,
+          "usable_positive": 3656
+        },
+        "G15": {
+          "known_negative": 895449,
+          "known_positive": 454,
+          "negative_area": 1.3663277782087482,
+          "positive_area": 0.000812484165442525,
+          "unknown": 4097,
+          "usable_negative": 895449,
+          "usable_positive": 454
+        },
+        "G19": {
+          "known_negative": 291571,
+          "known_positive": 1815,
+          "negative_area": 0.5975201505443326,
+          "positive_area": 0.0037195025336469113,
+          "unknown": 6614,
+          "usable_negative": 291571,
+          "usable_positive": 1815
+        },
+        "G21": {
+          "known_negative": 299440,
+          "known_positive": 0,
+          "negative_area": 0.18216627526659435,
+          "positive_area": 0.0,
+          "unknown": 560,
+          "usable_negative": 299440,
+          "usable_positive": 0
+        }
+      },
+      "moisture": {
+        "G04": {
+          "known_negative": 770844,
+          "known_positive": 106015,
+          "negative_area": 1.6423288352118912,
+          "positive_area": 0.4586961021007137,
+          "unknown": 23141,
+          "usable_negative": 770844,
+          "usable_positive": 106015
+        },
+        "G09": {
+          "known_negative": 502271,
+          "known_positive": 55546,
+          "negative_area": 0.6455916278757756,
+          "positive_area": 0.04815108845893627,
+          "unknown": 42183,
+          "usable_negative": 502271,
+          "usable_positive": 55546
+        },
+        "G14": {
+          "known_negative": 270730,
+          "known_positive": 11691,
+          "negative_area": 0.2576201853225265,
+          "positive_area": 0.011124875656948464,
+          "unknown": 17579,
+          "usable_negative": 270730,
+          "usable_positive": 11691
+        },
+        "G15": {
+          "known_negative": 896322,
+          "known_positive": 0,
+          "negative_area": 1.3678901100951606,
+          "positive_area": 0.0,
+          "unknown": 3678,
+          "usable_negative": 896322,
+          "usable_positive": 0
+        },
+        "G19": {
+          "known_negative": 299268,
+          "known_positive": 0,
+          "negative_area": 0.6132937103247624,
+          "positive_area": 0.0,
+          "unknown": 732,
+          "usable_negative": 299268,
+          "usable_positive": 0
+        },
+        "G21": {
+          "known_negative": 299440,
+          "known_positive": 0,
+          "negative_area": 0.18216627526659435,
+          "positive_area": 0.0,
+          "unknown": 560,
+          "usable_negative": 299440,
+          "usable_positive": 0
+        }
+      },
+      "spalling": {
+        "G04": {
+          "known_negative": 894737,
+          "known_positive": 2127,
+          "negative_area": 2.184796503335648,
+          "positive_area": 0.003660838227619668,
+          "unknown": 3136,
+          "usable_negative": 894737,
+          "usable_positive": 2127
+        },
+        "G09": {
+          "known_negative": 461740,
+          "known_positive": 83105,
+          "negative_area": 0.6086773599324902,
+          "positive_area": 0.06654953813468859,
+          "unknown": 55155,
+          "usable_negative": 461740,
+          "usable_positive": 83105
+        },
+        "G14": {
+          "known_negative": 299490,
+          "known_positive": 0,
+          "negative_area": 0.28498751265926736,
+          "positive_area": 0.0,
+          "unknown": 510,
+          "usable_negative": 299490,
+          "usable_positive": 0
+        },
+        "G15": {
+          "known_negative": 459013,
+          "known_positive": 412123,
+          "negative_area": 0.49365446425366616,
+          "positive_area": 0.8242506892449883,
+          "unknown": 28864,
+          "usable_negative": 459013,
+          "usable_positive": 412123
+        },
+        "G19": {
+          "known_negative": 299268,
+          "known_positive": 0,
+          "negative_area": 0.6132937103247624,
+          "positive_area": 0.0,
+          "unknown": 732,
+          "usable_negative": 299268,
+          "usable_positive": 0
+        },
+        "G21": {
+          "known_negative": 299440,
+          "known_positive": 0,
+          "negative_area": 0.18216627526659435,
+          "positive_area": 0.0,
+          "unknown": 560,
+          "usable_negative": 299440,
+          "usable_positive": 0
+        }
+      },
+      "surface": {
+        "G04": {
+          "known_negative": 826634,
+          "known_positive": 63746,
+          "negative_area": 1.8837159553005467,
+          "positive_area": 0.27581042045476667,
+          "unknown": 9620,
+          "usable_negative": 826634,
+          "usable_positive": 63746
+        },
+        "G09": {
+          "known_negative": 585488,
+          "known_positive": 0,
+          "negative_area": 0.7224512507176795,
+          "positive_area": 0.0,
+          "unknown": 14512,
+          "usable_negative": 585488,
+          "usable_positive": 0
+        },
+        "G14": {
+          "known_negative": 299490,
+          "known_positive": 0,
+          "negative_area": 0.28498751265926736,
+          "positive_area": 0.0,
+          "unknown": 510,
+          "usable_negative": 299490,
+          "usable_positive": 0
+        },
+        "G15": {
+          "known_negative": 895443,
+          "known_positive": 583,
+          "negative_area": 1.3660128235902973,
+          "positive_area": 0.0012451172153984352,
+          "unknown": 3974,
+          "usable_negative": 895443,
+          "usable_positive": 583
+        },
+        "G19": {
+          "known_negative": 254469,
+          "known_positive": 40881,
+          "negative_area": 0.5214865510934413,
+          "positive_area": 0.08377795210910158,
+          "unknown": 4650,
+          "usable_negative": 254469,
+          "usable_positive": 40881
+        },
+        "G21": {
+          "known_negative": 299440,
+          "known_positive": 0,
+          "negative_area": 0.18216627526659435,
+          "positive_area": 0.0,
+          "unknown": 560,
+          "usable_negative": 299440,
+          "usable_positive": 0
+        }
+      }
+    },
+    "C_fit": {
+      "corrosion": {
+        "G01": {
+          "known_negative": 1169409,
+          "known_positive": 15695,
+          "negative_area": 1.404732138957008,
+          "positive_area": 0.031607997440092975,
+          "unknown": 14896,
+          "usable_negative": 1169409,
+          "usable_positive": 15695
+        },
+        "G02": {
+          "known_negative": 299166,
+          "known_positive": 0,
+          "negative_area": 0.37628777231033117,
+          "positive_area": 0.0,
+          "unknown": 834,
+          "usable_negative": 299166,
+          "usable_positive": 0
+        },
+        "G05": {
+          "known_negative": 146534,
+          "known_positive": 100100,
+          "negative_area": 0.3098715265656349,
+          "positive_area": 0.21167878996833528,
+          "unknown": 53366,
+          "usable_negative": 146534,
+          "usable_positive": 100100
+        },
+        "G06": {
+          "known_negative": 299527,
+          "known_positive": 0,
+          "negative_area": 0.3901980129411239,
+          "positive_area": 0.0,
+          "unknown": 473,
+          "usable_negative": 299527,
+          "usable_positive": 0
+        },
+        "G07": {
+          "known_negative": 269795,
+          "known_positive": 26552,
+          "negative_area": 0.11588773412894887,
+          "positive_area": 0.011405145079011289,
+          "unknown": 3653,
+          "usable_negative": 269795,
+          "usable_positive": 26552
+        },
+        "G10": {
+          "known_negative": 261509,
+          "known_positive": 29149,
+          "negative_area": 0.6254827067540623,
+          "positive_area": 0.06971918908784844,
+          "unknown": 9342,
+          "usable_negative": 261509,
+          "usable_positive": 29149
+        },
+        "G12": {
+          "known_negative": 598113,
+          "known_positive": 0,
+          "negative_area": 2.304050467278196,
+          "positive_area": 0.0,
+          "unknown": 1887,
+          "usable_negative": 598113,
+          "usable_positive": 0
+        },
+        "G13": {
+          "known_negative": 283283,
+          "known_positive": 8322,
+          "negative_area": 0.9774936057852013,
+          "positive_area": 0.028715813470432196,
+          "unknown": 8395,
+          "usable_negative": 283283,
+          "usable_positive": 8322
+        },
+        "G16": {
+          "known_negative": 265758,
+          "known_positive": 23536,
+          "negative_area": 0.22655584657975067,
+          "positive_area": 0.02006418773884892,
+          "unknown": 10706,
+          "usable_negative": 265758,
+          "usable_positive": 23536
+        },
+        "G17": {
+          "known_negative": 204188,
+          "known_positive": 88173,
+          "negative_area": 0.2588688556438895,
+          "positive_area": 0.11178543111587691,
+          "unknown": 7639,
+          "usable_negative": 204188,
+          "usable_positive": 88173
+        },
+        "G20": {
+          "known_negative": 299486,
+          "known_positive": 0,
+          "negative_area": 0.26787052181316234,
+          "positive_area": 0.0,
+          "unknown": 514,
+          "usable_negative": 299486,
+          "usable_positive": 0
+        },
+        "G22": {
+          "known_negative": 299086,
+          "known_positive": 0,
+          "negative_area": 0.23551785759472632,
+          "positive_area": 0.0,
+          "unknown": 914,
+          "usable_negative": 299086,
+          "usable_positive": 0
+        },
+        "G23": {
+          "known_negative": 299455,
+          "known_positive": 0,
+          "negative_area": 0.16171221158500407,
+          "positive_area": 0.0,
+          "unknown": 545,
+          "usable_negative": 299455,
+          "usable_positive": 0
+        }
+      },
+      "crack": {
+        "G01": {
+          "known_negative": 1142629,
+          "known_positive": 29130,
+          "negative_area": 1.3921426361137637,
+          "positive_area": 0.029778606869046216,
+          "unknown": 28241,
+          "usable_negative": 1142629,
+          "usable_positive": 29130
+        },
+        "G02": {
+          "known_negative": 286713,
+          "known_positive": 8840,
+          "negative_area": 0.36062452304878223,
+          "positive_area": 0.011118856779257426,
+          "unknown": 4447,
+          "usable_negative": 286713,
+          "usable_positive": 8840
+        },
+        "G05": {
+          "known_negative": 299423,
+          "known_positive": 0,
+          "negative_area": 0.6331818014854032,
+          "positive_area": 0.0,
+          "unknown": 577,
+          "usable_negative": 299423,
+          "usable_positive": 0
+        },
+        "G06": {
+          "known_negative": 293315,
+          "known_positive": 4668,
+          "negative_area": 0.38210555364232857,
+          "positive_area": 0.006081068899996215,
+          "unknown": 2017,
+          "usable_negative": 293315,
+          "usable_positive": 4668
+        },
+        "G07": {
+          "known_negative": 299822,
+          "known_positive": 0,
+          "negative_area": 0.12878553057695552,
+          "positive_area": 0.0,
+          "unknown": 178,
+          "usable_negative": 299822,
+          "usable_positive": 0
+        },
+        "G10": {
+          "known_negative": 289945,
+          "known_positive": 4012,
+          "negative_area": 0.6934965274992698,
+          "positive_area": 0.009595985681170812,
+          "unknown": 6043,
+          "usable_negative": 289945,
+          "usable_positive": 4012
+        },
+        "G12": {
+          "known_negative": 591335,
+          "known_positive": 4096,
+          "negative_area": 2.2771657250966855,
+          "positive_area": 0.01653936883722333,
+          "unknown": 4569,
+          "usable_negative": 591335,
+          "usable_positive": 4096
+        },
+        "G13": {
+          "known_negative": 295153,
+          "known_positive": 3091,
+          "negative_area": 1.0184521140637435,
+          "positive_area": 0.010665774986434262,
+          "unknown": 1756,
+          "usable_negative": 295153,
+          "usable_positive": 3091
+        },
+        "G16": {
+          "known_negative": 274594,
+          "known_positive": 14542,
+          "negative_area": 0.23408844187463798,
+          "positive_area": 0.012396899137421017,
+          "unknown": 10864,
+          "usable_negative": 274594,
+          "usable_positive": 14542
+        },
+        "G17": {
+          "known_negative": 298203,
+          "known_positive": 860,
+          "negative_area": 0.3780607545966207,
+          "positive_area": 0.0010903050906700934,
+          "unknown": 937,
+          "usable_negative": 298203,
+          "usable_positive": 860
+        },
+        "G20": {
+          "known_negative": 299486,
+          "known_positive": 0,
+          "negative_area": 0.26787052181316234,
+          "positive_area": 0.0,
+          "unknown": 514,
+          "usable_negative": 299486,
+          "usable_positive": 0
+        },
+        "G22": {
+          "known_negative": 299086,
+          "known_positive": 0,
+          "negative_area": 0.23551785759472632,
+          "positive_area": 0.0,
+          "unknown": 914,
+          "usable_negative": 299086,
+          "usable_positive": 0
+        },
+        "G23": {
+          "known_negative": 299455,
+          "known_positive": 0,
+          "negative_area": 0.16171221158500407,
+          "positive_area": 0.0,
+          "unknown": 545,
+          "usable_negative": 299455,
+          "usable_positive": 0
+        }
+      },
+      "moisture": {
+        "G01": {
+          "known_negative": 1181654,
+          "known_positive": 2851,
+          "negative_area": 1.4293922172401516,
+          "positive_area": 0.005741599280134124,
+          "unknown": 15495,
+          "usable_negative": 1181654,
+          "usable_positive": 2851
+        },
+        "G02": {
+          "known_negative": 299166,
+          "known_positive": 0,
+          "negative_area": 0.37628777231033117,
+          "positive_area": 0.0,
+          "unknown": 834,
+          "usable_negative": 299166,
+          "usable_positive": 0
+        },
+        "G05": {
+          "known_negative": 287696,
+          "known_positive": 2083,
+          "negative_area": 0.6083830285587433,
+          "positive_area": 0.0044048643307097145,
+          "unknown": 10221,
+          "usable_negative": 287696,
+          "usable_positive": 2083
+        },
+        "G06": {
+          "known_negative": 299527,
+          "known_positive": 0,
+          "negative_area": 0.3901980129411239,
+          "positive_area": 0.0,
+          "unknown": 473,
+          "usable_negative": 299527,
+          "usable_positive": 0
+        },
+        "G07": {
+          "known_negative": 299822,
+          "known_positive": 0,
+          "negative_area": 0.12878553057695552,
+          "positive_area": 0.0,
+          "unknown": 178,
+          "usable_negative": 299822,
+          "usable_positive": 0
+        },
+        "G10": {
+          "known_negative": 284809,
+          "known_positive": 7031,
+          "negative_area": 0.6812121350619587,
+          "positive_area": 0.016816893151623123,
+          "unknown": 8160,
+          "usable_negative": 284809,
+          "usable_positive": 7031
+        },
+        "G12": {
+          "known_negative": 598113,
+          "known_positive": 0,
+          "negative_area": 2.304050467278196,
+          "positive_area": 0.0,
+          "unknown": 1887,
+          "usable_negative": 598113,
+          "usable_positive": 0
+        },
+        "G13": {
+          "known_negative": 150886,
+          "known_positive": 128258,
+          "negative_area": 0.5206457860249498,
+          "positive_area": 0.4425658260142626,
+          "unknown": 20856,
+          "usable_negative": 150886,
+          "usable_positive": 128258
+        },
+        "G16": {
+          "known_negative": 174947,
+          "known_positive": 99774,
+          "negative_area": 0.14914044240093483,
+          "positive_area": 0.08505626561250478,
+          "unknown": 25279,
+          "usable_negative": 174947,
+          "usable_positive": 99774
+        },
+        "G17": {
+          "known_negative": 298545,
+          "known_positive": 610,
+          "negative_area": 0.3784943410396546,
+          "positive_area": 0.0007733559364055313,
+          "unknown": 845,
+          "usable_negative": 298545,
+          "usable_positive": 610
+        },
+        "G20": {
+          "known_negative": 299486,
+          "known_positive": 0,
+          "negative_area": 0.26787052181316234,
+          "positive_area": 0.0,
+          "unknown": 514,
+          "usable_negative": 299486,
+          "usable_positive": 0
+        },
+        "G22": {
+          "known_negative": 299086,
+          "known_positive": 0,
+          "negative_area": 0.23551785759472632,
+          "positive_area": 0.0,
+          "unknown": 914,
+          "usable_negative": 299086,
+          "usable_positive": 0
+        },
+        "G23": {
+          "known_negative": 299455,
+          "known_positive": 0,
+          "negative_area": 0.16171221158500407,
+          "positive_area": 0.0,
+          "unknown": 545,
+          "usable_negative": 299455,
+          "usable_positive": 0
+        }
+      },
+      "spalling": {
+        "G01": {
+          "known_negative": 1186236,
+          "known_positive": 0,
+          "negative_area": 1.4386198594364248,
+          "positive_area": 0.0,
+          "unknown": 13764,
+          "usable_negative": 1186236,
+          "usable_positive": 0
+        },
+        "G02": {
+          "known_negative": 299166,
+          "known_positive": 0,
+          "negative_area": 0.37628777231033117,
+          "positive_area": 0.0,
+          "unknown": 834,
+          "usable_negative": 299166,
+          "usable_positive": 0
+        },
+        "G05": {
+          "known_negative": 299423,
+          "known_positive": 0,
+          "negative_area": 0.6331818014854032,
+          "positive_area": 0.0,
+          "unknown": 577,
+          "usable_negative": 299423,
+          "usable_positive": 0
+        },
+        "G06": {
+          "known_negative": 299527,
+          "known_positive": 0,
+          "negative_area": 0.3901980129411239,
+          "positive_area": 0.0,
+          "unknown": 473,
+          "usable_negative": 299527,
+          "usable_positive": 0
+        },
+        "G07": {
+          "known_negative": 299822,
+          "known_positive": 0,
+          "negative_area": 0.12878553057695552,
+          "positive_area": 0.0,
+          "unknown": 178,
+          "usable_negative": 299822,
+          "usable_positive": 0
+        },
+        "G10": {
+          "known_negative": 290963,
+          "known_positive": 1392,
+          "negative_area": 0.6959314012339239,
+          "positive_area": 0.003329414772729254,
+          "unknown": 7645,
+          "usable_negative": 290963,
+          "usable_positive": 1392
+        },
+        "G12": {
+          "known_negative": 597972,
+          "known_positive": 85,
+          "negative_area": 2.3034142715376698,
+          "positive_area": 0.000383522254927306,
+          "unknown": 1943,
+          "usable_negative": 597972,
+          "usable_positive": 85
+        },
+        "G13": {
+          "known_negative": 299316,
+          "known_positive": 0,
+          "negative_area": 1.0328169219797987,
+          "positive_area": 0.0,
+          "unknown": 684,
+          "usable_negative": 299316,
+          "usable_positive": 0
+        },
+        "G16": {
+          "known_negative": 293248,
+          "known_positive": 85,
+          "negative_area": 0.24999077693924063,
+          "positive_area": 7.246158896168243e-05,
+          "unknown": 6667,
+          "usable_negative": 293248,
+          "usable_positive": 85
+        },
+        "G17": {
+          "known_negative": 299494,
+          "known_positive": 0,
+          "negative_area": 0.3796974800292429,
+          "positive_area": 0.0,
+          "unknown": 506,
+          "usable_negative": 299494,
+          "usable_positive": 0
+        },
+        "G20": {
+          "known_negative": 299486,
+          "known_positive": 0,
+          "negative_area": 0.26787052181316234,
+          "positive_area": 0.0,
+          "unknown": 514,
+          "usable_negative": 299486,
+          "usable_positive": 0
+        },
+        "G22": {
+          "known_negative": 299086,
+          "known_positive": 0,
+          "negative_area": 0.23551785759472632,
+          "positive_area": 0.0,
+          "unknown": 914,
+          "usable_negative": 299086,
+          "usable_positive": 0
+        },
+        "G23": {
+          "known_negative": 299455,
+          "known_positive": 0,
+          "negative_area": 0.16171221158500407,
+          "positive_area": 0.0,
+          "unknown": 545,
+          "usable_negative": 299455,
+          "usable_positive": 0
+        }
+      },
+      "surface": {
+        "G01": {
+          "known_negative": 1020620,
+          "known_positive": 152749,
+          "negative_area": 1.1050875176690824,
+          "positive_area": 0.3076196241463372,
+          "unknown": 26631,
+          "usable_negative": 1020620,
+          "usable_positive": 152749
+        },
+        "G02": {
+          "known_negative": 299166,
+          "known_positive": 0,
+          "negative_area": 0.37628777231033117,
+          "positive_area": 0.0,
+          "unknown": 834,
+          "usable_negative": 299166,
+          "usable_positive": 0
+        },
+        "G05": {
+          "known_negative": 155207,
+          "known_positive": 72250,
+          "negative_area": 0.3282120874586955,
+          "positive_area": 0.15278514061151077,
+          "unknown": 72543,
+          "usable_negative": 155207,
+          "usable_positive": 72250
+        },
+        "G06": {
+          "known_negative": 299527,
+          "known_positive": 0,
+          "negative_area": 0.3901980129411239,
+          "positive_area": 0.0,
+          "unknown": 473,
+          "usable_negative": 299527,
+          "usable_positive": 0
+        },
+        "G07": {
+          "known_negative": 299822,
+          "known_positive": 0,
+          "negative_area": 0.12878553057695552,
+          "positive_area": 0.0,
+          "unknown": 178,
+          "usable_negative": 299822,
+          "usable_positive": 0
+        },
+        "G10": {
+          "known_negative": 199180,
+          "known_positive": 63474,
+          "negative_area": 0.4764028982990034,
+          "positive_area": 0.1518184434513051,
+          "unknown": 37346,
+          "usable_negative": 199180,
+          "usable_positive": 63474
+        },
+        "G12": {
+          "known_negative": 222437,
+          "known_positive": 357016,
+          "negative_area": 0.8501438031174744,
+          "positive_area": 1.3867987864348241,
+          "unknown": 20547,
+          "usable_negative": 222437,
+          "usable_positive": 357016
+        },
+        "G13": {
+          "known_negative": 362,
+          "known_positive": 298804,
+          "negative_area": 0.0012491137318308646,
+          "positive_area": 1.0310502196850542,
+          "unknown": 834,
+          "usable_negative": 362,
+          "usable_positive": 298804
+        },
+        "G16": {
+          "known_negative": 296962,
+          "known_positive": 0,
+          "negative_area": 0.2531569221322252,
+          "positive_area": 0.0,
+          "unknown": 3038,
+          "usable_negative": 296962,
+          "usable_positive": 0
+        },
+        "G17": {
+          "known_negative": 299494,
+          "known_positive": 0,
+          "negative_area": 0.3796974800292429,
+          "positive_area": 0.0,
+          "unknown": 506,
+          "usable_negative": 299494,
+          "usable_positive": 0
+        },
+        "G20": {
+          "known_negative": 299486,
+          "known_positive": 0,
+          "negative_area": 0.26787052181316234,
+          "positive_area": 0.0,
+          "unknown": 514,
+          "usable_negative": 299486,
+          "usable_positive": 0
+        },
+        "G22": {
+          "known_negative": 299086,
+          "known_positive": 0,
+          "negative_area": 0.23551785759472632,
+          "positive_area": 0.0,
+          "unknown": 914,
+          "usable_negative": 299086,
+          "usable_positive": 0
+        },
+        "G23": {
+          "known_negative": 299455,
+          "known_positive": 0,
+          "negative_area": 0.16171221158500407,
+          "positive_area": 0.0,
+          "unknown": 545,
+          "usable_negative": 299455,
+          "usable_positive": 0
+        }
+      }
+    }
+  }
+}

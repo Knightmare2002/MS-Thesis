@@ -1,0 +1,37 @@
+[2026-12-06 18:38:23 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a fit: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/fit_v2.json
+[2026-12-06 18:38:23 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v2.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 9 x beta 4 x alpha 9, 199 thresholds; tempering design_effect, fit_offset True, fit_min_view_gsd [0.0015, 0.003, 0.006]
+[2026-12-06 18:38:24 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 18:38:31 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 18:38:32 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 18:38:33 | +0:00:10 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 18:38:33 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 18:38:33 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 18:38:33 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 18:38:33 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 18:38:34 | +0:00:10 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 18:38:34 | +0:00:10 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 18:38:34 | +0:00:11 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 18:38:34 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 18:38:35 | +0:00:11 | RSS 0.9 GiB] fit: 146,924 sampled C_fit points in 13 regions, geometry effective
+[2026-12-06 18:38:35 | +0:00:12 | RSS 0.9 GiB] fit cache: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 146,924 points...
+[2026-12-06 18:39:04 | +0:00:41 | RSS 1.7 GiB] fit cache: log done, 23 blocks, 146,218/146,924 points with records, 14,116,255 records, 0:00:29
+[2026-12-06 18:39:05 | +0:00:42 | RSS 1.8 GiB] fit: cached 14,116,255 observations
+[2026-12-06 18:39:06 | +0:00:43 | RSS 1.8 GiB] fit: replica 1 min_view_gsd 0.0015: 7,932,609/14,116,255 observations, 145,892/146,924 points with >=1 view
+[2026-12-06 18:39:06 | +0:00:43 | RSS 1.8 GiB] fit: replica 2 min_view_gsd 0.003: 2,214,326/14,116,255 observations, 113,911/146,924 points with >=1 view
+[2026-12-06 18:39:06 | +0:00:43 | RSS 1.8 GiB] fit: replica 3 min_view_gsd 0.006: 301,795/14,116,255 observations, 35,453/146,924 points with >=1 view
+[2026-12-06 18:39:06 | +0:00:43 | RSS 3.1 GiB] fit crack: 93,845 positive / 321,438 negative usable sampled points, 24,564,985 observations, 36 (g50, beta) pairs
+[2026-12-06 18:41:14 | +0:02:51 | RSS 3.2 GiB] fit crack: grid done, censored best nll 0.04273 (g50 0.008, beta 2.0, r 1.0, prior 0.0045 vs rho 0.0121); 20.0%, ETA 0:08:32 (end ~18:49:46)
+[2026-12-06 18:41:14 | +0:02:51 | RSS 3.2 GiB] fit crack: optimum on grid boundary: llr alpha, pi_mean beta, pi_llr beta/alpha, censored beta/alpha
+[2026-12-06 18:41:14 | +0:02:51 | RSS 3.2 GiB] fit spalling: 6,206 positive / 408,262 negative usable sampled points, 24,564,985 observations, 36 (g50, beta) pairs
+[2026-12-06 18:43:31 | +0:05:07 | RSS 3.2 GiB] fit spalling: grid done, censored best nll 0.00344 (g50 0.002, beta 0.5, r 0.5, prior 0.0003 vs rho 0.0299); 40.0%, ETA 0:06:37 (end ~18:50:08)
+[2026-12-06 18:43:31 | +0:05:07 | RSS 3.2 GiB] fit spalling: optimum on grid boundary: pi_mean beta, pi_llr beta
+[2026-12-06 18:43:31 | +0:05:08 | RSS 3.2 GiB] fit corrosion: 117,532 positive / 293,131 negative usable sampled points, 24,564,985 observations, 36 (g50, beta) pairs
+[2026-12-06 18:45:31 | +0:07:07 | RSS 3.2 GiB] fit corrosion: grid done, censored best nll 0.05290 (g50 0.004, beta 2.0, r 0.7, prior 0.0128 vs rho 0.0247); 60.0%, ETA 0:04:16 (end ~18:49:47)
+[2026-12-06 18:45:31 | +0:07:07 | RSS 3.2 GiB] fit corrosion: optimum on grid boundary: pi_mean g50/beta, pi_llr beta, censored beta
+[2026-12-06 18:45:31 | +0:07:08 | RSS 3.2 GiB] fit moisture: 85,723 positive / 325,068 negative usable sampled points, 24,564,985 observations, 36 (g50, beta) pairs
+[2026-12-06 18:47:30 | +0:09:07 | RSS 3.2 GiB] fit moisture: grid done, censored best nll 0.11183 (g50 0.064, beta 2.0, r 0.5, prior 0.0225 vs rho 0.0313); 80.0%, ETA 0:02:06 (end ~18:49:36)
+[2026-12-06 18:47:30 | +0:09:07 | RSS 3.2 GiB] fit moisture: optimum on grid boundary: pi_mean beta, censored g50/beta
+[2026-12-06 18:47:30 | +0:09:07 | RSS 3.2 GiB] fit surface: 126,672 positive / 275,968 negative usable sampled points, 24,564,985 observations, 36 (g50, beta) pairs
+[2026-12-06 18:49:29 | +0:11:06 | RSS 3.2 GiB] fit surface: grid done, censored best nll 0.22827 (g50 0.064, beta 1.0, r 0.5, prior 0.2388 vs rho 0.1120); 100.0%, ETA 0:00:00 (end ~18:49:29)
+[2026-12-06 18:49:29 | +0:11:06 | RSS 3.2 GiB] fit surface: optimum on grid boundary: pi_mean beta, pi_llr beta, censored g50
+[2026-12-06 18:49:29 | +0:11:06 | RSS 0.6 GiB] supervised_direction_a fit: done, written /media/sam/SSSD/bridge_26112026/direction_a/fit_v2.json

@@ -1,0 +1,30 @@
+{
+  "calibration_sha256": "aa7a7821ace11211d91e22895fc2ee2a404aa5a019ca28800f6bd9b8f0a5dc61",
+  "classes": {
+    "corrosion": {
+      "alpha": 1.0,
+      "rho": 0.024680622039153634
+    },
+    "crack": {
+      "alpha": 1.0,
+      "rho": 0.012121749274821025
+    },
+    "moisture": {
+      "alpha": 1.0,
+      "rho": 0.03127764940528835
+    },
+    "spalling": {
+      "alpha": 1.0,
+      "rho": 0.029859215399590834
+    },
+    "surface": {
+      "alpha": 1.0,
+      "rho": 0.11204506121181344
+    }
+  },
+  "gsd": "effective",
+  "gsd_units": "source_units_per_map_px",
+  "min_cos": 0.0872,
+  "p_clip": 0.0001,
+  "source": "/media/sam/SSSD/Thesis/MS-Thesis/outputs/runs/p1ml_t13_upernet_convnext_base_512_ade20k_reg/eval_curves/probability_calibration.json"
+}

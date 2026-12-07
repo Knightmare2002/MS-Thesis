@@ -1,0 +1,2072 @@
+{
+  "combine": "agree",
+  "buffer": 0.5,
+  "n_points": 10500000,
+  "blocks": {
+    "1": {
+      "group": "G01",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9637133333333333,
+      "observed_view2": 0.9633666666666667,
+      "unknown_fraction": {
+        "crack": 0.041806666666666666,
+        "spalling": 0.03446,
+        "corrosion": 0.038233333333333334,
+        "moisture": 0.04023,
+        "surface": 0.07735
+      },
+      "positive_area_fraction": {
+        "crack": 0.010813333333333333,
+        "spalling": 0.0,
+        "corrosion": 0.052316666666666664,
+        "moisture": 0.009503333333333334,
+        "surface": 0.5091633333333333
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 288462,
+          "pos_view1": 0.014497576803877114,
+          "pos_view2": 0.0155861083955599,
+          "dice": 0.7460244295920719,
+          "kappa": 0.7421509831946221
+        },
+        "spalling": {
+          "n_both": 288462,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 288462,
+          "pos_view1": 0.055255111591821456,
+          "pos_view2": 0.05748764135310717,
+          "dice": 0.9651927925711826,
+          "kappa": 0.9631143108312878
+        },
+        "moisture": {
+          "n_both": 288462,
+          "pos_view1": 0.01105864897282831,
+          "pos_view2": 0.014709043132197655,
+          "dice": 0.7671196017758644,
+          "kappa": 0.7641418266478438
+        },
+        "surface": {
+          "n_both": 288462,
+          "pos_view1": 0.5361191422093725,
+          "pos_view2": 0.5675305586177729,
+          "dice": 0.9595836173400636,
+          "kappa": 0.9099099718646105
+        }
+      },
+      "point_spacing_mm_est": 1.4191157848146043
+    },
+    "2": {
+      "group": "G01",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9937,
+      "observed_view2": 0.9939233333333334,
+      "unknown_fraction": {
+        "crack": 0.020173333333333335,
+        "spalling": 0.0039366666666666664,
+        "corrosion": 0.0039366666666666664,
+        "moisture": 0.0039366666666666664,
+        "surface": 0.0039366666666666664
+      },
+      "positive_area_fraction": {
+        "crack": 0.022313333333333334,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297468,
+          "pos_view1": 0.03170761224736778,
+          "pos_view2": 0.0296737800368443,
+          "dice": 0.7332274494769703,
+          "kappa": 0.7247903467823379
+        },
+        "spalling": {
+          "n_both": 297468,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297468,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297468,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297468,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.198814627843229
+    },
+    "3": {
+      "group": "G01",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.99212,
+      "observed_view2": 0.9914833333333334,
+      "unknown_fraction": {
+        "crack": 0.010133333333333333,
+        "spalling": 0.0048066666666666666,
+        "corrosion": 0.0048066666666666666,
+        "moisture": 0.0048066666666666666,
+        "surface": 0.0048066666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.007536666666666666,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 296523,
+          "pos_view1": 0.009773272225088779,
+          "pos_view2": 0.010865936200564544,
+          "dice": 0.7388888888888889,
+          "kappa": 0.7361739391216318
+        },
+        "spalling": {
+          "n_both": 296523,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 296523,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 296523,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 296523,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.8459041287868722
+    },
+    "4": {
+      "group": "G01",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9946,
+      "observed_view2": 0.9948233333333333,
+      "unknown_fraction": {
+        "crack": 0.022023333333333332,
+        "spalling": 0.0026766666666666666,
+        "corrosion": 0.0026766666666666666,
+        "moisture": 0.0026766666666666666,
+        "surface": 0.0026766666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.05643666666666667,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297630,
+          "pos_view1": 0.06505392601552262,
+          "pos_view2": 0.0681786110271142,
+          "dice": 0.8536339335249912,
+          "kappa": 0.8431938377112814
+        },
+        "spalling": {
+          "n_both": 297630,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297630,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297630,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297630,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.8421363067643642
+    },
+    "7": {
+      "group": "G02",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9945133333333334,
+      "observed_view2": 0.9940966666666666,
+      "unknown_fraction": {
+        "crack": 0.014823333333333334,
+        "spalling": 0.00278,
+        "corrosion": 0.00278,
+        "moisture": 0.00278,
+        "surface": 0.00278
+      },
+      "positive_area_fraction": {
+        "crack": 0.029466666666666665,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297417,
+          "pos_view1": 0.031454153595793115,
+          "pos_view2": 0.04012548038612453,
+          "dice": 0.8302879421297383,
+          "kappa": 0.8240843498310177
+        },
+        "spalling": {
+          "n_both": 297417,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297417,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297417,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297417,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.1215120277655455
+    },
+    "8": {
+      "group": "G03",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.82928,
+      "observed_view2": 0.9853966666666667,
+      "unknown_fraction": {
+        "crack": 0.017636666666666665,
+        "spalling": 0.039233333333333335,
+        "corrosion": 0.03175,
+        "moisture": 0.13073666666666667,
+        "surface": 0.07833333333333334
+      },
+      "positive_area_fraction": {
+        "crack": 0.01754,
+        "spalling": 0.20243666666666665,
+        "corrosion": 0.037656666666666665,
+        "moisture": 0.03716,
+        "surface": 0.08946
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 247746,
+          "pos_view1": 0.01510014288828074,
+          "pos_view2": 0.016876155417241853,
+          "dice": 0.7541024993688462,
+          "kappa": 0.7501197002692755
+        },
+        "spalling": {
+          "n_both": 247746,
+          "pos_view1": 0.25221396107303445,
+          "pos_view2": 0.2699296860494216,
+          "dice": 0.9348557116242395,
+          "kappa": 0.9118753273561194
+        },
+        "corrosion": {
+          "n_both": 247746,
+          "pos_view1": 0.05147610859509336,
+          "pos_view2": 0.04251531810806229,
+          "dice": 0.7345185948638667,
+          "kappa": 0.721551653768539
+        },
+        "moisture": {
+          "n_both": 247746,
+          "pos_view1": 0.11249021174913015,
+          "pos_view2": 0.044485077458364615,
+          "dice": 0.07744921573669324,
+          "kappa": 0.014624651896164846
+        },
+        "surface": {
+          "n_both": 247746,
+          "pos_view1": 0.13529986356994664,
+          "pos_view2": 0.16231543597071194,
+          "dice": 0.7266217297546553,
+          "kappa": 0.6792910165276712
+        }
+      },
+      "point_spacing_mm_est": 1.5379730054104848
+    },
+    "9": {
+      "group": "G04",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9957966666666667,
+      "observed_view2": 0.99586,
+      "unknown_fraction": {
+        "crack": 0.010293333333333333,
+        "spalling": 0.0025766666666666668,
+        "corrosion": 0.06971333333333334,
+        "moisture": 0.07027333333333333,
+        "surface": 0.025203333333333335
+      },
+      "positive_area_fraction": {
+        "crack": 0.018593333333333333,
+        "spalling": 0.0006833333333333333,
+        "corrosion": 0.17671666666666666,
+        "moisture": 0.3533833333333333,
+        "surface": 0.21248666666666666
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 298192,
+          "pos_view1": 0.019953586950689488,
+          "pos_view2": 0.025476873960401353,
+          "dice": 0.8233557245146527,
+          "kappa": 0.819312021724412
+        },
+        "spalling": {
+          "n_both": 298192,
+          "pos_view1": 0.0007813757579009497,
+          "pos_view2": 0.000855153726458121,
+          "dice": 0.8401639344262295,
+          "kappa": 0.8400333053491887
+        },
+        "corrosion": {
+          "n_both": 298192,
+          "pos_view1": 0.18178220743681922,
+          "pos_view2": 0.2410762193486076,
+          "dice": 0.8396500995297121,
+          "kappa": 0.7977239212285416
+        },
+        "moisture": {
+          "n_both": 298192,
+          "pos_view1": 0.3799464774373558,
+          "pos_view2": 0.3992662445672587,
+          "dice": 0.9122592584622667,
+          "kappa": 0.856311859010967
+        },
+        "surface": {
+          "n_both": 298192,
+          "pos_view1": 0.23344690669099105,
+          "pos_view2": 0.2171285614637549,
+          "dice": 0.9488977210140074,
+          "kappa": 0.9340622360727813
+        }
+      },
+      "point_spacing_mm_est": 2.080074385142607
+    },
+    "10": {
+      "group": "G04",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9935066666666666,
+      "observed_view2": 0.9946966666666667,
+      "unknown_fraction": {
+        "crack": 0.00874,
+        "spalling": 0.0032366666666666668,
+        "corrosion": 0.0032366666666666668,
+        "moisture": 0.0032366666666666668,
+        "surface": 0.0032366666666666668
+      },
+      "positive_area_fraction": {
+        "crack": 0.0245,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297432,
+          "pos_view1": 0.02781139890798569,
+          "pos_view2": 0.02708854460851556,
+          "dice": 0.8988915426541736,
+          "kappa": 0.8960382914253336
+        },
+        "spalling": {
+          "n_both": 297432,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297432,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297432,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297432,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.2441005534029927
+    },
+    "11": {
+      "group": "G04",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9484,
+      "observed_view2": 0.9945933333333333,
+      "unknown_fraction": {
+        "crack": 0.008683333333333333,
+        "spalling": 0.00464,
+        "corrosion": 0.0037966666666666665,
+        "moisture": 0.0036266666666666665,
+        "surface": 0.0036266666666666665
+      },
+      "positive_area_fraction": {
+        "crack": 0.01456,
+        "spalling": 0.006406666666666666,
+        "corrosion": 0.00021,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 283986,
+          "pos_view1": 0.0172121160902298,
+          "pos_view2": 0.016933933362912258,
+          "dice": 0.8435598638754254,
+          "kappa": 0.840842748535824
+        },
+        "spalling": {
+          "n_both": 283986,
+          "pos_view1": 0.007239793510947723,
+          "pos_view2": 0.007366560323396224,
+          "dice": 0.926711668273867,
+          "kappa": 0.9261725338394189
+        },
+        "corrosion": {
+          "n_both": 283986,
+          "pos_view1": 0.0002746614269717521,
+          "pos_view2": 0.0003486087342333777,
+          "dice": 0.711864406779661,
+          "kappa": 0.7117758503777555
+        },
+        "moisture": {
+          "n_both": 283986,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 283986,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.201339607551541
+    },
+    "12": {
+      "group": "G05",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.99643,
+      "observed_view2": 0.99578,
+      "unknown_fraction": {
+        "crack": 0.0019233333333333333,
+        "spalling": 0.0019233333333333333,
+        "corrosion": 0.17788666666666667,
+        "moisture": 0.03407,
+        "surface": 0.24181
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.33366666666666667,
+        "moisture": 0.0069433333333333335,
+        "surface": 0.24083333333333334
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 298240,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 298240,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 298240,
+          "pos_view1": 0.4932705203862661,
+          "pos_view2": 0.3547545600858369,
+          "dice": 0.7912777019947413,
+          "kappa": 0.6446070312414687
+        },
+        "moisture": {
+          "n_both": 298240,
+          "pos_view1": 0.007463787553648069,
+          "pos_view2": 0.038841201716738195,
+          "dice": 0.30166545981173065,
+          "kappa": 0.2928104309400831
+        },
+        "surface": {
+          "n_both": 298240,
+          "pos_view1": 0.3229446083690987,
+          "pos_view2": 0.40267905042918456,
+          "dice": 0.6674552931934753,
+          "kappa": 0.4816695672603381
+        }
+      },
+      "point_spacing_mm_est": 1.4541916058267206
+    },
+    "13": {
+      "group": "G06",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9968833333333333,
+      "observed_view2": 0.99664,
+      "unknown_fraction": {
+        "crack": 0.006723333333333334,
+        "spalling": 0.0015766666666666668,
+        "corrosion": 0.0015766666666666668,
+        "moisture": 0.0015766666666666668,
+        "surface": 0.0015766666666666668
+      },
+      "positive_area_fraction": {
+        "crack": 0.01556,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 298530,
+          "pos_view1": 0.01812883127323887,
+          "pos_view2": 0.018296318627943592,
+          "dice": 0.8580099319477653,
+          "kappa": 0.8553760124238435
+        },
+        "spalling": {
+          "n_both": 298530,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 298530,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 298530,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 298530,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.1413649674225659
+    },
+    "14": {
+      "group": "G07",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9986566666666666,
+      "observed_view2": 0.9986833333333334,
+      "unknown_fraction": {
+        "crack": 0.0005933333333333333,
+        "spalling": 0.0005933333333333333,
+        "corrosion": 0.012176666666666667,
+        "moisture": 0.0005933333333333333,
+        "surface": 0.0005933333333333333
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.08850666666666666,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 299380,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 299380,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 299380,
+          "pos_view1": 0.0950364085777273,
+          "pos_view2": 0.0939508317188857,
+          "dice": 0.9385814524823698,
+          "kappa": 0.932172387289327
+        },
+        "moisture": {
+          "n_both": 299380,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 299380,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.6553929831031279
+    },
+    "17": {
+      "group": "G08",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.9181433333333333,
+      "observed_view2": 0.9216433333333334,
+      "unknown_fraction": {
+        "crack": 0.08182333333333333,
+        "spalling": 0.11542333333333334,
+        "corrosion": 0.11646,
+        "moisture": 0.15332666666666667,
+        "surface": 0.07456
+      },
+      "positive_area_fraction": {
+        "crack": 0.008063333333333334,
+        "spalling": 0.028206666666666668,
+        "corrosion": 0.11685,
+        "moisture": 0.17141,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 274304,
+          "pos_view1": 0.016324953336444237,
+          "pos_view2": 0.009197824311712552,
+          "dice": 0.6887587487501785,
+          "kappa": 0.6850529946281426
+        },
+        "spalling": {
+          "n_both": 274304,
+          "pos_view1": 0.04460015165655623,
+          "pos_view2": 0.06146100676621558,
+          "dice": 0.5786271611727907,
+          "kappa": 0.55565901138355
+        },
+        "corrosion": {
+          "n_both": 274304,
+          "pos_view1": 0.15550629958002798,
+          "pos_view2": 0.14580173821745218,
+          "dice": 0.847912885662432,
+          "kappa": 0.8209691476936292
+        },
+        "moisture": {
+          "n_both": 274304,
+          "pos_view1": 0.19014669855342978,
+          "pos_view2": 0.2652312762482501,
+          "dice": 0.8108268220827463,
+          "kappa": 0.7570033380667778
+        },
+        "surface": {
+          "n_both": 274304,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.0138401762097455
+    },
+    "19": {
+      "group": "G19",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9948433333333333,
+      "observed_view2": 0.9968433333333333,
+      "unknown_fraction": {
+        "crack": 0.022046666666666666,
+        "spalling": 0.00244,
+        "corrosion": 0.00244,
+        "moisture": 0.00244,
+        "surface": 0.0155
+      },
+      "positive_area_fraction": {
+        "crack": 0.00605,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.13627
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 298238,
+          "pos_view1": 0.024044555019816387,
+          "pos_view2": 0.0077957872571570355,
+          "dice": 0.38058129738837404,
+          "kappa": 0.3732012850384001
+        },
+        "spalling": {
+          "n_both": 298238,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 298238,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 298238,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 298238,
+          "pos_view1": 0.14428074222600742,
+          "pos_view2": 0.14300659205064412,
+          "dice": 0.9542717086834734,
+          "kappa": 0.9466015037379855
+        }
+      },
+      "point_spacing_mm_est": 1.4315420673925554
+    },
+    "20": {
+      "group": "G18",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.9943766666666667,
+      "observed_view2": 0.9948633333333333,
+      "unknown_fraction": {
+        "crack": 0.0064333333333333334,
+        "spalling": 0.01892,
+        "corrosion": 0.002543333333333333,
+        "moisture": 0.019853333333333334,
+        "surface": 0.0051133333333333334
+      },
+      "positive_area_fraction": {
+        "crack": 0.00936,
+        "spalling": 0.00909,
+        "corrosion": 0.0,
+        "moisture": 0.02799,
+        "surface": 0.0030466666666666667
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297535,
+          "pos_view1": 0.011447392743710825,
+          "pos_view2": 0.011282706236241115,
+          "dice": 0.8274434422593524,
+          "kappa": 0.8254598893953268
+        },
+        "spalling": {
+          "n_both": 297535,
+          "pos_view1": 0.01678121901625019,
+          "pos_view2": 0.01806174063555548,
+          "dice": 0.5260924086042249,
+          "kappa": 0.5177014019741744
+        },
+        "corrosion": {
+          "n_both": 297535,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297535,
+          "pos_view1": 0.033794343522610786,
+          "pos_view2": 0.04010284504344027,
+          "dice": 0.7638149815800246,
+          "kappa": 0.7548220199367603
+        },
+        "surface": {
+          "n_both": 297535,
+          "pos_view1": 0.0037743458752751776,
+          "pos_view2": 0.0049607609188834926,
+          "dice": 0.703347441323586,
+          "kappa": 0.7020702214038459
+        }
+      },
+      "point_spacing_mm_est": 1.284593364732487
+    },
+    "21": {
+      "group": "G18",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.9957766666666666,
+      "observed_view2": 0.9952566666666667,
+      "unknown_fraction": {
+        "crack": 0.0073033333333333336,
+        "spalling": 0.0035366666666666667,
+        "corrosion": 0.01781,
+        "moisture": 0.01616333333333333,
+        "surface": 0.0018966666666666667
+      },
+      "positive_area_fraction": {
+        "crack": 0.01349,
+        "spalling": 0.00218,
+        "corrosion": 0.03364333333333333,
+        "moisture": 0.01816,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297879,
+          "pos_view1": 0.017490323252058723,
+          "pos_view2": 0.014791240738689199,
+          "dice": 0.8313227953410982,
+          "kappa": 0.8285752080367073
+        },
+        "spalling": {
+          "n_both": 297879,
+          "pos_view1": 0.0034745651757928553,
+          "pos_view2": 0.0025681568690642843,
+          "dice": 0.7266666666666667,
+          "kappa": 0.7258570181574553
+        },
+        "corrosion": {
+          "n_both": 297879,
+          "pos_view1": 0.03630668828618332,
+          "pos_view2": 0.047485724069169025,
+          "dice": 0.8087339743589743,
+          "kappa": 0.8005255011384336
+        },
+        "moisture": {
+          "n_both": 297879,
+          "pos_view1": 0.026675260760241574,
+          "pos_view2": 0.024264886077904117,
+          "dice": 0.7179385791485435,
+          "kappa": 0.7105836273758188
+        },
+        "surface": {
+          "n_both": 297879,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.041996860033803
+    },
+    "22": {
+      "group": "G18",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.99443,
+      "observed_view2": 0.9957233333333333,
+      "unknown_fraction": {
+        "crack": 0.00593,
+        "spalling": 0.005496666666666667,
+        "corrosion": 0.0017533333333333333,
+        "moisture": 0.020576666666666667,
+        "surface": 0.0017533333333333333
+      },
+      "positive_area_fraction": {
+        "crack": 0.011526666666666666,
+        "spalling": 0.00457,
+        "corrosion": 0.0,
+        "moisture": 0.03711333333333333,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297572,
+          "pos_view1": 0.012746494965924213,
+          "pos_view2": 0.014705684674633367,
+          "dice": 0.8466152527849186,
+          "kappa": 0.8444916023140756
+        },
+        "spalling": {
+          "n_both": 297572,
+          "pos_view1": 0.00794765636551826,
+          "pos_view2": 0.004919817724785934,
+          "dice": 0.7067119352311308,
+          "kappa": 0.7049185786373817
+        },
+        "corrosion": {
+          "n_both": 297572,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297572,
+          "pos_view1": 0.0487310634065033,
+          "pos_view2": 0.045078165956474396,
+          "dice": 0.7977073258104962,
+          "kappa": 0.7877677480325638
+        },
+        "surface": {
+          "n_both": 297572,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.045338131624978
+    },
+    "23": {
+      "group": "G17",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.99512,
+      "observed_view2": 0.99621,
+      "unknown_fraction": {
+        "crack": 0.0031233333333333334,
+        "spalling": 0.0016866666666666666,
+        "corrosion": 0.025463333333333334,
+        "moisture": 0.0028166666666666665,
+        "surface": 0.0016866666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.0028666666666666667,
+        "spalling": 0.0,
+        "corrosion": 0.29391,
+        "moisture": 0.002033333333333333,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297905,
+          "pos_view1": 0.0033332773870864874,
+          "pos_view2": 0.0038871452308621877,
+          "dice": 0.799628079962808,
+          "kappa": 0.7989063613041617
+        },
+        "spalling": {
+          "n_both": 297905,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297905,
+          "pos_view1": 0.3067521525318474,
+          "pos_view2": 0.3086688709487924,
+          "dice": 0.9610935054026192,
+          "kappa": 0.9438004945716271
+        },
+        "moisture": {
+          "n_both": 297905,
+          "pos_view1": 0.002725701146338598,
+          "pos_view2": 0.0025075107836390795,
+          "dice": 0.7825529185375241,
+          "kappa": 0.7819834467827437
+        },
+        "surface": {
+          "n_both": 297905,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.125964749474089
+    },
+    "24": {
+      "group": "G16",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.99557,
+      "observed_view2": 0.99596,
+      "unknown_fraction": {
+        "crack": 0.036213333333333333,
+        "spalling": 0.022223333333333335,
+        "corrosion": 0.035686666666666665,
+        "moisture": 0.08426333333333333,
+        "surface": 0.010126666666666667
+      },
+      "positive_area_fraction": {
+        "crack": 0.048473333333333334,
+        "spalling": 0.00028333333333333335,
+        "corrosion": 0.07845333333333333,
+        "moisture": 0.33258,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297965,
+          "pos_view1": 0.0554427533435135,
+          "pos_view2": 0.07692178611581897,
+          "dice": 0.7373732251521298,
+          "kappa": 0.7192840135854568
+        },
+        "spalling": {
+          "n_both": 297965,
+          "pos_view1": 0.003315825684224657,
+          "pos_view2": 0.017931636266004396,
+          "dice": 0.02685199810456484,
+          "kappa": 0.021374895205520345
+        },
+        "corrosion": {
+          "n_both": 297965,
+          "pos_view1": 0.09920292651821523,
+          "pos_view2": 0.09283976305941972,
+          "dice": 0.82174688057041,
+          "kappa": 0.8028356825006134
+        },
+        "moisture": {
+          "n_both": 297965,
+          "pos_view1": 0.3826053395533032,
+          "pos_view2": 0.36772775325961105,
+          "dice": 0.8891950280221672,
+          "kappa": 0.8227066408779771
+        },
+        "surface": {
+          "n_both": 297965,
+          "pos_view1": 0.008497642340543352,
+          "pos_view2": 0.0,
+          "dice": 0.0,
+          "kappa": 0.0
+        }
+      },
+      "point_spacing_mm_est": 0.9233034614373253
+    },
+    "25": {
+      "group": "G15",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9914833333333334,
+      "observed_view2": 0.9916133333333333,
+      "unknown_fraction": {
+        "crack": 0.008016666666666667,
+        "spalling": 0.04326666666666667,
+        "corrosion": 0.03724,
+        "moisture": 0.00662,
+        "surface": 0.00662
+      },
+      "positive_area_fraction": {
+        "crack": 0.0015133333333333333,
+        "spalling": 0.5386133333333334,
+        "corrosion": 0.12347,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 296915,
+          "pos_view1": 0.0020477240961217858,
+          "pos_view2": 0.002421568462354546,
+          "dice": 0.6842501883948756,
+          "kappa": 0.6835479779596755
+        },
+        "spalling": {
+          "n_both": 296915,
+          "pos_view1": 0.5673408214472155,
+          "pos_view2": 0.5575871882525302,
+          "dice": 0.9670846207276472,
+          "kappa": 0.9247783063609006
+        },
+        "corrosion": {
+          "n_both": 296915,
+          "pos_view1": 0.15047404139231765,
+          "pos_view2": 0.12980145832982504,
+          "dice": 0.8896152274748251,
+          "kappa": 0.8717387720332687
+        },
+        "moisture": {
+          "n_both": 296915,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 296915,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.337764067095768
+    },
+    "26": {
+      "group": "G15",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9951933333333334,
+      "observed_view2": 0.9946233333333333,
+      "unknown_fraction": {
+        "crack": 0.00312,
+        "spalling": 0.05042666666666667,
+        "corrosion": 0.02576,
+        "moisture": 0.00312,
+        "surface": 0.0041066666666666665
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.83513,
+        "corrosion": 0.07498333333333333,
+        "moisture": 0.0,
+        "surface": 0.0019433333333333334
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297881,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297881,
+          "pos_view1": 0.8468683803263719,
+          "pos_view2": 0.8823792051188226,
+          "dice": 0.9724486032109646,
+          "kappa": 0.7970293950011547
+        },
+        "corrosion": {
+          "n_both": 297881,
+          "pos_view1": 0.09536022774195065,
+          "pos_view2": 0.07839372098254001,
+          "dice": 0.8687739093473472,
+          "kappa": 0.8564189601092843
+        },
+        "moisture": {
+          "n_both": 297881,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297881,
+          "pos_view1": 0.0028534884735850895,
+          "pos_view2": 0.0020545117009812645,
+          "dice": 0.7975376196990424,
+          "kappa": 0.7970527854816934
+        }
+      },
+      "point_spacing_mm_est": 1.461405850201258
+    },
+    "27": {
+      "group": "G14",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.99563,
+      "observed_view2": 0.9959633333333333,
+      "unknown_fraction": {
+        "crack": 0.011826666666666666,
+        "spalling": 0.0017,
+        "corrosion": 0.05241666666666667,
+        "moisture": 0.058596666666666665,
+        "surface": 0.0017
+      },
+      "positive_area_fraction": {
+        "crack": 0.012186666666666667,
+        "spalling": 0.0,
+        "corrosion": 0.41052666666666665,
+        "moisture": 0.03897,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297988,
+          "pos_view1": 0.01759802408150664,
+          "pos_view2": 0.017134918184624884,
+          "dice": 0.7064734299516908,
+          "kappa": 0.7012867572840947
+        },
+        "spalling": {
+          "n_both": 297988,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297988,
+          "pos_view1": 0.45104836436366563,
+          "pos_view2": 0.42546008564103255,
+          "dice": 0.9417471639310997,
+          "kappa": 0.8963692615154645
+        },
+        "moisture": {
+          "n_both": 297988,
+          "pos_view1": 0.06361665570425655,
+          "pos_view2": 0.07213042135924937,
+          "dice": 0.5780326815159081,
+          "kappa": 0.5474364162634716
+        },
+        "surface": {
+          "n_both": 297988,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.9754875984983571
+    },
+    "28": {
+      "group": "G13",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9959833333333333,
+      "observed_view2": 0.9948866666666667,
+      "unknown_fraction": {
+        "crack": 0.005853333333333334,
+        "spalling": 0.00228,
+        "corrosion": 0.027983333333333332,
+        "moisture": 0.06952,
+        "surface": 0.00278
+      },
+      "positive_area_fraction": {
+        "crack": 0.010303333333333333,
+        "spalling": 0.0,
+        "corrosion": 0.02774,
+        "moisture": 0.42752666666666667,
+        "surface": 0.9960133333333333
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297945,
+          "pos_view1": 0.011539042440718924,
+          "pos_view2": 0.012713755894544295,
+          "dice": 0.8516468308884584,
+          "kappa": 0.8498300827625094
+        },
+        "spalling": {
+          "n_both": 297945,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297945,
+          "pos_view1": 0.032660390340499085,
+          "pos_view2": 0.04908288442497776,
+          "dice": 0.6833915007185383,
+          "kappa": 0.670466549369443
+        },
+        "moisture": {
+          "n_both": 297945,
+          "pos_view1": 0.4488714360032892,
+          "pos_view2": 0.47978318145966536,
+          "dice": 0.9270947782339675,
+          "kappa": 0.8640302741580974
+        },
+        "surface": {
+          "n_both": 297945,
+          "pos_view1": 0.9997214250952356,
+          "pos_view2": 0.999513332997701,
+          "dice": 0.9997481793366036,
+          "kappa": 0.34187207018268323
+        }
+      },
+      "point_spacing_mm_est": 1.85757649086714
+    },
+    "29": {
+      "group": "G12",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.7832733333333334,
+      "observed_view2": 0.9648766666666667,
+      "unknown_fraction": {
+        "crack": 0.007976666666666667,
+        "spalling": 0.00366,
+        "corrosion": 0.0034733333333333335,
+        "moisture": 0.0034733333333333335,
+        "surface": 0.0225
+      },
+      "positive_area_fraction": {
+        "crack": 0.008746666666666666,
+        "spalling": 0.00028333333333333335,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.6238933333333333
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 225487,
+          "pos_view1": 0.013184795575798162,
+          "pos_view2": 0.012169215963669745,
+          "dice": 0.7636872485569355,
+          "kappa": 0.7606579765652526
+        },
+        "spalling": {
+          "n_both": 225487,
+          "pos_view1": 0.00037696186476382233,
+          "pos_view2": 0.0006253132109611641,
+          "dice": 0.7522123893805309,
+          "kappa": 0.752095783084383
+        },
+        "corrosion": {
+          "n_both": 225487,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 225487,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 225487,
+          "pos_view1": 0.7223032813421616,
+          "pos_view2": 0.7419496467645584,
+          "dice": 0.9827119362752521,
+          "kappa": 0.9354935840872015
+        }
+      },
+      "point_spacing_mm_est": 2.12415313208736
+    },
+    "30": {
+      "group": "G12",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9954266666666667,
+      "observed_view2": 0.9954866666666666,
+      "unknown_fraction": {
+        "crack": 0.007253333333333333,
+        "spalling": 0.0028166666666666665,
+        "corrosion": 0.0028166666666666665,
+        "moisture": 0.0028166666666666665,
+        "surface": 0.04599
+      },
+      "positive_area_fraction": {
+        "crack": 0.004906666666666667,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.56616
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 298119,
+          "pos_view1": 0.006909992318503685,
+          "pos_view2": 0.007423210194586726,
+          "dice": 0.6885092440908027,
+          "kappa": 0.686263703827448
+        },
+        "spalling": {
+          "n_both": 298119,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 298119,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 298119,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 298119,
+          "pos_view1": 0.6064423938091836,
+          "pos_view2": 0.5764677863537715,
+          "dice": 0.963272158072639,
+          "kappa": 0.910184336210142
+        }
+      },
+      "point_spacing_mm_est": 1.786842617467985
+    },
+    "31": {
+      "group": "G11",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.82583,
+      "observed_view2": 0.96855,
+      "unknown_fraction": {
+        "crack": 0.004056666666666667,
+        "spalling": 0.0036433333333333335,
+        "corrosion": 0.0036433333333333335,
+        "moisture": 0.0036433333333333335,
+        "surface": 0.020703333333333334
+      },
+      "positive_area_fraction": {
+        "crack": 0.00044,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.7256466666666667
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 239407,
+          "pos_view1": 0.0004803535402055913,
+          "pos_view2": 0.0002882121241233548,
+          "dice": 0.32608695652173914,
+          "kappa": 0.3258440816351778
+        },
+        "spalling": {
+          "n_both": 239407,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 239407,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 239407,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 239407,
+          "pos_view1": 0.8128834996470445,
+          "pos_view2": 0.8153145062592155,
+          "dice": 0.9868702572075053,
+          "kappa": 0.9293730812342326
+        }
+      },
+      "point_spacing_mm_est": 2.5177528512413097
+    },
+    "32": {
+      "group": "G10",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.98956,
+      "observed_view2": 0.98953,
+      "unknown_fraction": {
+        "crack": 0.020143333333333333,
+        "spalling": 0.025483333333333334,
+        "corrosion": 0.03114,
+        "moisture": 0.0272,
+        "surface": 0.12448666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.013373333333333333,
+        "spalling": 0.00464,
+        "corrosion": 0.09716333333333334,
+        "moisture": 0.023436666666666668,
+        "surface": 0.21158
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 295963,
+          "pos_view1": 0.02405030358524545,
+          "pos_view2": 0.015910772630362578,
+          "dice": 0.6781094106704997,
+          "kappa": 0.671824327398118
+        },
+        "spalling": {
+          "n_both": 295963,
+          "pos_view1": 0.006629207029257036,
+          "pos_view2": 0.02088436730266959,
+          "dice": 0.33574849564042736,
+          "kappa": 0.32899558089249786
+        },
+        "corrosion": {
+          "n_both": 295963,
+          "pos_view1": 0.10635113172930401,
+          "pos_view2": 0.11449404148491535,
+          "dice": 0.8912823964994951,
+          "kappa": 0.8778079813170563
+        },
+        "moisture": {
+          "n_both": 295963,
+          "pos_view1": 0.025503187898487312,
+          "pos_view2": 0.04202552346070286,
+          "dice": 0.7035925147603322,
+          "kappa": 0.6938751681193451
+        },
+        "surface": {
+          "n_both": 295963,
+          "pos_view1": 0.31757685926957085,
+          "pos_view2": 0.22968749472062386,
+          "dice": 0.783231462616534,
+          "kappa": 0.7044435793321764
+        }
+      },
+      "point_spacing_mm_est": 1.5465513109562325
+    },
+    "33": {
+      "group": "G09",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9609333333333333,
+      "observed_view2": 0.9624533333333334,
+      "unknown_fraction": {
+        "crack": 0.04734666666666667,
+        "spalling": 0.09337666666666666,
+        "corrosion": 0.11199333333333333,
+        "moisture": 0.06522,
+        "surface": 0.034216666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.007913333333333333,
+        "spalling": 0.040126666666666665,
+        "corrosion": 0.34770666666666666,
+        "moisture": 0.036706666666666665,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 287281,
+          "pos_view1": 0.019186789241195903,
+          "pos_view2": 0.010898736776883957,
+          "dice": 0.5442554668517876,
+          "kappa": 0.5378307813583536
+        },
+        "spalling": {
+          "n_both": 287281,
+          "pos_view1": 0.0598925790428187,
+          "pos_view2": 0.08551905625502557,
+          "dice": 0.5751424330923541,
+          "kappa": 0.542943886084731
+        },
+        "corrosion": {
+          "n_both": 287281,
+          "pos_view1": 0.4271114344491978,
+          "pos_view2": 0.37786000466442266,
+          "dice": 0.8991018494895201,
+          "kappa": 0.8315615753815421
+        },
+        "moisture": {
+          "n_both": 287281,
+          "pos_view1": 0.042696871704011055,
+          "pos_view2": 0.06571614551606267,
+          "dice": 0.7013645850056189,
+          "kappa": 0.6850625821123919
+        },
+        "surface": {
+          "n_both": 287281,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 1.3634697563982925
+    },
+    "35": {
+      "group": "G09",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9826866666666667,
+      "observed_view2": 0.9811733333333333,
+      "unknown_fraction": {
+        "crack": 0.014156666666666666,
+        "spalling": 0.09047333333333334,
+        "corrosion": 0.09826333333333333,
+        "moisture": 0.07539,
+        "surface": 0.014156666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.23689,
+        "corrosion": 0.13002,
+        "moisture": 0.14844666666666667,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 293405,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 293405,
+          "pos_view1": 0.31787120192225765,
+          "pos_view2": 0.2445425265418108,
+          "dice": 0.8612550374208405,
+          "kappa": 0.8082503561460225
+        },
+        "corrosion": {
+          "n_both": 293405,
+          "pos_view1": 0.19161909306249042,
+          "pos_view2": 0.1598677595814659,
+          "dice": 0.7553331781863315,
+          "kappa": 0.7036822331804983
+        },
+        "moisture": {
+          "n_both": 293405,
+          "pos_view1": 0.1521037473799015,
+          "pos_view2": 0.21268894531449703,
+          "dice": 0.8283690858808581,
+          "kappa": 0.7913643595887397
+        },
+        "surface": {
+          "n_both": 293405,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.7883719576015435
+    },
+    "36": {
+      "group": "G20",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9967133333333333,
+      "observed_view2": 0.9942266666666667,
+      "unknown_fraction": {
+        "crack": 0.0017133333333333334,
+        "spalling": 0.0017133333333333334,
+        "corrosion": 0.0017133333333333334,
+        "moisture": 0.0017133333333333334,
+        "surface": 0.0017133333333333334
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297796,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297796,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297796,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297796,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297796,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.9457453163046678
+    },
+    "37": {
+      "group": "G21",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.99587,
+      "observed_view2": 0.99492,
+      "unknown_fraction": {
+        "crack": 0.0018666666666666666,
+        "spalling": 0.0018666666666666666,
+        "corrosion": 0.0018666666666666666,
+        "moisture": 0.0018666666666666666,
+        "surface": 0.0018666666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297797,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297797,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297797,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297797,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297797,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.7799721253903253
+    },
+    "38": {
+      "group": "G22",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9951333333333333,
+      "observed_view2": 0.99219,
+      "unknown_fraction": {
+        "crack": 0.0030466666666666667,
+        "spalling": 0.0030466666666666667,
+        "corrosion": 0.0030466666666666667,
+        "moisture": 0.0030466666666666667,
+        "surface": 0.0030466666666666667
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297111,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297111,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297111,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297111,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297111,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.8873886686982537
+    },
+    "39": {
+      "group": "G23",
+      "split": "C_fit",
+      "n_points": 300000,
+      "observed_view1": 0.9965433333333333,
+      "observed_view2": 0.9947566666666666,
+      "unknown_fraction": {
+        "crack": 0.0018166666666666667,
+        "spalling": 0.0018166666666666667,
+        "corrosion": 0.0018166666666666667,
+        "moisture": 0.0018166666666666667,
+        "surface": 0.0018166666666666667
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297935,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297935,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297935,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297935,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297935,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.7348617181391173
+    },
+    "40": {
+      "group": "G24",
+      "split": "T",
+      "n_points": 300000,
+      "observed_view1": 0.9952166666666666,
+      "observed_view2": 0.9936866666666667,
+      "unknown_fraction": {
+        "crack": 0.0020066666666666666,
+        "spalling": 0.0020066666666666666,
+        "corrosion": 0.0020066666666666666,
+        "moisture": 0.0020066666666666666,
+        "surface": 0.0020066666666666666
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 297273,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 297273,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 297273,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 297273,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 297273,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.636688573665937
+    },
+    "41": {
+      "group": "G15",
+      "split": "C_cal",
+      "n_points": 300000,
+      "observed_view1": 0.9880566666666667,
+      "observed_view2": 0.9952833333333333,
+      "unknown_fraction": {
+        "crack": 0.00252,
+        "spalling": 0.00252,
+        "corrosion": 0.00252,
+        "moisture": 0.00252,
+        "surface": 0.00252
+      },
+      "positive_area_fraction": {
+        "crack": 0.0,
+        "spalling": 0.0,
+        "corrosion": 0.0,
+        "moisture": 0.0,
+        "surface": 0.0
+      },
+      "view_agreement": {
+        "crack": {
+          "n_both": 295758,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "spalling": {
+          "n_both": 295758,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "corrosion": {
+          "n_both": 295758,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "moisture": {
+          "n_both": 295758,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        },
+        "surface": {
+          "n_both": 295758,
+          "pos_view1": 0.0,
+          "pos_view2": 0.0,
+          "dice": null,
+          "kappa": null
+        }
+      },
+      "point_spacing_mm_est": 0.8089955860930066
+    }
+  }
+}

@@ -1,0 +1,136 @@
+[2026-12-06 17:23:53 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a freeze: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/frozen_g1mm.json
+[2026-12-06 17:23:53 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v1.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 8 x beta 7 x alpha 9, 199 thresholds
+[2026-12-06 17:23:54 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 17:24:01 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 17:24:02 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 17:24:03 | +0:00:10 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 17:24:03 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 17:24:03 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 17:24:03 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 17:24:03 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 17:24:03 | +0:00:10 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 17:24:03 | +0:00:10 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 17:24:04 | +0:00:11 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 17:24:04 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 17:24:05 | +0:00:12 | RSS 1.4 GiB] score C_cal: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 3,300,000 points...
+[2026-12-06 17:26:53 | +0:03:00 | RSS 6.4 GiB]   score C_cal: 25 blocks, 1,379,038/3,300,000 points, 114,010,886 records (0.7 M/s), 41.8%, ETA 0:03:54 (end ~17:30:47)
+[2026-12-06 17:29:50 | +0:05:57 | RSS 5.9 GiB]   score C_cal: 50 blocks, 2,570,696/3,300,000 points, 225,851,728 records (0.7 M/s), 77.9%, ETA 0:01:38 (end ~17:31:28)
+[2026-12-06 17:31:30 | +0:07:37 | RSS 3.5 GiB] score C_cal: log done, 65 blocks, 3,295,343/3,300,000 points with records, 288,250,399 records, 0:07:25
+[2026-12-06 17:31:31 | +0:07:38 | RSS 3.5 GiB] score C_cal: degradation min_view_gsd 0.001, kept 165,016,456/288,250,399 records (57.2%), 3,295,030/3,300,000 points with >=1 view
+[2026-12-06 17:31:31 | +0:07:38 | RSS 2.9 GiB] freeze: thresholds on C_cal by F1 over 199 values
+[2026-12-06 17:31:33 | +0:07:40 | RSS 2.9 GiB] freeze crack: 3,258,220 usable C_cal points; thresholds mean 0.385, max 0.665, llr 0.09, pi_mean 0.385, pi_llr 0.09, censored 0.12, best_view 0.26, annotated_view 0.195
+[2026-12-06 17:31:36 | +0:07:43 | RSS 2.9 GiB] freeze spalling: 3,210,860 usable C_cal points; thresholds mean 0.135, max 0.315, llr 0.06, pi_mean 0.135, pi_llr 0.055, censored 0.06, best_view 0.13, annotated_view 0.17
+[2026-12-06 17:31:39 | +0:07:46 | RSS 2.9 GiB] freeze corrosion: 3,177,062 usable C_cal points; thresholds mean 0.29, max 0.56, llr 0.125, pi_mean 0.25, pi_llr 0.08, censored 0.095, best_view 0.26, annotated_view 0.195
+[2026-12-06 17:31:41 | +0:07:48 | RSS 2.9 GiB] freeze moisture: 3,211,932 usable C_cal points; thresholds mean 0.075, max 0.475, llr 0.055, pi_mean 0.075, pi_llr 0.045, censored 0.06, best_view 0.155, annotated_view 0.005
+[2026-12-06 17:31:44 | +0:07:51 | RSS 2.9 GiB] freeze surface: 3,265,972 usable C_cal points; thresholds mean 0.215, max 0.565, llr 0.325, pi_mean 0.21, pi_llr 0.32, censored 0.17, best_view 0.22, annotated_view 0.205
+[2026-12-06 17:31:44 | +0:07:51 | RSS 2.9 GiB] freeze strata: g_eff_min 0.00101, 0.00105, 0.00113, 0.00174; g_eff_gmean 0.00196, 0.00218, 0.00243, 0.00289; censored_share crack 0.47, 0.59, 0.74, 0.81; spalling 0.00; corrosion 0.00, 0.07, 0.31; moisture 1.00; surface 1.00
+[2026-12-06 17:31:45 | +0:07:52 | RSS 1.4 GiB] supervised_direction_a freeze: done, written /media/sam/SSSD/bridge_26112026/direction_a/frozen_g1mm.json
+[2026-12-06 17:31:45 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a evaluate: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g1mm.json
+[2026-12-06 17:31:45 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v1.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 8 x beta 7 x alpha 9, 199 thresholds
+[2026-12-06 17:31:46 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 17:31:53 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 17:31:54 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 17:31:55 | +0:00:10 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 17:31:55 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 17:31:55 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 17:31:55 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 17:31:55 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 17:31:56 | +0:00:11 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 17:31:56 | +0:00:11 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 17:31:56 | +0:00:11 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 17:31:56 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 17:31:57 | +0:00:12 | RSS 1.3 GiB] score T: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 2,100,000 points...
+[2026-12-06 17:35:02 | +0:03:18 | RSS 3.8 GiB]   score T: 25 blocks, 1,265,960/2,100,000 points, 105,737,601 records (0.6 M/s), 60.3%, ETA 0:02:02 (end ~17:37:04)
+[2026-12-06 17:37:20 | +0:05:35 | RSS 2.9 GiB] score T: log done, 45 blocks, 2,099,909/2,100,000 points with records, 196,167,560 records, 0:05:22
+[2026-12-06 17:37:20 | +0:05:35 | RSS 2.8 GiB] score T: degradation min_view_gsd 0.001, kept 118,880,336/196,167,560 records (60.6%), 2,099,883/2,100,000 points with >=1 view
+[2026-12-06 17:37:25 | +0:05:40 | RSS 2.8 GiB] evaluate crack: 2,062,443 supported T points; F1 mean 0.176, max 0.178, llr 0.226, pi_mean 0.176, pi_llr 0.159, censored 0.074, best_view 0.421, annotated_view 0.502
+[2026-12-06 17:37:29 | +0:05:44 | RSS 2.8 GiB] evaluate spalling: 2,043,522 supported T points; F1 mean 0.635, max 0.654, llr 0.612, pi_mean 0.635, pi_llr 0.604, censored 0.612, best_view 0.455, annotated_view 0.709
+[2026-12-06 17:37:33 | +0:05:48 | RSS 2.8 GiB] evaluate corrosion: 2,047,210 supported T points; F1 mean 0.755, max 0.731, llr 0.719, pi_mean 0.796, pi_llr 0.682, censored 0.659, best_view 0.661, annotated_view 0.211
+[2026-12-06 17:37:38 | +0:05:53 | RSS 2.8 GiB] evaluate moisture: 1,996,108 supported T points; F1 mean 0.398, max 0.140, llr 0.349, pi_mean 0.366, pi_llr 0.294, censored 0.467, best_view 0.408, annotated_view 0.183
+[2026-12-06 17:37:42 | +0:05:57 | RSS 2.8 GiB] evaluate surface: 2,044,690 supported T points; F1 mean 0.912, max 0.919, llr 0.908, pi_mean 0.911, pi_llr 0.927, censored 0.932, best_view 0.903, annotated_view 0.919
+[2026-12-06 17:37:42 | +0:05:57 | RSS 2.8 GiB] evaluate: writing /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g1mm.npz
+[2026-12-06 17:37:56 | +0:06:11 | RSS 2.0 GiB] supervised_direction_a evaluate: done, written /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g1mm.json
+[2026-12-06 17:37:56 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a freeze: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/frozen_g2mm.json
+[2026-12-06 17:37:56 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v1.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 8 x beta 7 x alpha 9, 199 thresholds
+[2026-12-06 17:37:57 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 17:38:04 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 17:38:05 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 17:38:06 | +0:00:10 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 17:38:06 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 17:38:07 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 17:38:07 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 17:38:07 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 17:38:07 | +0:00:11 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 17:38:07 | +0:00:11 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 17:38:07 | +0:00:11 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 17:38:07 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 17:38:09 | +0:00:12 | RSS 1.4 GiB] score C_cal: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 3,300,000 points...
+[2026-12-06 17:40:18 | +0:02:22 | RSS 6.2 GiB]   score C_cal: 25 blocks, 1,379,038/3,300,000 points, 114,010,886 records (0.9 M/s), 41.8%, ETA 0:03:01 (end ~17:43:19)
+[2026-12-06 17:42:19 | +0:04:23 | RSS 5.9 GiB]   score C_cal: 50 blocks, 2,570,696/3,300,000 points, 225,851,728 records (0.9 M/s), 77.9%, ETA 0:01:11 (end ~17:43:30)
+[2026-12-06 17:43:20 | +0:05:24 | RSS 3.4 GiB] score C_cal: log done, 65 blocks, 3,295,343/3,300,000 points with records, 288,250,399 records, 0:05:11
+[2026-12-06 17:43:21 | +0:05:24 | RSS 3.4 GiB] score C_cal: degradation min_view_gsd 0.002, kept 110,612,555/288,250,399 records (38.4%), 3,293,103/3,300,000 points with >=1 view
+[2026-12-06 17:43:21 | +0:05:24 | RSS 2.9 GiB] freeze: thresholds on C_cal by F1 over 199 values
+[2026-12-06 17:43:23 | +0:05:26 | RSS 2.9 GiB] freeze crack: 3,256,679 usable C_cal points; thresholds mean 0.44, max 0.645, llr 0.04, pi_mean 0.44, pi_llr 0.03, censored 0.025, best_view 0.36, annotated_view 0.145
+[2026-12-06 17:43:26 | +0:05:30 | RSS 2.9 GiB] freeze spalling: 3,209,387 usable C_cal points; thresholds mean 0.115, max 0.295, llr 0.045, pi_mean 0.115, pi_llr 0.04, censored 0.045, best_view 0.12, annotated_view 0.15
+[2026-12-06 17:43:29 | +0:05:33 | RSS 2.9 GiB] freeze corrosion: 3,175,792 usable C_cal points; thresholds mean 0.27, max 0.525, llr 0.1, pi_mean 0.225, pi_llr 0.08, censored 0.115, best_view 0.26, annotated_view 0.195
+[2026-12-06 17:43:31 | +0:05:35 | RSS 2.9 GiB] freeze moisture: 3,210,387 usable C_cal points; thresholds mean 0.025, max 0.23, llr 0.015, pi_mean 0.025, pi_llr 0.015, censored 0.03, best_view 0.04, annotated_view 0.005
+[2026-12-06 17:43:34 | +0:05:38 | RSS 2.9 GiB] freeze surface: 3,264,421 usable C_cal points; thresholds mean 0.26, max 0.55, llr 0.255, pi_mean 0.235, pi_llr 0.215, censored 0.135, best_view 0.295, annotated_view 0.2
+[2026-12-06 17:43:34 | +0:05:38 | RSS 2.9 GiB] freeze strata: g_eff_min 0.00201, 0.00201, 0.00203, 0.00207; g_eff_gmean 0.00217, 0.00242, 0.00276, 0.00381; censored_share crack 1.00; spalling 0.00; corrosion 0.00, 0.08, 0.41; moisture 1.00; surface 1.00
+[2026-12-06 17:43:34 | +0:05:38 | RSS 1.4 GiB] supervised_direction_a freeze: done, written /media/sam/SSSD/bridge_26112026/direction_a/frozen_g2mm.json
+[2026-12-06 17:43:35 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a evaluate: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g2mm.json
+[2026-12-06 17:43:35 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v1.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 8 x beta 7 x alpha 9, 199 thresholds
+[2026-12-06 17:43:36 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 17:43:42 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 17:43:44 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 17:43:44 | +0:00:10 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 17:43:45 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 17:43:45 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 17:43:45 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 17:43:45 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 17:43:45 | +0:00:11 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 17:43:45 | +0:00:11 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 17:43:45 | +0:00:11 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 17:43:45 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 17:43:47 | +0:00:12 | RSS 1.3 GiB] score T: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 2,100,000 points...
+[2026-12-06 17:46:18 | +0:02:43 | RSS 3.6 GiB]   score T: 25 blocks, 1,265,960/2,100,000 points, 105,737,601 records (0.7 M/s), 60.3%, ETA 0:01:39 (end ~17:47:57)
+[2026-12-06 17:47:54 | +0:04:19 | RSS 2.7 GiB] score T: log done, 45 blocks, 2,099,909/2,100,000 points with records, 196,167,560 records, 0:04:07
+[2026-12-06 17:47:54 | +0:04:20 | RSS 2.7 GiB] score T: degradation min_view_gsd 0.002, kept 88,079,967/196,167,560 records (44.9%), 2,099,217/2,100,000 points with >=1 view
+[2026-12-06 17:47:59 | +0:04:24 | RSS 2.7 GiB] evaluate crack: 2,061,811 supported T points; F1 mean 0.050, max 0.039, llr 0.369, pi_mean 0.050, pi_llr 0.437, censored 0.087, best_view 0.305, annotated_view 0.591
+[2026-12-06 17:48:03 | +0:04:28 | RSS 2.7 GiB] evaluate spalling: 2,042,877 supported T points; F1 mean 0.629, max 0.655, llr 0.606, pi_mean 0.629, pi_llr 0.570, censored 0.606, best_view 0.377, annotated_view 0.748
+[2026-12-06 17:48:07 | +0:04:32 | RSS 2.7 GiB] evaluate corrosion: 2,046,563 supported T points; F1 mean 0.748, max 0.713, llr 0.755, pi_mean 0.762, pi_llr 0.771, censored 0.781, best_view 0.731, annotated_view 0.086
+[2026-12-06 17:48:11 | +0:04:36 | RSS 2.7 GiB] evaluate moisture: 1,995,461 supported T points; F1 mean 0.159, max 0.347, llr 0.161, pi_mean 0.147, pi_llr 0.113, censored 0.165, best_view 0.182, annotated_view 0.072
+[2026-12-06 17:48:15 | +0:04:41 | RSS 2.7 GiB] evaluate surface: 2,044,045 supported T points; F1 mean 0.922, max 0.917, llr 0.894, pi_mean 0.915, pi_llr 0.897, censored 0.883, best_view 0.933, annotated_view 0.125
+[2026-12-06 17:48:15 | +0:04:41 | RSS 2.7 GiB] evaluate: writing /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g2mm.npz
+[2026-12-06 17:48:29 | +0:04:55 | RSS 1.9 GiB] supervised_direction_a evaluate: done, written /media/sam/SSSD/bridge_26112026/direction_a/eval_T_g2mm.json
+[2026-12-06 17:48:30 | +0:00:00 | RSS 0.1 GiB] supervised_direction_a freeze: run /home/sam/damage3d_runs/t13_full_150M_surface, out /media/sam/SSSD/bridge_26112026/direction_a/frozen_g4mm.json
+[2026-12-06 17:48:30 | +0:00:00 | RSS 0.1 GiB] config configs/supervised_a_v1.json: classes ['crack', 'spalling', 'corrosion', 'moisture', 'surface'], min_views 1, min_regions 3, grids g50 8 x beta 7 x alpha 9, 199 thresholds
+[2026-12-06 17:48:31 | +0:00:01 | RSS 0.9 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 17:48:37 | +0:00:08 | RSS 1.2 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 17:48:38 | +0:00:09 | RSS 1.4 GiB]   contract: 24 regions, each in one split
+[2026-12-06 17:48:39 | +0:00:09 | RSS 1.4 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 17:48:39 | +0:00:10 | RSS 1.4 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 17:48:40 | +0:00:10 | RSS 1.4 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 17:48:40 | +0:00:10 | RSS 1.4 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 17:48:40 | +0:00:10 | RSS 1.4 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 17:48:40 | +0:00:10 | RSS 0.9 GiB] regions: 10,500,000 points, C_fit 5,100,000, C_cal 3,300,000, T 2,100,000
+[2026-12-06 17:48:40 | +0:00:10 | RSS 0.9 GiB] params: detector calibration and rho match the run
+[2026-12-06 17:48:40 | +0:00:10 | RSS 0.9 GiB]   inventory: 1039 shards sealed, 1039 unchanged since last verification, hashing 0 (0.0 GiB)
+[2026-12-06 17:48:40 | +0:00:11 | RSS 0.9 GiB] provenance: run complete, observation inventory verified
+[2026-12-06 17:48:42 | +0:00:12 | RSS 1.4 GiB] score C_cal: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) for 3,300,000 points...
+[2026-12-06 17:49:29 | +0:00:59 | RSS 5.9 GiB]   score C_cal: 25 blocks, 1,379,038/3,300,000 points, 114,010,886 records (2.4 M/s), 41.8%, ETA 0:01:05 (end ~17:50:34)
+[2026-12-06 17:49:57 | +0:01:27 | RSS 5.6 GiB]   score C_cal: 50 blocks, 2,570,696/3,300,000 points, 225,851,728 records (3.0 M/s), 77.9%, ETA 0:00:21 (end ~17:50:18)
+[2026-12-06 17:50:13 | +0:01:44 | RSS 3.1 GiB] score C_cal: log done, 65 blocks, 3,295,343/3,300,000 points with records, 288,250,399 records, 0:01:32
+[2026-12-06 17:50:14 | +0:01:45 | RSS 3.2 GiB] score C_cal: degradation min_view_gsd 0.004, kept 15,528,368/288,250,399 records (5.4%), 1,851,606/3,300,000 points with >=1 view
+[2026-12-06 17:50:14 | +0:01:45 | RSS 2.7 GiB] freeze: thresholds on C_cal by F1 over 199 values
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/sam/SSSD/Thesis/MS-Thesis/damage3d/supervised_direction_a.py", line 646, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/media/sam/SSSD/Thesis/MS-Thesis/damage3d/supervised_direction_a.py", line 643, in main
+    a.fun(a)
+  File "/media/sam/SSSD/Thesis/MS-Thesis/damage3d/supervised_direction_a.py", line 553, in freeze
+    if len(np.unique(y[ok]))!=2: raise ValueError(f'{c}/{m}: C_cal support after masking')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: crack/annotated_view: C_cal support after masking

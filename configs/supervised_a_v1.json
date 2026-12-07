@@ -3,17 +3,19 @@
     "crack",
     "spalling",
     "corrosion",
-    "moisture"
+    "moisture",
+    "surface"
   ],
   "min_views": 1,
   "min_regions": 3,
   "sample_per_region": 2000,
-  "max_cached_observations": 3000000,
-  "seed": 0,
+  "max_cached_observations": 20000000,
   "sampling": {
+    "positive_per_region": 5000,
     "negative_per_region": 2000,
     "unknown_per_region": 1000
   },
+  "seed": 0,
   "g50_grid": [
     0.0005,
     0.001,

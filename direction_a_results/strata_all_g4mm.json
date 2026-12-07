@@ -1,0 +1,1901 @@
+{
+  "bootstrap": 1000,
+  "by": "all",
+  "candidate": "censored",
+  "classes": {
+    "corrosion": {
+      "ALL": {
+        "best_view": {
+          "ap_per_bin": {
+            "best_view": [
+              0.3315482267795704
+            ],
+            "censored": [
+              0.32084389665533897
+            ]
+          },
+          "bin_area": [
+            2.104738632195085
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.02667080816052103,
+                  0.01068332252398076
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0013697969267924054,
+              "gain_per_bin": [
+                -0.0013697969267924054
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.2576512173435678,
+                  0.0918761105617466
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.13233726119263756,
+              "gain_per_bin": [
+                -0.13233726119263756
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.2952263659395934,
+                  0.08407904086745649
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.09454027140128096,
+              "gain_per_bin": [
+                -0.09454027140128096
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.04389550646170348,
+                  0.039365648034222905
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.021875812771090485,
+              "gain_per_bin": [
+                -0.021875812771090485
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 452032,
+          "n_regions": 5
+        },
+        "llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.32084389665533897
+            ],
+            "llr": [
+              0.2209922756663949
+            ]
+          },
+          "bin_area": [
+            2.104738632195085
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.002541431691447077,
+                  5.852572150602704e-06
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0006079776817830848,
+              "gain_per_bin": [
+                -0.0006079776817830848
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  0.003682991294101535,
+                  0.05453937476931258
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.04621290685399582,
+              "gain_per_bin": [
+                0.04621290685399582
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  0.0018853478894062352,
+                  0.043339462775543236
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.029715151610756135,
+              "gain_per_bin": [
+                0.029715151610756135
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.018899238403587048,
+                  -0.0017245616536285071
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.017493565840210865,
+              "gain_per_bin": [
+                -0.017493565840210865
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 452032,
+          "n_regions": 5
+        },
+        "max": {
+          "ap_per_bin": {
+            "censored": [
+              0.32084389665533897
+            ],
+            "max": [
+              0.40001594896757986
+            ]
+          },
+          "bin_area": [
+            2.104738632195085
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.04387651491287731,
+                  0.026570866711115217
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0014781196318926926,
+              "gain_per_bin": [
+                -0.0014781196318926926
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.22863440825389458,
+                  -0.0723507378874473
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.2181074978387138,
+              "gain_per_bin": [
+                -0.2181074978387138
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.25578550690814195,
+                  -0.03851707808539436
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.16459096224027828,
+              "gain_per_bin": [
+                -0.16459096224027828
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.20331511039659247,
+                  0.0947070689762717
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.027317373901146063,
+              "gain_per_bin": [
+                -0.027317373901146063
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 452032,
+          "n_regions": 5
+        },
+        "mean": {
+          "ap_per_bin": {
+            "censored": [
+              0.32084389665533897
+            ],
+            "mean": [
+              0.41466945890421714
+            ]
+          },
+          "bin_area": [
+            2.104738632195085
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.02911444657301547,
+                  0.007228271465769477
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0016596919005625573,
+              "gain_per_bin": [
+                -0.0016596919005625573
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.3709712862246881,
+                  0.20253510783160406
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.10423464767725898,
+              "gain_per_bin": [
+                -0.10423464767725898
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.3141055630916946,
+                  0.17280736707795208
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.07318530392795955,
+              "gain_per_bin": [
+                -0.07318530392795955
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.15504806349715164,
+                  0.03388513500646538
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.02792499204855718,
+              "gain_per_bin": [
+                -0.02792499204855718
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 452032,
+          "n_regions": 5
+        },
+        "pi_llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.32084389665533897
+            ],
+            "pi_llr": [
+              0.22290852607922573
+            ]
+          },
+          "bin_area": [
+            2.104738632195085
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.0005067627559083993,
+                  -5.503467291707127e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.00044317332210117976,
+              "gain_per_bin": [
+                -0.00044317332210117976
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  0.0014884743224495844,
+                  0.04218490309267154
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.03647035139704491,
+              "gain_per_bin": [
+                0.03647035139704491
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  0.0010123314889305436,
+                  0.03069162254176989
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.023579194781285756,
+              "gain_per_bin": [
+                0.023579194781285756
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.014207687156979702,
+                  0.00041191221568259717
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.01289346769435043,
+              "gain_per_bin": [
+                -0.01289346769435043
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 452032,
+          "n_regions": 5
+        }
+      }
+    },
+    "crack": {
+      "ALL": {
+        "best_view": {
+          "ap_per_bin": {
+            "best_view": [
+              0.1359871489810167
+            ],
+            "censored": [
+              0.0016969038378803565
+            ]
+          },
+          "bin_area": [
+            2.107862358812147
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.002741851571387186,
+                  0.0004895848566157917
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.00020910632969402677,
+              "gain_per_bin": [
+                -0.00020910632969402677
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.23443791926437896,
+                  -0.013931400600328561
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.16578233420370453,
+              "gain_per_bin": [
+                -0.16578233420370453
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.13863457152748976,
+                  -0.0070233959167989085
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.09070404488654306,
+              "gain_per_bin": [
+                -0.09070404488654306
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.022622336950049497,
+                  0.008881556939829824
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.00953289839200934,
+              "gain_per_bin": [
+                -0.00953289839200934
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 455768,
+          "n_regions": 5
+        },
+        "llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.0016969038378803565
+            ],
+            "llr": [
+              0.06689735764307547
+            ]
+          },
+          "bin_area": [
+            2.107862358812147
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.00010323993555734193,
+                  -3.140832113405698e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -9.920209634916482e-05,
+              "gain_per_bin": [
+                -9.920209634916482e-05
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.11125184093949707,
+                  0.001946084258165973
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0855474173513532,
+              "gain_per_bin": [
+                -0.0855474173513532
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.06011225237856072,
+                  0.0009739898622522577
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.04484023538077207,
+              "gain_per_bin": [
+                -0.04484023538077207
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.005733545526877271,
+                  -0.0016032235040269044
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0054146119042900055,
+              "gain_per_bin": [
+                -0.0054146119042900055
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 455768,
+          "n_regions": 5
+        },
+        "max": {
+          "ap_per_bin": {
+            "censored": [
+              0.0016969038378803565
+            ],
+            "max": [
+              0.13361580434296222
+            ]
+          },
+          "bin_area": [
+            2.107862358812147
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.0011119054712150009,
+                  0.0038974024478726117
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0001389158096150305,
+              "gain_per_bin": [
+                0.0001389158096150305
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.24236605534139977,
+                  -0.008334131879743793
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.170754843373486,
+              "gain_per_bin": [
+                -0.170754843373486
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.1438061622173603,
+                  -0.004189765650545056
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.09367907165073164,
+              "gain_per_bin": [
+                -0.09367907165073164
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.009123527387627246,
+                  0.01577103367303624
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.007584697202336638,
+              "gain_per_bin": [
+                -0.007584697202336638
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 455768,
+          "n_regions": 5
+        },
+        "mean": {
+          "ap_per_bin": {
+            "censored": [
+              0.0016969038378803565
+            ],
+            "mean": [
+              0.15020762535577029
+            ]
+          },
+          "bin_area": [
+            2.107862358812147
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.0029378490667210915,
+                  -9.586560243490046e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.00026093605591144867,
+              "gain_per_bin": [
+                -0.00026093605591144867
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.32852541239612276,
+                  -0.01878224766166087
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.22206971472049114,
+              "gain_per_bin": [
+                -0.22206971472049114
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.20349134121173798,
+                  -0.009492107303128102
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.1253543264908164,
+              "gain_per_bin": [
+                -0.1253543264908164
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.02440930732035825,
+                  -0.003965158222042506
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.011071108029070822,
+              "gain_per_bin": [
+                -0.011071108029070822
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 455768,
+          "n_regions": 5
+        },
+        "pi_llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.0016969038378803565
+            ],
+            "pi_llr": [
+              0.060459323885702285
+            ]
+          },
+          "bin_area": [
+            2.107862358812147
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -3.891727192450859e-05,
+                  -1.3362559744151473e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -3.692250043417825e-05,
+              "gain_per_bin": [
+                -3.692250043417825e-05
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.06324376183947056,
+                  0.02377438439627445
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.03562294089743196,
+              "gain_per_bin": [
+                -0.03562294089743196
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.03282326852565281,
+                  0.012057675931198332
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.018196629145283496,
+              "gain_per_bin": [
+                -0.018196629145283496
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.0017644679829813999,
+                  -0.0006089596170632747
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0016694683450393898,
+              "gain_per_bin": [
+                -0.0016694683450393898
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 455768,
+          "n_regions": 5
+        }
+      }
+    },
+    "moisture": {
+      "ALL": {
+        "best_view": {
+          "ap_per_bin": {
+            "best_view": [
+              0.20162870624079707
+            ],
+            "censored": [
+              0.2303911277672763
+            ]
+          },
+          "bin_area": [
+            2.1001653504724422
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.019496607577964148,
+                  0.0002034418990307078
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.001111311582075612,
+              "gain_per_bin": [
+                -0.001111311582075612
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.09146911726324125,
+                  0.02671287492782165
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.014168810369323409,
+              "gain_per_bin": [
+                0.014168810369323409
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.06825218310620115,
+                  0.014654165532142653
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.007429427934211363,
+              "gain_per_bin": [
+                0.007429427934211363
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.08362803112025685,
+                  0.017653920550435895
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.019589362663813073,
+              "gain_per_bin": [
+                -0.019589362663813073
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 447954,
+          "n_regions": 5
+        },
+        "llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.2303911277672763
+            ],
+            "llr": [
+              0.31949332104273326
+            ]
+          },
+          "bin_area": [
+            2.1001653504724422
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.0015759821252220585,
+                  -6.472453215470176e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0007969100934714559,
+              "gain_per_bin": [
+                -0.0007969100934714559
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.4832569515307129,
+                  0.0004382946769549475
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.23600777543086648,
+              "gain_per_bin": [
+                -0.23600777543086648
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.3290426996627896,
+                  0.00022207723316781686
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.1418566499818698,
+              "gain_per_bin": [
+                -0.1418566499818698
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.021304513435126213,
+                  -0.0018194047079604092
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.02018618342318334,
+              "gain_per_bin": [
+                -0.02018618342318334
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 447954,
+          "n_regions": 5
+        },
+        "max": {
+          "ap_per_bin": {
+            "censored": [
+              0.2303911277672763
+            ],
+            "max": [
+              0.24583961201041998
+            ]
+          },
+          "bin_area": [
+            2.1001653504724422
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.028632634833877513,
+                  0.0026596804343698853
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0008900064059813514,
+              "gain_per_bin": [
+                -0.0008900064059813514
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.052239890203240213,
+                  0.04716955799433217
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.023481094111858027,
+              "gain_per_bin": [
+                0.023481094111858027
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.038042835116201296,
+                  0.026202656109217938
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.012254113749652271,
+              "gain_per_bin": [
+                0.012254113749652271
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.18043580163105666,
+                  0.028776841861815186
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.015879030854918777,
+              "gain_per_bin": [
+                -0.015879030854918777
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 447954,
+          "n_regions": 5
+        },
+        "mean": {
+          "ap_per_bin": {
+            "censored": [
+              0.2303911277672763
+            ],
+            "mean": [
+              0.4763888236421172
+            ]
+          },
+          "bin_area": [
+            2.1001653504724422
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.019429697932004164,
+                  0.0001139363177280418
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0016584773065136792,
+              "gain_per_bin": [
+                -0.0016584773065136792
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.06439295338640666,
+                  0.002932581975551938
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0017904951123803442,
+              "gain_per_bin": [
+                -0.0017904951123803442
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.0472450735574981,
+                  0.0014840316679819382
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0009465545656722023,
+              "gain_per_bin": [
+                -0.0009465545656722023
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.1375668688575017,
+                  0.01581789977973426
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.029394492687025445,
+              "gain_per_bin": [
+                -0.029394492687025445
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 447954,
+          "n_regions": 5
+        },
+        "pi_llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.2303911277672763
+            ],
+            "pi_llr": [
+              0.16808781514864096
+            ]
+          },
+          "bin_area": [
+            2.1001653504724422
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -1.579025262326856e-05,
+                  0.0008039908269102947
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 6.79421337380446e-05,
+              "gain_per_bin": [
+                6.79421337380446e-05
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.012599329926379355,
+                  0.05252613801235148
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.025380876271350914,
+              "gain_per_bin": [
+                0.025380876271350914
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.008957584808824887,
+                  0.029097105383109972
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.013232791008649915,
+              "gain_per_bin": [
+                0.013232791008649915
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.00024358561342441298,
+                  0.011261268432357197
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0010361661165602387,
+              "gain_per_bin": [
+                0.0010361661165602387
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 447954,
+          "n_regions": 5
+        }
+      }
+    },
+    "spalling": {
+      "ALL": {
+        "best_view": {
+          "ap_per_bin": {
+            "best_view": [
+              0.7118622625708153
+            ],
+            "censored": [
+              0.7306062040033515
+            ]
+          },
+          "bin_area": [
+            2.099367592518908
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.21804635610321343,
+                  0.007050598760494929
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.009777810487685543,
+              "gain_per_bin": [
+                -0.009777810487685543
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.024707867083821222,
+                  0.4089406459391886
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.12974436019176505,
+              "gain_per_bin": [
+                0.12974436019176505
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.022386221208336,
+                  0.4906299606639098
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.12756013743688954,
+              "gain_per_bin": [
+                0.12756013743688954
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.9761940899711179,
+                  0.06561746585075226
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.047350020550791114,
+              "gain_per_bin": [
+                -0.047350020550791114
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 448915,
+          "n_regions": 5
+        },
+        "llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.7306062040033515
+            ],
+            "llr": [
+              0.7306062127304407
+            ]
+          },
+          "bin_area": [
+            2.099367592518908
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -8.629871394317395e-12,
+                  0.0
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -7.841872984304388e-12,
+              "gain_per_bin": [
+                -7.841872984304388e-12
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0,
+              "gain_per_bin": [
+                0.0
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0,
+              "gain_per_bin": [
+                0.0
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -4.1029596387076595e-10,
+                  0.0
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -3.7283148790479004e-10,
+              "gain_per_bin": [
+                -3.7283148790479004e-10
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 448915,
+          "n_regions": 5
+        },
+        "max": {
+          "ap_per_bin": {
+            "censored": [
+              0.7306062040033515
+            ],
+            "max": [
+              0.8460792230237942
+            ]
+          },
+          "bin_area": [
+            2.099367592518908
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.3065101504681834,
+                  0.0077167802984939235
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.013351881403118791,
+              "gain_per_bin": [
+                -0.013351881403118791
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.15926863512735956,
+                  0.05361298291897465
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.09925248544105436,
+              "gain_per_bin": [
+                -0.09925248544105436
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.16129858277651954,
+                  0.08408780056444931
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.11526560477912079,
+              "gain_per_bin": [
+                -0.11526560477912079
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -1.3807432937197492,
+                  0.025549665337489397
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.06021401363605147,
+              "gain_per_bin": [
+                -0.06021401363605147
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 448915,
+          "n_regions": 5
+        },
+        "mean": {
+          "ap_per_bin": {
+            "censored": [
+              0.7306062040033515
+            ],
+            "mean": [
+              0.7808603438373807
+            ]
+          },
+          "bin_area": [
+            2.099367592518908
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.22694251183313535,
+                  0.006352174271796039
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.010579275805070412,
+              "gain_per_bin": [
+                -0.010579275805070412
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.1101826150656609,
+                  -0.002781594054892894
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.09256918980953421,
+              "gain_per_bin": [
+                -0.09256918980953421
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.10964519513969828,
+                  -0.0014935658303024749
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.10693844657449453,
+              "gain_per_bin": [
+                -0.10693844657449453
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -1.1488808955317578,
+                  0.022033765051331478
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0635598259421679,
+              "gain_per_bin": [
+                -0.0635598259421679
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 448915,
+          "n_regions": 5
+        },
+        "pi_llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.7306062040033515
+            ],
+            "pi_llr": [
+              0.7264775139064759
+            ]
+          },
+          "bin_area": [
+            2.099367592518908
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -2.190157903710077e-06,
+                  0.0008227628849436696
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 7.716536812444816e-05,
+              "gain_per_bin": [
+                7.716536812444816e-05
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.0005629968466906721,
+                  0.01882391275287022
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.004363510940399218,
+              "gain_per_bin": [
+                0.004363510940399218
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.0003316383908779086,
+                  0.029202107999177107
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.004683466479600773,
+              "gain_per_bin": [
+                0.004683466479600773
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.00015029100082056268,
+                  0.007547159300226952
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0014882462753803283,
+              "gain_per_bin": [
+                0.0014882462753803283
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 448915,
+          "n_regions": 5
+        }
+      }
+    },
+    "surface": {
+      "ALL": {
+        "best_view": {
+          "ap_per_bin": {
+            "best_view": [
+              0.9840444029660221
+            ],
+            "censored": [
+              0.9929829297309569
+            ]
+          },
+          "bin_area": [
+            2.0757014632009745
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.31441923305344605,
+                  0.007180050280726792
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.2838615548308221,
+              "gain_per_bin": [
+                -0.2838615548308221
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.011764304936980895,
+                  0.0002670448526175262
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0011713837216944523,
+              "gain_per_bin": [
+                -0.0011713837216944523
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.005965255003213295,
+                  0.0004505151352153236
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.0020001408447692937,
+              "gain_per_bin": [
+                -0.0020001408447692937
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.7508909104570509,
+                  0.0173997395172891
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.6794515473712492,
+              "gain_per_bin": [
+                -0.6794515473712492
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 451048,
+          "n_regions": 5
+        },
+        "llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.9929829297309569
+            ],
+            "llr": [
+              0.9827193488690741
+            ]
+          },
+          "bin_area": [
+            2.0757014632009745
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.2773178177468985,
+                  0.0007993590813638537
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.2506284315530658,
+              "gain_per_bin": [
+                -0.2506284315530658
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.020135688243191795,
+                  0.06273922955653
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.04969087296343466,
+              "gain_per_bin": [
+                0.04969087296343466
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.010253429739042662,
+                  0.09974886268458782
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0810368267488174,
+              "gain_per_bin": [
+                0.0810368267488174
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.6564070982660433,
+                  0.0008916179420655262
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.5939623430520128,
+              "gain_per_bin": [
+                -0.5939623430520128
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 451048,
+          "n_regions": 5
+        },
+        "max": {
+          "ap_per_bin": {
+            "censored": [
+              0.9929829297309569
+            ],
+            "max": [
+              0.9942783869986498
+            ]
+          },
+          "bin_area": [
+            2.0757014632009745
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.3521215566212197,
+                  0.02728079549551898
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.31614392839555694,
+              "gain_per_bin": [
+                -0.31614392839555694
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.009843534682617242,
+                  0.06871437400975133
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.0566953125087819,
+              "gain_per_bin": [
+                0.0566953125087819
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.004986464697706042,
+                  0.10970630815608595
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.09189147974395084,
+              "gain_per_bin": [
+                0.09189147974395084
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.8618443013036532,
+                  0.08314398578294105
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.7733219133860278,
+              "gain_per_bin": [
+                -0.7733219133860278
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 451048,
+          "n_regions": 5
+        },
+        "mean": {
+          "ap_per_bin": {
+            "censored": [
+              0.9929829297309569
+            ],
+            "mean": [
+              0.9937857115025757
+            ]
+          },
+          "bin_area": [
+            2.0757014632009745
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.3493546817294584,
+                  0.00627029563106133
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.3154895681487456,
+              "gain_per_bin": [
+                -0.3154895681487456
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.013633192546317362,
+                  0.007695213053047767
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.007405896830256498,
+              "gain_per_bin": [
+                0.007405896830256498
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.00691943119546312,
+                  0.012908398209595995
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.012546103323602176,
+              "gain_per_bin": [
+                0.012546103323602176
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.8226005913443957,
+                  0.021198455900180588
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.7437634380828142,
+              "gain_per_bin": [
+                -0.7437634380828142
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 451048,
+          "n_regions": 5
+        },
+        "pi_llr": {
+          "ap_per_bin": {
+            "censored": [
+              0.9929829297309569
+            ],
+            "pi_llr": [
+              0.982689323253803
+            ]
+          },
+          "bin_area": [
+            2.0757014632009745
+          ],
+          "metrics": {
+            "brier": {
+              "ci95_per_bin": [
+                [
+                  -0.0918953731517877,
+                  -3.814281007380822e-05
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.08313219179285364,
+              "gain_per_bin": [
+                -0.08313219179285364
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "f1": {
+              "ci95_per_bin": [
+                [
+                  -0.025406306673736324,
+                  0.06796955419651296
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.054178176018098934,
+              "gain_per_bin": [
+                0.054178176018098934
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "iou": {
+              "ci95_per_bin": [
+                [
+                  -0.012971991479542196,
+                  0.10757670313156997
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": 0.08800611334309272,
+              "gain_per_bin": [
+                0.08800611334309272
+              ],
+              "slope_gain_vs_bin": null
+            },
+            "nll": {
+              "ci95_per_bin": [
+                [
+                  -0.24433872774052645,
+                  -0.0012103014097383322
+                ]
+              ],
+              "ci95_slope": null,
+              "gain_overall": -0.22152317639397645,
+              "gain_per_bin": [
+                -0.22152317639397645
+              ],
+              "slope_gain_vs_bin": null
+            }
+          },
+          "n_points": 451048,
+          "n_regions": 5
+        }
+      }
+    }
+  },
+  "degradation": {
+    "min_view_gsd": 0.004,
+    "note": "views with effective GSD < min_view_gsd dropped in C_cal (thresholds) and T (evaluate); fit unchanged"
+  },
+  "edges": {
+    "censored_share_edges": {
+      "corrosion": [
+        1.0
+      ],
+      "crack": [
+        1.0
+      ],
+      "moisture": [
+        1.0
+      ],
+      "spalling": [
+        0.0
+      ],
+      "surface": [
+        1.0
+      ]
+    },
+    "g_eff_edges": [
+      0.004079512758706257,
+      0.0043222497476970425,
+      0.004805274091293848,
+      0.007126335158072816
+    ],
+    "g_eff_gmean_edges": [
+      0.004533622324995862,
+      0.004872502577984085,
+      0.005477277449073334,
+      0.0084493596265453
+    ],
+    "g_front_edges": [
+      0.002806463666881124,
+      0.0035254680551588535
+    ],
+    "incidence_edges": [
+      15,
+      30,
+      45,
+      60
+    ],
+    "source": "C_cal geometry only, no labels; open-ended outer bins. g_eff_gmean = geometric mean of the effective GSD over the views of a point; censored_share = fraction of views with g > g50 of the censored fit of the class"
+  },
+  "frozen_sha256": "02282c1a0209a8fab7f5fbaff35380854df101c807230ea0b74721af39a40035",
+  "note": "bins ordered from best to worst resolution/incidence; slope>0 = gain grows as it worsens",
+  "npz_sha256": "865b4095e58298d642cdc6d3d313ef06d1bbc5b607eb1402fab3b6c9d08ed50a"
+}

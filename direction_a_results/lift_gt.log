@@ -1,0 +1,259 @@
+[2026-12-06 14:16:30 | +0:00:00 | RSS 0.1 GiB] Loading splits, summary, run metadata, and ROI blocks...
+[2026-12-06 14:16:30 | +0:00:00 | RSS 0.2 GiB] Loaded 10,500,000 ROI points across 35 blocks, 3422 run cameras, 24 groups.
+[2026-12-06 14:16:31 | +0:00:02 | RSS 0.4 GiB] Pass 1: streaming observation log (1039 shards, 923,602,733 records, 46.4 GiB) to collect annotated view projections...
+[2026-12-06 14:16:58 | +0:00:28 | RSS 2.8 GiB]   ...25 blocks, 109,842,733/923,602,733 ROI records (4.1 M/s), 11.9%, ETA 0:03:18 (end ~14:20:15)
+[2026-12-06 14:17:17 | +0:00:47 | RSS 3.7 GiB]   ...50 blocks, 215,570,936/923,602,733 ROI records (4.7 M/s), 23.3%, ETA 0:02:29 (end ~14:19:46)
+[2026-12-06 14:17:37 | +0:01:07 | RSS 2.8 GiB]   ...75 blocks, 330,990,217/923,602,733 ROI records (5.1 M/s), 35.8%, ETA 0:01:57 (end ~14:19:34)
+[2026-12-06 14:17:55 | +0:01:25 | RSS 3.2 GiB]   ...100 blocks, 441,423,873/923,602,733 ROI records (5.3 M/s), 47.8%, ETA 0:01:32 (end ~14:19:26)
+[2026-12-06 14:18:16 | +0:01:47 | RSS 4.3 GiB]   ...125 blocks, 554,824,971/923,602,733 ROI records (5.3 M/s), 60.1%, ETA 0:01:10 (end ~14:19:26)
+[2026-12-06 14:18:33 | +0:02:04 | RSS 3.3 GiB]   ...150 blocks, 665,758,263/923,602,733 ROI records (5.4 M/s), 72.1%, ETA 0:00:47 (end ~14:19:21)
+[2026-12-06 14:18:53 | +0:02:24 | RSS 4.5 GiB]   ...175 blocks, 775,488,810/923,602,733 ROI records (5.5 M/s), 84.0%, ETA 0:00:27 (end ~14:19:21)
+[2026-12-06 14:19:13 | +0:02:43 | RSS 4.8 GiB]   ...200 blocks, 888,061,742/923,602,733 ROI records (5.5 M/s), 96.2%, ETA 0:00:06 (end ~14:19:19)
+[2026-12-06 14:19:18 | +0:02:48 | RSS 1.5 GiB] Pass 1 complete: 208 blocks, 923,602,733 ROI records (0 records outside roi_blocks), annotated-view projections: view1 10,274,061, view2 10,434,311.
+[2026-12-06 14:19:18 | +0:02:48 | RSS 1.5 GiB] Pass 2: sampling 2D ground-truth masks onto 3D points...
+[2026-12-06 14:19:18 | +0:02:48 | RSS 1.8 GiB]   View 1: sampling 10,274,061 projections across 35 GT images...
+[2026-12-06 14:19:22 | +0:02:52 | RSS 2.2 GiB]     [5/35] sampled DSC04659: 300,000 projections, 300,000 inside image, 298,536 valid; 7.1%, ETA 0:00:51 (end ~14:20:13)
+[2026-12-06 14:19:26 | +0:02:56 | RSS 2.2 GiB]     [10/35] sampled DSC05065: 299,999 projections, 299,999 inside image, 298,689 valid; 14.3%, ETA 0:00:46 (end ~14:20:12)
+[2026-12-06 14:19:29 | +0:03:00 | RSS 2.2 GiB]     [15/35] sampled DSC05807: 298,497 projections, 298,497 inside image, 296,868 valid; 21.4%, ETA 0:00:42 (end ~14:20:12)
+[2026-12-06 14:19:33 | +0:03:04 | RSS 2.2 GiB]     [20/35] sampled DSC06235: 299,959 projections, 299,959 inside image, 297,636 valid; 28.6%, ETA 0:00:38 (end ~14:20:12)
+[2026-12-06 14:19:37 | +0:03:07 | RSS 2.2 GiB]     [25/35] sampled DSC06730: 250,724 projections, 250,724 inside image, 248,784 valid; 35.7%, ETA 0:00:35 (end ~14:20:12)
+[2026-12-06 14:19:41 | +0:03:11 | RSS 2.2 GiB]     [30/35] sampled DSC06988: 299,998 projections, 299,998 inside image, 298,929 valid; 42.9%, ETA 0:00:31 (end ~14:20:12)
+[2026-12-06 14:19:45 | +0:03:15 | RSS 2.2 GiB]     [35/35] sampled DSC07304: 278,099 projections, 278,099 inside image, 275,443 valid; 50.0%, ETA 0:00:27 (end ~14:20:11)
+[2026-12-06 14:19:45 | +0:03:15 | RSS 2.3 GiB]   View 2: sampling 10,434,311 projections across 35 GT images...
+[2026-12-06 14:19:49 | +0:03:19 | RSS 2.2 GiB]     [5/35] sampled DSC04660: 300,000 projections, 300,000 inside image, 298,863 valid; 57.1%, ETA 0:00:23 (end ~14:20:12)
+[2026-12-06 14:19:52 | +0:03:23 | RSS 2.2 GiB]     [10/35] sampled DSC05066: 299,999 projections, 299,999 inside image, 298,789 valid; 64.3%, ETA 0:00:19 (end ~14:20:12)
+[2026-12-06 14:19:56 | +0:03:27 | RSS 2.2 GiB]     [15/35] sampled DSC05808: 298,613 projections, 298,613 inside image, 296,859 valid; 71.4%, ETA 0:00:15 (end ~14:20:12)
+[2026-12-06 14:20:00 | +0:03:30 | RSS 2.2 GiB]     [20/35] sampled DSC06237: 299,916 projections, 299,916 inside image, 297,445 valid; 78.6%, ETA 0:00:12 (end ~14:20:12)
+[2026-12-06 14:20:04 | +0:03:34 | RSS 2.2 GiB]     [25/35] sampled DSC06760: 297,937 projections, 297,937 inside image, 295,619 valid; 85.7%, ETA 0:00:08 (end ~14:20:12)
+[2026-12-06 14:20:08 | +0:03:38 | RSS 2.2 GiB]     [30/35] sampled DSC06989: 300,000 projections, 300,000 inside image, 298,734 valid; 92.9%, ETA 0:00:04 (end ~14:20:11)
+[2026-12-06 14:20:11 | +0:03:42 | RSS 2.2 GiB]     [35/35] sampled DSC07305: 279,066 projections, 279,066 inside image, 276,493 valid; 100.0%, ETA 0:00:00 (end ~14:20:11)
+[2026-12-06 14:20:11 | +0:03:42 | RSS 2.2 GiB] Combining two-view labels with mode='agree'...
+[2026-12-06 14:20:12 | +0:03:42 | RSS 2.2 GiB] Labels: crack known 0.987 pos 0.0108, spalling known 0.983 pos 0.0546, corrosion known 0.973 pos 0.0692, moisture known 0.974 pos 0.0478, surface known 0.976 pos 0.1233
+[2026-12-06 14:20:12 | +0:03:42 | RSS 2.2 GiB] Points without any known label per block: 1:10,338, 2:1,181, 3:1,442, 4:803, 7:834, 8:3,343, 9:695, 10:971, 11:1,088, 12:577, 13:473, 14:178, 17:22,368, 19:732, 20:763, 21:569, 22:526, 23:506, 24:506, 25:1,986, 26:936, 27:510, 28:684, 29:1,042, 30:845, 31:1,093, 32:2,236, 33:10,265, 35:4,247, 36:514, 37:560, 38:914, 39:545, 40:602, 41:756
+[2026-12-06 14:20:12 | +0:03:42 | RSS 2.2 GiB] Computing per-point areas and reading XYZ coordinates from PLY...
+[2026-12-06 14:20:13 | +0:03:44 | RSS 2.6 GiB] XYZ read: bbox min [-12.402, -19.85, -4.462] max [12.943, 16.271, 16.182] (source units).
+[2026-12-06 14:20:13 | +0:03:44 | RSS 2.6 GiB] Saving compressed regions NPZ to /media/sam/SSSD/bridge_26112026/direction_a/regions.npz...
+[2026-12-06 14:20:35 | +0:04:06 | RSS 2.9 GiB] Saved 115 MiB.
+[2026-12-06 14:20:35 | +0:04:06 | RSS 2.9 GiB] Running contract check (buffer=0.5)...
+[2026-12-06 14:20:38 | +0:04:08 | RSS 3.7 GiB]   contract: loaded /media/sam/SSSD/bridge_26112026/direction_a/regions.npz (10,500,000 points)
+[2026-12-06 14:20:45 | +0:04:16 | RSS 3.7 GiB]   contract: field checks passed (ids, classes, shapes, xyz, labels, area, split names)
+[2026-12-06 14:20:47 | +0:04:17 | RSS 3.9 GiB]   contract: 24 regions, each in one split
+[2026-12-06 14:20:48 | +0:04:18 | RSS 4.0 GiB]   buffer: 173 cross-split region pairs, 5 with box gap < 0.5 need a KD check; smallest box gap 0.17 (G17 C_fit / G18 T)
+[2026-12-06 14:20:48 | +0:04:18 | RSS 4.0 GiB]   buffer KD [1/5] G04 C_cal (900,000 pts) / G05 C_fit (300,000 pts): 109,277 candidate points, min distance >= buffer, 0.2 s
+[2026-12-06 14:20:48 | +0:04:19 | RSS 4.0 GiB]   buffer KD [4/5] G17 C_fit (300,000 pts) / G18 T (900,000 pts): 200,756 candidate points, min distance >= buffer, 0.3 s
+[2026-12-06 14:20:48 | +0:04:19 | RSS 4.0 GiB]   buffer KD [5/5] G18 T (900,000 pts) / G19 C_cal (300,000 pts): 17,313 candidate points, min distance >= buffer, 0.0 s
+[2026-12-06 14:20:48 | +0:04:19 | RSS 3.9 GiB]   contract: spatial buffer 0.5 respected between all splits
+[2026-12-06 14:20:49 | +0:04:20 | RSS 2.9 GiB] Generating per-block agreement & coverage report JSON...
+[2026-12-06 14:20:56 | +0:04:26 | RSS 2.9 GiB] Done. Written /media/sam/SSSD/bridge_26112026/direction_a/regions.npz and /media/sam/SSSD/bridge_26112026/direction_a/regions.json
+{
+ "1": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9637133333333333,
+  "observed_view2": 0.9633666666666667
+ },
+ "2": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9937,
+  "observed_view2": 0.9939233333333334
+ },
+ "3": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.99212,
+  "observed_view2": 0.9914833333333334
+ },
+ "4": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9946,
+  "observed_view2": 0.9948233333333333
+ },
+ "7": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9945133333333334,
+  "observed_view2": 0.9940966666666666
+ },
+ "8": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.82928,
+  "observed_view2": 0.9853966666666667
+ },
+ "9": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9957966666666667,
+  "observed_view2": 0.99586
+ },
+ "10": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9935066666666666,
+  "observed_view2": 0.9946966666666667
+ },
+ "11": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9484,
+  "observed_view2": 0.9945933333333333
+ },
+ "12": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.99643,
+  "observed_view2": 0.99578
+ },
+ "13": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9968833333333333,
+  "observed_view2": 0.99664
+ },
+ "14": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9986566666666666,
+  "observed_view2": 0.9986833333333334
+ },
+ "17": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.9181433333333333,
+  "observed_view2": 0.9216433333333334
+ },
+ "19": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9948433333333333,
+  "observed_view2": 0.9968433333333333
+ },
+ "20": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.9943766666666667,
+  "observed_view2": 0.9948633333333333
+ },
+ "21": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.9957766666666666,
+  "observed_view2": 0.9952566666666667
+ },
+ "22": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.99443,
+  "observed_view2": 0.9957233333333333
+ },
+ "23": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.99512,
+  "observed_view2": 0.99621
+ },
+ "24": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.99557,
+  "observed_view2": 0.99596
+ },
+ "25": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9914833333333334,
+  "observed_view2": 0.9916133333333333
+ },
+ "26": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9951933333333334,
+  "observed_view2": 0.9946233333333333
+ },
+ "27": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.99563,
+  "observed_view2": 0.9959633333333333
+ },
+ "28": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9959833333333333,
+  "observed_view2": 0.9948866666666667
+ },
+ "29": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.7832733333333334,
+  "observed_view2": 0.9648766666666667
+ },
+ "30": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9954266666666667,
+  "observed_view2": 0.9954866666666666
+ },
+ "31": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.82583,
+  "observed_view2": 0.96855
+ },
+ "32": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.98956,
+  "observed_view2": 0.98953
+ },
+ "33": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9609333333333333,
+  "observed_view2": 0.9624533333333334
+ },
+ "35": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9826866666666667,
+  "observed_view2": 0.9811733333333333
+ },
+ "36": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9967133333333333,
+  "observed_view2": 0.9942266666666667
+ },
+ "37": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.99587,
+  "observed_view2": 0.99492
+ },
+ "38": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9951333333333333,
+  "observed_view2": 0.99219
+ },
+ "39": {
+  "split": "C_fit",
+  "n_points": 300000,
+  "observed_view1": 0.9965433333333333,
+  "observed_view2": 0.9947566666666666
+ },
+ "40": {
+  "split": "T",
+  "n_points": 300000,
+  "observed_view1": 0.9952166666666666,
+  "observed_view2": 0.9936866666666667
+ },
+ "41": {
+  "split": "C_cal",
+  "n_points": 300000,
+  "observed_view1": 0.9880566666666667,
+  "observed_view2": 0.9952833333333333
+ }
+}
