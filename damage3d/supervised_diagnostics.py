@@ -101,7 +101,15 @@ def load(npz_path):
         return {k: f[k] for k in f.files}
 
 
-def bin_defs(z, strata, by):
+def bin_defs(z, strata, by, c=None):
+    if by == 'all':                                    # single bin: overall gain with region-bootstrap CI
+        return np.zeros(len(z['region']), int), 1, False
+    if by == 'g_eff_gmean':
+        e = strata['g_eff_gmean_edges']
+        return np.digitize(z['g_eff_gmean'], e), len(e) + 1, True
+    if by == 'censored_share':
+        e = strata['censored_share_edges'][c]
+        return np.digitize(z[f'{c}__censored_share'], e), len(e) + 1, True
     gi = np.digitize(z['g_eff_min'], strata['g_eff_edges'])
     gd = np.digitize(z['g_front_min'], strata['g_front_edges'])
     inc = np.digitize(np.rad2deg(np.arccos(np.clip(z['cos_max'], 0, 1))), strata['incidence_edges'])
@@ -126,13 +134,17 @@ def zone_masks(region, zones):
 def cmd_strata(a):
     z, fr = load(a.npz), read_json(a.frozen)
     zones = read_json(a.zones) if a.zones else None
-    bins, K, ordered = bin_defs(z, fr['strata'], a.by)
+    if a.by in ('g_eff_gmean', 'censored_share') and f'{a.by}_edges' not in fr['strata']:
+        raise ValueError(f'{a.by}: frozen file without these edges; re-run supervised_direction_a freeze')
+    if fr.get('degradation') != read_json(a.npz.with_suffix('.json')).get('degradation'):
+        raise ValueError('npz and frozen file come from different degradation levels')
     res = {'by': a.by, 'npz_sha256': sha256_file(a.npz), 'frozen_sha256': sha256_file(a.frozen),
-           'edges': fr['strata'], 'candidate': a.candidate, 'bootstrap': a.bootstrap,
+           'edges': fr['strata'], 'degradation': fr.get('degradation'), 'candidate': a.candidate, 'bootstrap': a.bootstrap,
            'note': 'bins ordered from best to worst resolution/incidence; slope>0 = gain grows as it worsens', 'classes': {}}
     for c in DAMAGE_CLASSES:
         if f'{c}__use' not in z:
             continue
+        bins, K, ordered = bin_defs(z, fr['strata'], a.by, c)
         use, y = z[f'{c}__use'], z[f'{c}__y'].astype(float); res['classes'][c] = {}
         for zn, zm in zone_masks(z['region'], zones).items():
             res['classes'][c][zn] = {}
@@ -140,6 +152,9 @@ def cmd_strata(a):
                 ok = use & zm & np.isfinite(z[f'{c}__{a.candidate}']) & np.isfinite(z[f'{c}__{ref}'])
                 if ok.sum() == 0 or len(np.unique(y[ok])) < 2 or len(np.unique(z['region'][ok])) < 2:
                     res['classes'][c][zn][ref] = {'status': 'insufficient support'}; continue
+                if fr['thresholds'][c][a.candidate] is None or fr['thresholds'][c][ref] is None:
+                    res['classes'][c][zn][ref] = {'status': 'no C_cal threshold (not evaluable at this degradation level)'}
+                    continue
                 r = analyse(y[ok], z[f'{c}__{a.candidate}'][ok], fr['thresholds'][c][a.candidate],
                             y[ok], z[f'{c}__{ref}'][ok], fr['thresholds'][c][ref], z['area'][ok],
                             z['region'][ok], bins[ok], K, a.bootstrap, a.seed, ordered)
@@ -187,12 +202,107 @@ def cmd_attribution(a):
     write_json(a.out, res)
 
 
+def holm(p):
+    p=np.asarray(p,float); order=np.argsort(p); out=np.empty_like(p)
+    out[order]=np.minimum(1,np.maximum.accumulate((len(p)-np.arange(len(p)))*p[order]))
+    return out
+
+def paired_nll(loss_difference,area):
+    """Conditional inference on fixed predictions. Flip whole spatial units, not points."""
+    D=np.asarray(loss_difference,float); W=np.asarray(area,float)
+    use=W>0; D=D[use]; W=W[use]
+    if len(W)<2: raise ValueError('Insufficient independent spatial units')
+    rng=np.random.default_rng(2027); observed=abs(D.sum()); n=len(D)
+    if n<=15:
+        signs=1-2*((np.arange(2**n)[:,None]>>np.arange(n))&1)
+        p=float(np.mean(abs(signs@D)>=observed-1e-14*max(observed,1e-15)))
+    else:
+        exceed=0; draws=65535
+        for start in range(0,draws,1024):
+            signs=2*rng.integers(0,2,(min(1024,draws-start),n))-1
+            exceed+=int(np.sum(abs(signs@D)>=observed-1e-14*max(observed,1e-15)))
+        p=(1+exceed)/(1+draws)
+    idx=rng.integers(n,size=(10000,n))
+    return dict(delta_nll=float(D.sum()/W.sum()),ci95=np.quantile(D[idx].sum(1)/W[idx].sum(1),[.025,.975]).tolist(),
+                p_raw=p,units=n,positive_units=int((D>0).sum()))
+
+def cmd_oof(a):
+    import hashlib
+    import time
+    if a.out.exists(): raise FileExistsError(a.out)
+    plan=read_json(a.plan); ph=sha256_file(a.plan)
+    if plan['kind']!='direction_a_oof_1' or set(plan['classes'])!=set(DAMAGE_CLASSES):
+        raise ValueError('Unexpected OOF protocol')
+    variants=('effective','constant'); folds={}; evidence={}
+    report=dict(plan_sha256=ph,primary=plan['primary'],inference=plan['inference'],
+                secondary=plan['secondary'],classes={},inputs=evidence)
+    for k in range(4):
+        expected={g for g,v in plan['group_bin'].items() if v==k}
+        meta=[]
+        for v in variants:
+            prefix=a.plan.parent/f'cv_{k}_{v}'
+            ev=Path(str(prefix)+'_eval.json'); npz=ev.with_suffix('.npz')
+            fr=Path(str(prefix)+'_frozen.json'); f=read_json(fr); e=read_json(ev)
+            prov=dict(plan['provenance'],plan_sha256=ph,fold=k,variant=v)
+            if (e['provenance']!=prov or f['provenance']!=prov or e['split']!='T'
+                or e['degradation'] is not None or f['geometry']['mode']!=v
+                or e['splits_sha256']!=plan['splits_sha256'] or e['frozen_sha256']!=sha256_file(fr)
+                or e['npz_sha256']!=sha256_file(npz)): raise ValueError(f'Artifact mismatch: {ev}')
+            with np.load(npz,allow_pickle=False) as z:
+                ids=z['source_index']; reg=z['region']; area=z['area']
+                if (set(np.unique(reg))!=expected or hashlib.sha256(np.asarray(ids,dtype='<i8').tobytes()).hexdigest()!=plan['test_ids_sha256'][str(k)]):
+                    raise ValueError(f'Unexpected held-out groups or points: {ev}')
+                if meta and not all(np.array_equal(x,y) for x,y in zip(meta,(reg,area))):
+                    raise ValueError('Non-paired region/area arrays')
+                meta=[reg,area]
+            folds[k,v]=(npz,f['thresholds'])
+            evidence[k,v]=e['npz_sha256']
+        print(f"[{time.strftime('%F %T')}] Verified fold {k}: {len(ids):,} points, {len(expected)} groups",flush=True)
+    report['inputs']={f'{k}/{v}':h for (k,v),h in evidence.items()}
+    for c in DAMAGE_CLASSES:
+        rows=[]; region_terms={}; by_fold={}; support={}
+        for k in range(4):
+            ep,et=folds[k,'effective']; cp,ct=folds[k,'constant']
+            with np.load(ep,allow_pickle=False) as e,np.load(cp,allow_pickle=False) as b:
+                y=e[c+'__y']; use=e[c+'__use']
+                if not np.array_equal(y,b[c+'__y']) or not np.array_equal(use,b[c+'__use']):
+                    raise ValueError('Different labels/support between variants')
+                se=e[c+'__censored'][use]; sc=b[c+'__censored'][use]; y=y[use]
+                w=e['area'][use]; reg=e['region'][use]
+                if not (len(y) and np.isfinite(se).all() and np.isfinite(sc).all() and np.isin(y,[0,1]).all()):
+                    raise ValueError('Invalid common support')
+                support[str(k)]=dict(positive=int((y==1).sum()),negative=int((y==0).sum()),
+                    positive_groups=np.unique(reg[y==1]).tolist(),positive_area=float(w[y==1].sum()),
+                    negative_area=float(w[y==0].sum()))
+                ea=terms(y,se,et[c]['censored'],w); ca=terms(y,sc,ct[c]['censored'],w)
+                for g in np.unique(reg):
+                    mask=reg==g
+                    region_terms[str(g)]=[float((ca[mask,1]-ea[mask,1]).sum()),float(w[mask].sum())]
+                by_fold[str(k)]=float((ca[:,1]-ea[:,1]).sum()/w.sum())
+                rows.append((y,w,se,sc,ea.sum(0),ca.sum(0)))
+        per_unit={}
+        for g,values in region_terms.items():
+            u=plan['group_unit'][g]; per_unit.setdefault(u,np.zeros(2)); per_unit[u]+=values
+        r=paired_nll(*np.array(list(per_unit.values())).T); r['delta_nll_by_fold']=by_fold
+        r['support_by_fold']=support
+        r['region_delta_and_area']={g:[d/w,w] for g,(d,w) in region_terms.items()}
+        y,w=(np.concatenate([row[j] for row in rows]) for j in (0,1))
+        for j,v in enumerate(variants):
+            sums=np.sum([row[4+j] for row in rows],axis=0)
+            r[v]=dict(nll=float(sums[1]/sums[0]),ap=ap_step(y,np.concatenate([row[2+j] for row in rows]),w),
+                      f1=float(metric_vec(sums)['f1']))
+        r['n_points']=len(y); r['area']=float(w.sum()); report['classes'][c]=r
+        print(f"[{time.strftime('%F %T')}] {c}: delta NLL {r['delta_nll']:+.6f}, p={r['p_raw']:.4g}",flush=True)
+    adjusted=holm([report['classes'][c]['p_raw'] for c in DAMAGE_CLASSES])
+    for c,p in zip(DAMAGE_CLASSES,adjusted): report['classes'][c]['p_holm']=float(p)
+    write_json(a.out,report)
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('strata')
     s.add_argument('--npz', type=Path, required=True); s.add_argument('--frozen', type=Path, required=True)
-    s.add_argument('--by', choices=('g_eff', 'distance', 'incidence', 'cells'), required=True)
+    s.add_argument('--by', choices=('all', 'g_eff', 'g_eff_gmean', 'censored_share', 'distance', 'incidence', 'cells'), required=True)
     s.add_argument('--candidate', default='censored'); s.add_argument('--references', nargs='+', default=['max', 'mean', 'llr', 'best_view'])
     s.add_argument('--zones', type=Path); s.add_argument('--bootstrap', type=int, default=1000)
     s.add_argument('--seed', type=int, default=0); s.add_argument('--out', type=Path, required=True)
@@ -201,7 +311,11 @@ def main(argv=None):
     t.add_argument('--candidate', default='censored'); t.add_argument('--reference', default='max')
     t.add_argument('--zones', type=Path); t.add_argument('--bootstrap', type=int, default=1000)
     t.add_argument('--seed', type=int, default=0); t.add_argument('--out', type=Path, required=True)
+    o=sub.add_parser('oof')
+    o.add_argument('--plan',type=Path,required=True); o.add_argument('--out',type=Path,required=True)
     a = ap.parse_args(argv)
+    if a.cmd=='oof':
+        cmd_oof(a); return 0
     (cmd_strata if a.cmd == 'strata' else cmd_attribution)(a)
     return 0
 

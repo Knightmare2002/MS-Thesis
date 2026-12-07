@@ -37,6 +37,9 @@ damage3d/damage3d_runs
 damage3d_runs/
 damage3d_maps/
 
+#direction_a_results
+direction_a_results/**/*.npz
+
 # Cache Python
 __pycache__/
 *.py[cod]

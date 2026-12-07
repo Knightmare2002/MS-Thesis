@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -17,6 +18,33 @@ from damage3d.experiment_data import write_json
 from damage3d.run_state import sha256_file
 
 
+def paired_scale_changes(rows,scales):
+    """Same images in every scale; pointwise percentile intervals, not a GSD calibration."""
+    grouped=[[r for r in rows if r['scale']==s] for s in scales]
+    ids=[r['image'] for r in grouped[0]]
+    if any([r['image'] for r in group]!=ids for group in grouped): raise ValueError('Unpaired images')
+    n=len(ids); ref=scales.index(1)
+    if n<3: return {'status':'smoke run: insufficient images for intervals'}
+    rng=np.random.default_rng(2027)
+    out={s:{} for s in scales}
+    for metric,num,den in [('recall','tp','positive'),('fpr','fp','negative')]:
+        h=np.array([[r[num] for r in group] for group in grouped],dtype=float)
+        d=np.array([r[den] for r in grouped[ref]],dtype=float)
+        diff=h-h[ref]
+        boot=[]
+        for _ in range(1000):
+            count=np.bincount(rng.integers(n,size=n),minlength=n)
+            weight=count@d
+            with np.errstate(divide='ignore',invalid='ignore'):
+                boot.append(np.einsum('i,sic->sc',count,diff)/weight)
+        boot=np.asarray(boot)
+        for i,s in enumerate(scales):
+            for j,c in enumerate(DAMAGE_CLASSES):
+                vals=boot[:,i,j]; vals=vals[np.isfinite(vals)]
+                out[s].setdefault(c,{})[metric]=dict(delta=float(diff[i,:,j].sum()/d[:,j].sum()) if d[:,j].sum() else None,
+                    ci95=np.quantile(vals,[.025,.975]).tolist() if len(vals)>=950 else None,valid_draws=len(vals))
+    return {str(k):v for k,v in out.items()}
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-dir", type=Path, required=True)
@@ -25,6 +53,7 @@ def main(argv=None):
     ap.add_argument("--checkpoint", default="best.pt")
     ap.add_argument("--scales", nargs="+", type=int, default=list(range(1, 9)))
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--device",choices=("auto","cpu","cuda"),default="auto")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     if args.out.exists():
@@ -48,7 +77,9 @@ def main(argv=None):
     checkpoint = args.run_dir / args.checkpoint
     if cal.get("checkpoint", {}).get("sha256") != sha256_file(checkpoint):
         raise ValueError("Checkpoint must match frozen Platt calibration.")
-    device = get_device()
+    if args.device=='cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable; use --device cpu for the smoke run.')
+    device = get_device() if args.device=='auto' else torch.device(args.device)
     mc = dict(cfg["model"])
     mc["encoder_weights"] = None
     model = build_model(type(cfg)(mc)).to(device)
@@ -65,6 +96,7 @@ def main(argv=None):
     if not samples:
         raise ValueError("No DACL10K samples.")
     rows = []
+    started=time.monotonic()
     for image_path, annotation in samples:
         bgr = cv2.imread(str(image_path))
         if bgr is None:
@@ -72,6 +104,7 @@ def main(argv=None):
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         gt = rasterize_unified_damage(load_annotation(annotation), shape=rgb.shape[:2])[channels] > 0
         h, w = rgb.shape[:2]
+        ih,ah=sha256_file(image_path),sha256_file(annotation)
         for scale in args.scales:
             small = rgb if scale == 1 else cv2.resize(rgb, (max(1, w//scale), max(1, h//scale)),
                                                      interpolation=cv2.INTER_AREA)
@@ -87,14 +120,16 @@ def main(argv=None):
             prob = apply_platt(raw, a, b)
             aligned = np.stack([cv2.resize(p, (w, h), interpolation=cv2.INTER_LINEAR) for p in prob])
             hit = aligned >= thresholds
-            rows.append({"image": str(image_path), "annotation_sha256": sha256_file(annotation),
-                         "image_sha256": sha256_file(image_path), "scale": scale,
+            rows.append({"image": str(image_path), "annotation_sha256": ah,
+                         "image_sha256": ih, "scale": scale,
                          "actual_xy_scale": [w/small.shape[1], h/small.shape[0]],
                          "tp": (hit & gt).sum(axis=(1, 2)).tolist(),
                          "fp": (hit & ~gt).sum(axis=(1, 2)).tolist(),
                          "positive": gt.sum(axis=(1, 2)).tolist(),
                          "negative": (~gt).sum(axis=(1, 2)).tolist()})
-        print(f"{len(rows)//len(args.scales)}/{len(samples)} {image_path.name}", flush=True)
+        done=len(rows)//len(args.scales)
+        eta=(time.monotonic()-started)*(len(samples)-done)/done
+        print(f"[{time.strftime('%F %T')}] {done}/{len(samples)} {image_path.name}, device={device}, ETA {eta/60:.1f} min", flush=True)
     aggregate = {}
     for scale in args.scales:
         sel = [r for r in rows if r["scale"] == scale]
@@ -107,7 +142,8 @@ def main(argv=None):
     write_json(args.out, {"classes": list(DAMAGE_CLASSES), "split": args.split,
                          "checkpoint_sha256": sha256_file(checkpoint), "calibration_sha256": sha256_file(cal_path),
                          "thresholds": thresholds[:, 0, 0].tolist(), "config_sha256": sha256_file(args.run_dir/"config.yaml"),
-                         "aggregate": aggregate, "per_image": rows,
+                         "aggregate": aggregate, "per_image": rows, "device":str(device),
+                         "paired_change_vs_native":paired_scale_changes(rows,args.scales),
                          "note": "Relative image degradation control, NOT physical bridge GSD or latent POD ground truth."})
     return 0
 

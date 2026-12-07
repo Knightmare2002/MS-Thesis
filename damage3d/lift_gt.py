@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -28,8 +29,44 @@ from damage3d.observations import iter_observations  # noqa: E402
 from damage3d.ply_io import PlyPointSource  # noqa: E402
 
 
+def _rss_gib() -> float:
+    try:  # Linux: resident set size of this process
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**30
+    except (OSError, ValueError, AttributeError):
+        return float("nan")
+
+
+def _hms(seconds: float) -> str:
+    if not np.isfinite(seconds):
+        return "?"
+    seconds = int(round(seconds))
+    return f"{seconds // 3600:d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+
 def log(msg: str, t0: float) -> None:
-    print(f"[{time.time() - t0:6.1f}s] {msg}", flush=True)
+    now = time.time()
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now))
+    print(f"[{stamp} | +{_hms(now - t0)} | RSS {_rss_gib():.1f} GiB] {msg}", flush=True)
+
+
+def eta(done: float, total: float, start: float) -> str:
+    """'x%, ETA h:mm:ss (end ~HH:MM:SS)' from the progress since ``start``."""
+    dt = time.time() - start
+    if done <= 0 or total <= 0:
+        return "ETA ?"
+    left = dt * (total - done) / done
+    end = time.strftime("%H:%M:%S", time.localtime(time.time() + left))
+    return f"{100 * done / total:.1f}%, ETA {_hms(left)} (end ~{end})"
+
+
+def log_records(run: Path) -> tuple[int, int, float]:
+    """Shards, records and GiB of the observation log, from the .npy headers only."""
+    files = sorted((run / "observations").glob("chunk_*_batch_*.npy"))
+    total = 0
+    for path in files:
+        total += len(np.load(path, mmap_mode="r", allow_pickle=False))
+    return len(files), total, sum(p.stat().st_size for p in files) / 2**30
 
 
 def combine(v1, v2, mode):
@@ -68,8 +105,8 @@ def main(argv=None):
     ap.add_argument("--summary", type=Path, required=True, help="roi_views summary_all.json (ROI areas)")
     ap.add_argument("--gt-dir", type=Path, required=True, help="<stem>_gt.npz from labelme_to_gt.py")
     ap.add_argument("--ply", type=Path, required=True, help="source PLY used by the run (xyz)")
-    ap.add_argument("--buffer", type=float, required=True, help="split buffer, source units (1 m = 1.478)")
-    ap.add_argument("--mm-per-unit", type=float, default=676.7, help="report only")
+    ap.add_argument("--buffer", type=float, required=True, help="split buffer, source units (m")
+    ap.add_argument("--mm-per-unit", type=float, default=1000, help="report only")
     ap.add_argument("--combine", choices=("agree", "or"), default="agree")
     ap.add_argument("--out", type=Path, required=True, help="regions .npz (report: same name .json)")
     a = ap.parse_args(argv)
@@ -89,7 +126,13 @@ def main(argv=None):
     unique_blocks = np.unique(blocks)
     if set(unique_blocks) - rows.keys():
         raise ValueError("Blocks in roi_blocks.npz missing from splits.csv.")
-    log(f"Loaded {n:,} ROI points across {len(unique_blocks)} blocks.", t0)
+    log(f"Loaded {n:,} ROI points across {len(unique_blocks)} blocks, {len(cams)} run cameras, "
+        f"{len(set(r['group'] for b, r in rows.items() if b in set(unique_blocks)))} groups.", t0)
+    if len(ids) > 1 and np.any(ids[1:] <= ids[:-1]):
+        raise ValueError("roi_blocks source_index must be sorted and unique.")
+    for b in unique_blocks:
+        if f"block{b}" not in summary:
+            raise ValueError(f"Block {b} missing from {a.summary}.")
 
     # Pass 1: keep only (point, annotated view of its own block) records.
     view_cam = np.full((n, 2), -1, np.int64)
@@ -100,22 +143,30 @@ def main(argv=None):
                 raise ValueError(f"Block {b}: annotated view {s} not in run cameras.")
             view_cam[blocks == b, j] = cam_of[s]
 
-    log("Pass 1: streaming observation log to collect annotated view projections...", t0)
+    n_files, n_total, gib = log_records(a.run)
+    log(f"Pass 1: streaming observation log ({n_files} shards, {n_total:,} records, {gib:.1f} GiB) "
+        "to collect annotated view projections...", t0)
     hits = {0: [], 1: []}
-    n_chunks = 0
+    n_chunks, n_read, n_hit, t1 = 0, 0, [0, 0], time.time()
     for rec in iter_observations(a.run, ids):
         n_chunks += 1
+        n_read += len(rec)
         pos = np.searchsorted(ids, rec["source_index"])
         for j in (0, 1):
             m = rec["camera"] == view_cam[pos, j]
+            n_hit[j] += int(m.sum())
             hits[j].append((pos[m], rec["camera"][m].astype(int), rec["u"][m], rec["v"][m]))
         if n_chunks % 25 == 0:
-            log(f"  ...processed {n_chunks} observation chunks", t0)
-    log(f"Pass 1 complete ({n_chunks} chunks read).", t0)
+            log(f"  ...{n_chunks} blocks, {n_read:,}/{n_total:,} ROI records "
+                f"({n_read / max(time.time() - t1, 1e-9) / 1e6:.1f} M/s), {eta(n_read, n_total, t1)}", t0)
+    log(f"Pass 1 complete: {n_chunks} blocks, {n_read:,} ROI records "
+        f"({n_total - n_read:,} records outside roi_blocks), annotated-view projections: "
+        f"view1 {n_hit[0]:,}, view2 {n_hit[1]:,}.", t0)
 
     # Pass 2: one GT image in memory at a time.
     log("Pass 2: sampling 2D ground-truth masks onto 3D points...", t0)
     lab = np.full((2, n, NUM_CLASSES), -1, np.int8)
+    t2, n_img, done_img = time.time(), 2 * len(unique_blocks), 0
     for j in (0, 1):
         if not hits[j]:
             continue
@@ -134,14 +185,23 @@ def main(argv=None):
             inside = (col >= 0) & (col < w) & (row >= 0) & (row < h)
             p, col, row = pos[sel][inside], col[inside], row[inside]
             ok = valid[row, col]
+            done_img += 1
             for c, name in enumerate(DAMAGE_CLASSES):
                 val = target[names.index(name), row, col].astype(np.int8)
                 lab[j, p[ok], c] = val[ok]
             if idx_c % 5 == 0 or idx_c == len(unique_cams):
-                log(f"    [{idx_c}/{len(unique_cams)}] sampled {stem} ({int(ok.sum()):,} valid points)", t0)
+                log(f"    [{idx_c}/{len(unique_cams)}] sampled {stem}: {int(sel.sum()):,} projections, "
+                    f"{int(inside.sum()):,} inside image, {int(ok.sum()):,} valid; {eta(done_img, n_img, t2)}", t0)
 
     log(f"Combining two-view labels with mode='{a.combine}'...", t0)
     labels = combine(lab[0], lab[1], a.combine)
+    known = labels >= 0
+    log("Labels: " + ", ".join(f"{nm} known {known[:, c].mean():.3f} pos {np.mean(labels[:, c] == 1):.4f}"
+                               for c, nm in enumerate(DAMAGE_CLASSES)), t0)
+    none = ~known.any(1)
+    if none.any():
+        log("Points without any known label per block: " + ", ".join(
+            f"{int(b)}:{int(none[blocks == b].sum()):,}" for b in unique_blocks if none[blocks == b].any()), t0)
 
     log("Computing per-point areas and reading XYZ coordinates from PLY...", t0)
     area = np.empty(n)
@@ -149,6 +209,8 @@ def main(argv=None):
         m = blocks == b
         area[m] = summary[f"block{b}"]["roi"]["area_source_units2"] / m.sum()
     xyz = PlyPointSource(a.ply).xyz(ids)
+    log(f"XYZ read: bbox min {np.round(xyz.min(0), 3).tolist()} max {np.round(xyz.max(0), 3).tolist()} "
+        f"(source units).", t0)
 
     log(f"Saving compressed regions NPZ to {a.out}...", t0)
     out = {"source_index": ids, "region": np.array([rows[b]["group"] for b in blocks]),
@@ -157,9 +219,10 @@ def main(argv=None):
            "view_labels": np.moveaxis(lab, 0, 1)}  # (N,2,C) for audits
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(a.out, **out)
+    log(f"Saved {a.out.stat().st_size / 2**20:.0f} MiB.", t0)
 
     log(f"Running contract check (buffer={a.buffer})...", t0)
-    check_regions(a.out, a.buffer)  # contract: unique ids, no region across splits, buffer
+    check_regions(a.out, a.buffer, log=lambda m: log("  " + m, t0))  # unique ids, no region across splits, buffer
 
     log("Generating per-block agreement & coverage report JSON...", t0)
     report = {"combine": a.combine, "buffer": a.buffer, "n_points": n, "blocks": {}}
@@ -175,7 +238,7 @@ def main(argv=None):
     report_path = a.out.with_suffix(".json")
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    log(f"Done! Written {a.out} and {report_path}", t0)
+    log(f"Done. Written {a.out} and {report_path}", t0)
     print(json.dumps({b: {k: r[k] for k in ("split", "n_points", "observed_view1", "observed_view2")}
                       for b, r in report["blocks"].items()}, indent=1))
     return 0
