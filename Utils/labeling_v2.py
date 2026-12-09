@@ -3,6 +3,9 @@
 
 Usa CalibratedProvider + eval_curves/probability_calibration.json (come scripts/23 e damage3d)
 cosi' i poligoni generati coincidono 1:1 con gli overlay 2D e con la fusione 3D.
+
+Le predizioni vengono scritte in --output-dir (creata se non esiste); la GT in --labelme-dir
+non viene modificata. Per il vecchio comportamento (sovrascrittura) usare --in-place.
 """
 from __future__ import annotations
 
@@ -76,7 +79,7 @@ def mask_to_polygons(mask: np.ndarray, sx: float, sy: float, epsilon_px: float) 
 
 
 def write_atomic(path: Path, data: dict, backup: bool) -> None:
-    if backup and not path.with_suffix(".json.bak").exists():
+    if backup and path.exists() and not path.with_suffix(".json.bak").exists():
         path.with_suffix(".json.bak").write_bytes(path.read_bytes())
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -87,16 +90,36 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--calibration", type=Path, default=DEFAULT_CAL, help="File probability_calibration.json della run")
     ap.add_argument("--maps-dir", type=Path, default=DEFAULT_MAPS)
-    ap.add_argument("--labelme-dir", type=Path, default=DEFAULT_LABELME)
+    ap.add_argument("--labelme-dir", type=Path, default=DEFAULT_LABELME,
+                    help="Cartella dei JSON di input (la GT: in modalita' --output-dir non viene modificata)")
+    ap.add_argument("--output-dir", type=Path, default=None,
+                    help="Cartella dove scrivere i JSON con le predizioni (creata se non esiste)")
+    ap.add_argument("--keep-gt-shapes", action="store_true",
+                    help="Con --output-dir: copia anche le shape non-auto (GT manuale); "
+                         "default: solo roi/ignore + predizioni")
+    ap.add_argument("--in-place", action="store_true",
+                    help="Riscrive i JSON in --labelme-dir (comportamento originale, sovrascrive la GT)")
     ap.add_argument("--epsilon", type=float, default=1.0, help="approxPolyDP, in pixel della mappa")
     ap.add_argument("--camera", action="append", default=[], help="Opzionale: elabora solo specifici stem")
     ap.add_argument("--replace-preds", action="store_true", help="Sostituisce predizioni auto gia' presenti")
     ap.add_argument("--no-backup", action="store_true")
     a = ap.parse_args()
 
+    if a.output_dir is None and not a.in_place:
+        ap.error("specifica --output-dir (o --in-place per sovrascrivere i JSON di --labelme-dir)")
+    if a.output_dir is not None and a.in_place:
+        ap.error("--output-dir e --in-place sono incompatibili")
+
     for pth in (a.calibration, a.maps_dir, a.labelme_dir):
         if not pth.exists():
             raise FileNotFoundError(pth)
+
+    out_dir = a.output_dir
+    if out_dir is not None:
+        if out_dir.resolve() == a.labelme_dir.resolve():
+            raise ValueError("--output-dir coincide con --labelme-dir: la GT verrebbe sovrascritta")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        print(f"[INFO] output in {out_dir} (GT in {a.labelme_dir} non modificata)")
 
     thrs = load_calibrated_thresholds(a.calibration)
     provider = CalibratedProvider(FileProvider(a.maps_dir), a.calibration)
@@ -117,7 +140,13 @@ def main() -> int:
         w, h = int(data["imageWidth"]), int(data["imageHeight"])
         shapes = data.get("shapes", [])
 
-        has_auto = any(s.get("flags", {}).get("auto_pred") for s in shapes)
+        dest = (out_dir / jp.name) if out_dir is not None else jp
+        if out_dir is None:
+            check = shapes
+        else:
+            check = (json.loads(dest.read_text(encoding="utf-8")).get("shapes", [])
+                     if dest.is_file() else [])
+        has_auto = any(s.get("flags", {}).get("auto_pred") for s in check)
         if has_auto and not a.replace_preds:
             print(f"[SKIP] {stem}: predizioni auto gia' presenti (--replace-preds)")
             continue
@@ -150,10 +179,13 @@ def main() -> int:
                     "mask": None,
                 })
 
-        data["shapes"] = kept + new
-        write_atomic(jp, data, backup=not a.no_backup)
+        base = kept
+        if out_dir is not None and not a.keep_gt_shapes:
+            base = [s for s in kept if str(s.get("label", "")).startswith(("roi", "ignore"))]
+        data["shapes"] = base + new
+        write_atomic(dest, data, backup=(out_dir is None and not a.no_backup))
         updated += 1
-        print(f"[OK] {jp.name}: {len(new)} poligoni")
+        print(f"[OK] {dest.name}: {len(new)} poligoni")
 
     print(f"Aggiornati {updated}/{len(files)} file.")
     return 0
@@ -163,14 +195,16 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 '''
-/home/sam/venv/thesis/bin/python Utils/labeling_v2.py --labelme-dir /media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated --camera DSC06146
+/home/sam/venv/thesis/bin/python Utils/labeling_v2.py \
+    --labelme-dir /media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated \
+    --output-dir  /media/sam/SSSD/bridge_26112026/labelme_json_model_preds \
+    --camera DSC06181
 
 
 OUT="/media/sam/SSSD/bridge_26112026/labelme_json_selected_annotated"
-REPO="/media/sam/SSSD/Thesis/MS-Thesis/patch"
+OUT="/media/sam/SSSD/bridge_26112026/labelme_json_model_preds"
+REPO="/media/sam/SSSD/Thesis/MS-Thesis"
 /home/sam/venv/thesis/bin/labelme "$OUT/DSC06181.json" \
   --labels "$REPO/damage3d/labels.txt" \
   --output "$OUT" \
-  --nodata \
-  --autosave
 '''

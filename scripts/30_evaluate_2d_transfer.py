@@ -271,6 +271,7 @@ def main(argv=None) -> int:
               "excluded_groups": sorted(excl_g), "crack_tol_px": a.crack_tol_px,
               "tolerance": {"px": tol_px, "mm": tol_mm, "gsd_source": str(a.roi_csv) if a.roi_csv else None},
               "fp_size_edges_px": fp_edges, "n_images": len(images), "results": {}}
+    hist_out = {}
     for split in ("C_fit", "C_cal", "T", "all"):
         stems = [s for s, e in images.items() if split == "all" or e["split"] == split]
         groups = sorted({images[s]["group"] for s in stems})
@@ -283,6 +284,8 @@ def main(argv=None) -> int:
             for gacc in by_group.values():
                 add(pooled, gacc)
             m = summarize(pooled) if pooled else {}
+            hist_out[f"{split}__{name}__hpos"] = pooled["hpos"]
+            hist_out[f"{split}__{name}__hneg"] = pooled["hneg"]
             boot = defaultdict(list)
             for _ in range(a.bootstrap if len(groups) > 1 else 0):
                 acc: dict = {}
@@ -309,6 +312,7 @@ def main(argv=None) -> int:
             wr.writeheader()
             wr.writerows(data)
     (a.out / "h1_2d_transfer.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    np.savez_compressed(a.out / "h1_2d_transfer_histograms.npz", **hist_out)
     fmt = lambda v: "  n/a" if v is None else f"{v:.3f}"
     for split, res in report["results"].items():
         print(f"\n{split}: {res['n_images']} images, groups {res['groups']}")
