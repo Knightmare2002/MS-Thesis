@@ -1,0 +1,973 @@
+{
+  "aggregate": {
+    "1": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 143,
+        "fpr": 7.09595719004065e-05,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 245722,
+        "fpr": 0.14920963017298752,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.7304890230396734,
+        "tp": 269118
+      }
+    },
+    "2": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 517757,
+        "fpr": 0.31439728835625425,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.7705505852207335,
+        "tp": 283877
+      }
+    },
+    "3": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 645139,
+        "fpr": 0.3917473876989891,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.7765900849058652,
+        "tp": 286102
+      }
+    },
+    "4": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 1070890,
+        "fpr": 0.6502759250533148,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.8169746585307593,
+        "tp": 300980
+      }
+    },
+    "5": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 1117916,
+        "fpr": 0.6788314962618957,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.8648536405289787,
+        "tp": 318619
+      }
+    },
+    "6": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 1132877,
+        "fpr": 0.6879162557747519,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.8961341773251396,
+        "tp": 330143
+      }
+    },
+    "7": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 1157569,
+        "fpr": 0.7029099648778497,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.9797995700419101,
+        "tp": 360966
+      }
+    },
+    "8": {
+      "corrosion": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "crack": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "moisture": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2014685,
+        "positive": 547,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "spalling": {
+        "fp": 0,
+        "fpr": 0.0,
+        "negative": 2015232,
+        "positive": 0,
+        "recall": null,
+        "tp": 0
+      },
+      "surface": {
+        "fp": 1167725,
+        "fpr": 0.7090769869761432,
+        "negative": 1646824,
+        "positive": 368408,
+        "recall": 0.9883851599313804,
+        "tp": 364129
+      }
+    }
+  },
+  "calibration_sha256": "aa7a7821ace11211d91e22895fc2ee2a404aa5a019ca28800f6bd9b8f0a5dc61",
+  "checkpoint_sha256": "3d8a6ff88fa6fd97649eb5f6ad882a8df2808608a18b00df33cff1f732bd3ac5",
+  "classes": [
+    "crack",
+    "spalling",
+    "corrosion",
+    "moisture",
+    "surface"
+  ],
+  "config_sha256": "ad1060ae092565c72358d8ea009c359cc59d5eedfed1fb95ba1463f7386ae897",
+  "device": "cuda",
+  "note": "Relative image degradation control, NOT physical bridge GSD or latent POD ground truth.",
+  "paired_change_vs_native": {
+    "status": "smoke run: insufficient images for intervals"
+  },
+  "per_image": [
+    {
+      "actual_xy_scale": [
+        1.0,
+        1.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        143,
+        0,
+        0,
+        0,
+        125402
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 1,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        74549
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        2.0,
+        2.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        277784
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 2,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        89308
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        3.004694835680751,
+        3.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        358674
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 3,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        91533
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        4.0,
+        4.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        484586
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 4,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        106411
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        5.0,
+        5.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        526098
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 5,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        124050
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        6.009389671361502,
+        6.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        541014
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 6,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        135574
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        7.032967032967033,
+        7.007299270072993
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        565706
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 7,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        166397
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        8.0,
+        8.0
+      ],
+      "annotation_sha256": "63545bd3b1268106212a9b729c2d2e77022cb7aab925eefaaadcc77bb010c769",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        575862
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0000.jpg",
+      "image_sha256": "e6cf0a7794c6d82fb0c96789088e3e8fee007ba26e41f4203525335df81f2869",
+      "negative": [
+        1228800,
+        1228800,
+        1228800,
+        1228800,
+        1054961
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        173839
+      ],
+      "scale": 8,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        169560
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        1.0,
+        1.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        120320
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 1,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        2.0,
+        2.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        239973
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 2,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        3.002932551319648,
+        3.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        286465
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 3,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        4.0,
+        4.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        586304
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 4,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        5.019607843137255,
+        5.019607843137255
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        591818
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 5,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        6.023529411764706,
+        6.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        591863
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 6,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        7.013698630136986,
+        7.045871559633028
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        591863
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 7,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    },
+    {
+      "actual_xy_scale": [
+        8.0,
+        8.0
+      ],
+      "annotation_sha256": "3d8d5a81c098217ffde55c7a7ca36014f856c07d9fd53845ed265954dc2d3346",
+      "fp": [
+        0,
+        0,
+        0,
+        0,
+        591863
+      ],
+      "image": "datasets/dacl10k/images/validation/dacl10k_v2_validation_0001.jpg",
+      "image_sha256": "efee55e4e44e44cf49cc6fcf3633d003963d57b827829af9b79d855e447dc46a",
+      "negative": [
+        786432,
+        786432,
+        786432,
+        785885,
+        591863
+      ],
+      "positive": [
+        0,
+        0,
+        0,
+        547,
+        194569
+      ],
+      "scale": 8,
+      "tp": [
+        0,
+        0,
+        0,
+        0,
+        194569
+      ]
+    }
+  ],
+  "split": "validation",
+  "thresholds": [
+    0.1992176383860823,
+    0.2817450110419606,
+    0.2523551032519364,
+    0.1865737623991357,
+    0.23558188570426225
+  ]
+}
